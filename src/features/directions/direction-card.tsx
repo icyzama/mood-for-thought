@@ -1,22 +1,30 @@
 import Link from "next/link";
 import { DirectionArt } from "./direction-art";
 import type { SampleDirection } from "./sample-directions";
-import styles from "./directions.module.css";
+import { sticker, themes } from "./styles";
 
 export function DirectionCard({ direction }: { direction: SampleDirection }) {
   return (
-    <article className={`${styles.card} ${styles[direction.theme]}`}>
-      <DirectionArt lines={direction.headline} />
-      <div className={styles.cardBody}>
-        <span className={`sticker ${styles.mood}`}>{direction.mood}</span>
-        <h2>{direction.title}</h2>
-        <p className={styles.description}>{direction.description}</p>
+    <article
+      className={`relative flex min-w-0 flex-col rounded-[7px] border-[1.5px] border-ink bg-white p-[11px] md:p-3 ${themes[direction.theme]}`}
+    >
+      <DirectionArt lines={direction.headline} theme={direction.theme} />
+      <div className="flex flex-1 flex-col items-start px-[10px] pt-[15px] pb-[2px] md:pt-[17px]">
+        <span className={`${sticker} min-w-[150px] rotate-2 bg-(--board) text-[10px] uppercase`}>
+          {direction.mood}
+        </span>
+        <h2 className="mt-2 text-[25px] leading-[1.2] font-bold">{direction.title}</h2>
+        <p className="mt-[10px] mb-[18px] text-[13px] leading-[1.4] md:mt-[7px] md:mb-2">
+          {direction.description}
+        </p>
+        {/* The ::after layer stretches the link over the whole card, so the card is clickable. */}
         <Link
           href={`/create/directions/${direction.id}`}
-          className={styles.explore}
           aria-label={`Explore ${direction.title}`}
+          className="mt-auto block min-h-11 w-full content-center rounded-[3px] bg-ink px-[18px] text-left font-label text-[11px] leading-[normal] font-bold text-white uppercase after:absolute after:inset-0 after:rounded-[6px] hover:underline hover:underline-offset-3 md:min-h-[26px] md:w-auto md:rounded-none md:bg-transparent md:px-0 md:text-[10px] md:text-ink"
         >
-          Explore <span className="desktop-title">this </span>direction <span aria-hidden="true">↗</span>
+          Explore <span className="max-md:hidden">this </span>direction{" "}
+          <span aria-hidden="true">↗</span>
         </Link>
       </div>
     </article>

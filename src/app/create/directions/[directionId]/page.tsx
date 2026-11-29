@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { DirectionDetail } from "@/features/directions/direction-detail";
-import { DirectionsHeader } from "@/features/directions/directions-header";
 import { sampleDirections } from "@/features/directions/sample-directions";
 
 type Props = PageProps<"/create/directions/[directionId]">;
@@ -23,9 +22,10 @@ export default async function DirectionDetailPage({ params }: Props) {
   if (!direction) notFound();
 
   return (
-    <>
-      <DirectionsHeader showAllDirections />
-      <DirectionDetail direction={direction} position={position + 1} total={sampleDirections.length} />
-    </>
+    <DirectionDetail
+      direction={direction}
+      position={position + 1}
+      total={sampleDirections.length}
+    />
   );
 }

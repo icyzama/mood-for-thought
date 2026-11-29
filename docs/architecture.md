@@ -33,15 +33,15 @@ Supabase Storage holds user-uploaded board images when that feature is added.
 
 These are conceptual entities, not SQL migrations yet. Decide columns and constraints while implementing each feature.
 
-| Entity | Main responsibility |
-| --- | --- |
-| `projects` | Owner, title, timestamps, and current workflow stage |
-| `briefs` | User input and confirmed structured brief for a project |
-| `directions` | The three generated options and the selected option |
-| `direction_revisions` | Previous and current refinements, with feedback and order |
-| `references` | Source URL, creator, license metadata, attribution, and saved snapshot |
-| `moodboards` | Board metadata and project relationship |
-| `moodboard_items` | Ordered positions, reference or upload link, and designer notes |
+| Entity                | Main responsibility                                                    |
+| --------------------- | ---------------------------------------------------------------------- |
+| `projects`            | Owner, title, timestamps, and current workflow stage                   |
+| `briefs`              | User input and confirmed structured brief for a project                |
+| `directions`          | The three generated options and the selected option                    |
+| `direction_revisions` | Previous and current refinements, with feedback and order              |
+| `references`          | Source URL, creator, license metadata, attribution, and saved snapshot |
+| `moodboards`          | Board metadata and project relationship                                |
+| `moodboard_items`     | Ordered positions, reference or upload link, and designer notes        |
 
 Use the Supabase Auth user ID as `projects.owner_id`; child records inherit access through their project. Guests have no database project until they sign in and save. Treat third-party reference metadata as a snapshot and provide a link back to its source, since availability and terms can change.
 

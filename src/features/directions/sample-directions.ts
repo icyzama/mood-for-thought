@@ -18,9 +18,11 @@ export const sampleDirections = [
     ],
     typeTitle: "Friendly, chunky type",
     typeDescription: "A type style with warmth and character.",
-    feeling: "The smell of bread before the street wakes up. Familiar, generous, and quietly joyful.",
+    feeling:
+      "The smell of bread before the street wakes up. Familiar, generous, and quietly joyful.",
     shortFeeling: "Familiar, generous, quietly joyful.",
-    guidance: "The warm palette and inviting type make the bakery feel local and personal. Keep layouts roomy so the brand still feels modern.",
+    guidance:
+      "The warm palette and inviting type make the bakery feel local and personal. Keep layouts roomy so the brand still feels modern.",
   },
   {
     id: "counter-culture",
@@ -41,9 +43,11 @@ export const sampleDirections = [
     ],
     typeTitle: "Big, punchy lettering",
     typeDescription: "Oversized type with a poster-like rhythm.",
-    feeling: "The rush of finding a favorite new spot. Bright, cheeky, and impossible to walk past.",
+    feeling:
+      "The rush of finding a favorite new spot. Bright, cheeky, and impossible to walk past.",
     shortFeeling: "Bright, cheeky, impossible to miss.",
-    guidance: "Hot pink and cobalt blue give the bakery a confident street presence. Use short copy and bold stickers on packaging so the strongest message lands first.",
+    guidance:
+      "Hot pink and cobalt blue give the bakery a confident street presence. Use short copy and bold stickers on packaging so the strongest message lands first.",
   },
   {
     id: "the-good-garden",
@@ -64,9 +68,11 @@ export const sampleDirections = [
     ],
     typeTitle: "Open, easygoing type",
     typeDescription: "Clear letterforms with room to breathe.",
-    feeling: "A morning at the market. Fresh ingredients, simple rituals, and a friendly face behind the counter.",
+    feeling:
+      "A morning at the market. Fresh ingredients, simple rituals, and a friendly face behind the counter.",
     shortFeeling: "Fresh, easygoing, full of care.",
-    guidance: "Mint green and warm cream let the ingredients take the lead. Leave plenty of space around simple ingredient illustrations and use natural light in photos.",
+    guidance:
+      "Mint green and warm cream let the ingredients take the lead. Leave plenty of space around simple ingredient illustrations and use natural light in photos.",
   },
 ] as const;
 

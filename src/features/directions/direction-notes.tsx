@@ -1,7 +1,6 @@
 "use client";
 
 import { useState, useSyncExternalStore, type FormEvent } from "react";
-import styles from "./direction-detail.module.css";
 
 function subscribeToStorage(callback: () => void) {
   window.addEventListener("storage", callback);
@@ -16,9 +15,23 @@ function readNote(key: string) {
   }
 }
 
-export function DirectionNotes({ directionId, guidance }: { directionId: string; guidance: string }) {
+type Props = {
+  directionId: string;
+  guidance: string;
+  /** Panel and label classes shared with the moodboard panel beside it. */
+  panelClassName: string;
+  labelClassName: string;
+};
+
+const mono = "font-label text-[10px] leading-[normal] font-bold";
+
+export function DirectionNotes({ directionId, guidance, panelClassName, labelClassName }: Props) {
   const storageKey = `mood-for-thought:refinement:${directionId}`;
-  const savedNote = useSyncExternalStore(subscribeToStorage, () => readNote(storageKey), () => "");
+  const savedNote = useSyncExternalStore(
+    subscribeToStorage,
+    () => readNote(storageKey),
+    () => "",
+  );
   const [draft, setDraft] = useState<string | null>(null);
   const [expanded, setExpanded] = useState(false);
   const [status, setStatus] = useState("");
@@ -35,23 +48,36 @@ export function DirectionNotes({ directionId, guidance }: { directionId: string;
   }
 
   return (
-    <section className={`${styles.panel} ${styles.notes}`} aria-labelledby="design-notes-heading">
-      <h2 id="design-notes-heading" className={`sticker ${styles.panelLabel}`}>DESIGN NOTES</h2>
+    <section
+      aria-labelledby="design-notes-heading"
+      className={`${panelClassName} p-0 md:px-[23px] md:pt-[27px] md:pb-6`}
+    >
+      <h2 id="design-notes-heading" className={labelClassName}>
+        DESIGN NOTES
+      </h2>
+      {/* On mobile the notes start collapsed behind this toggle. */}
       <button
-        className={styles.notesToggle}
         type="button"
         aria-expanded={expanded}
         aria-controls="design-notes-content"
         onClick={() => setExpanded(!expanded)}
+        className="grid min-h-[76px] w-full cursor-pointer gap-[7px] px-[18px] py-[14px] text-left font-heading text-[18px] leading-[normal] font-bold md:hidden"
       >
-        <span className={styles.mono}>MAKE IT YOURS</span>
-        <span>Refine this direction <span aria-hidden="true">↗</span></span>
+        <span className={mono}>MAKE IT YOURS</span>
+        <span>
+          Refine this direction <span aria-hidden="true">↗</span>
+        </span>
       </button>
-      <div id="design-notes-content" className={styles.notesContent} data-expanded={expanded}>
-        <h3>Why this works</h3>
-        <p>{guidance}</p>
-        <form className={styles.noteForm} onSubmit={saveNote}>
-          <label className={styles.mono} htmlFor="refinement-note">MAKE IT YOURS</label>
+      <div
+        id="design-notes-content"
+        className={`max-md:border-t max-md:border-ink max-md:p-[18px] ${expanded ? "" : "max-md:hidden"}`}
+      >
+        <h3 className="font-heading text-[26px] leading-[1.2] font-bold">Why this works</h3>
+        <p className="mt-[13px] text-[14px] leading-[1.35]">{guidance}</p>
+        <form onSubmit={saveNote} className="mt-[clamp(24px,4.4vw,64px)]">
+          <label htmlFor="refinement-note" className={mono}>
+            MAKE IT YOURS
+          </label>
           <textarea
             id="refinement-note"
             value={note}
@@ -62,12 +88,27 @@ export function DirectionNotes({ directionId, guidance }: { directionId: string;
             placeholder="Make it a little bolder, but keep the warmth."
             aria-describedby="refinement-note-help"
             maxLength={1000}
+            className="mt-[14px] block h-[100px] w-full resize-y rounded-[5px] border-[1.5px] border-ink bg-cream px-[13px] py-3 text-[15px] leading-[1.45] placeholder:text-muted placeholder:opacity-100"
           />
-          <button type="submit" className="submit-button">SAVE REFINEMENT NOTE <span aria-hidden="true">↗</span></button>
-          <p id="refinement-note-help" className={styles.noteHelp}>Notes stay in this tab. AI refinement is coming soon.</p>
-          <p className={styles.noteStatus} role="status">{status}</p>
+          <button
+            type="submit"
+            className="mt-[14px] min-h-[43px] w-full cursor-pointer rounded-[3px] border-[1.5px] border-ink bg-ink px-5 font-label text-[12px] leading-[normal] font-bold text-white"
+          >
+            SAVE REFINEMENT NOTE{" "}
+            <span aria-hidden="true" className="ml-[10px]">
+              ↗
+            </span>
+          </button>
+          <p id="refinement-note-help" className="mt-2 text-[12px] leading-[1.4] text-stone">
+            Notes stay in this tab. AI refinement is coming soon.
+          </p>
+          <p role="status" className="text-[12px] leading-[1.4] text-stone not-empty:mt-2">
+            {status}
+          </p>
         </form>
-        <p className={styles.references}>NEXT: FIND FONTS, IMAGERY &amp; REAL REFERENCES THAT MATCH.</p>
+        <p className="mt-[18px] min-h-16 rounded-[3px] border border-ink bg-paper p-[13px] font-label text-[11px] leading-[1.35] font-bold">
+          NEXT: FIND FONTS, IMAGERY &amp; REAL REFERENCES THAT MATCH.
+        </p>
       </div>
     </section>
   );
