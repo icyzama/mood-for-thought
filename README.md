@@ -19,22 +19,43 @@ The clickable prototype covers the brief, brief confirmation, direction choices,
 
 ## Planned tech stack
 
-| Layer | Technology |
-| --- | --- |
-| Responsive web app | Next.js, React, TypeScript |
-| Styling | Tailwind CSS |
-| Server API | Next.js Route Handlers |
-| AI direction generation | OpenAI Responses API with Structured Outputs |
-| Accounts, projects, and images | Supabase Auth, Postgres, and Storage |
-| Deployment | Vercel |
+| Layer                          | Technology                                   |
+| ------------------------------ | -------------------------------------------- |
+| Responsive web app             | Next.js, React, TypeScript                   |
+| Styling                        | Global CSS design tokens and CSS Modules     |
+| Server API                     | Next.js Route Handlers                       |
+| AI direction generation        | OpenAI Responses API with Structured Outputs |
+| Accounts, projects, and images | Supabase Auth, Postgres, and Storage         |
+| Deployment                     | Vercel                                       |
 
 ## Status
 
-Design prototype complete. A minimal Next.js starter is ready for application development.
+Design prototype complete. The landing page and brief entry screen are built. AI generation, references, moodboards and accounts are in progress.
 
 ## Run locally
 
-Install Node.js, then run `npm install` and `npm run dev` in the project folder. Open http://localhost:3000 in your browser. The landing page starts in `src/app/page.tsx`.
+Install Node.js 20.9 or newer, then in the project folder:
+
+```bash
+npm install
+cp .env.example .env.local   # fill in values once a feature needs them
+npm run dev                  # http://localhost:3000
+```
+
+| Command                | What it does                              |
+| ---------------------- | ----------------------------------------- |
+| `npm run dev`          | Start the development server              |
+| `npm run build`        | Create a production build                 |
+| `npm run lint`         | Check code with ESLint                    |
+| `npm run typecheck`    | Generate route types and check TypeScript |
+| `npm run format`       | Format files with Prettier                |
+| `npm run format:check` | Check formatting without changing files   |
+
+Every pull request runs lint, typecheck, format check and build in GitHub Actions.
+
+## Styling
+
+Design tokens (colors, fonts, the ruled-paper background) live in `src/app/globals.css`. Components use CSS Modules next to their code and refer to tokens such as `var(--ink)` instead of raw color values. Fonts load through `next/font` in `src/app/layout.tsx`.
 
 ## Build guide
 
