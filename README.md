@@ -19,14 +19,14 @@ The clickable prototype covers the brief, brief confirmation, direction choices,
 
 ## Planned tech stack
 
-| Layer                          | Technology                                   |
-| ------------------------------ | -------------------------------------------- |
-| Responsive web app             | Next.js, React, TypeScript                   |
-| Styling                        | Global CSS design tokens and CSS Modules     |
-| Server API                     | Next.js Route Handlers                       |
-| AI direction generation        | OpenAI Responses API with Structured Outputs |
-| Accounts, projects, and images | Supabase Auth, Postgres, and Storage         |
-| Deployment                     | Vercel                                       |
+| Layer                          | Technology                                      |
+| ------------------------------ | ----------------------------------------------- |
+| Responsive web app             | Next.js, React, TypeScript                      |
+| Styling                        | Tailwind CSS 4 with the project's design tokens |
+| Server API                     | Next.js Route Handlers                          |
+| AI direction generation        | OpenAI Responses API with Structured Outputs    |
+| Accounts, projects, and images | Supabase Auth, Postgres, and Storage            |
+| Deployment                     | Vercel                                          |
 
 ## Status
 
@@ -55,7 +55,9 @@ Every pull request runs lint, typecheck, format check and build in GitHub Action
 
 ## Styling
 
-Design tokens (colors, fonts, the ruled-paper background) live in `src/app/globals.css`. Components use CSS Modules next to their code and refer to tokens such as `var(--ink)` instead of raw color values. Fonts load through `next/font` in `src/app/layout.tsx`.
+Components are styled with Tailwind CSS utility classes. The design tokens live in the `@theme` block of `src/app/globals.css`, so the brand colors and fonts are available as classes such as `bg-ink`, `text-muted`, `bg-yellow`, `font-heading` and `font-label`. Fonts load through `next/font` in `src/app/layout.tsx`.
+
+There is one breakpoint. Classes are mobile first, and `md:` applies from 701px up (`max-md:` targets mobile only).
 
 ## Build guide
 

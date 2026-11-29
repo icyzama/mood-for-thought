@@ -43,6 +43,7 @@ Keep page files in `src/app` thin. Put the feature's forms, state, validation, a
 
 ## Styling
 
-- `src/app/globals.css` holds design tokens, a small reset, base typography and two utilities (`.desktop-only`, `.mobile-only`). Nothing else.
-- Each component or feature view has a CSS Module next to it, for example `brief-page.module.css`.
-- Use tokens such as `var(--ink)` and `var(--font-label)` instead of raw values. Add a token to `globals.css` when a new color is needed.
+- Style components with Tailwind utility classes in their markup. There are no per-component CSS files.
+- `src/app/globals.css` holds the Tailwind `@theme` (colors, fonts, the single `md` breakpoint, animations), the `bg-ruled` page background and a few base styles. Nothing else.
+- Use token classes such as `bg-ink`, `text-muted` and `font-label` instead of raw hex values. Add a token to the `@theme` block when a new color is needed.
+- Mobile first: unprefixed classes are the mobile design, `md:` adds the desktop design from 701px, and `max-md:` targets mobile only.
