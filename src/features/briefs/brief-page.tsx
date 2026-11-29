@@ -1,47 +1,44 @@
 "use client";
 
+import { useRouter } from "next/navigation";
 import { useState, type FormEvent } from "react";
 import { SiteFooter } from "@/components/ui/site-footer";
 import { SiteHeader } from "@/components/ui/site-header";
+import { projectTypes, useBriefDraft, type ProjectType } from "./brief-draft";
+import { NewBriefButton } from "./new-brief-button";
 import styles from "./brief-page.module.css";
 
-const projectTypes = ["Branding", "Packaging"] as const;
-type ProjectType = (typeof projectTypes)[number];
-
-const defaultTypes: ProjectType[] = ["Branding"];
-
 export function BriefPage() {
-  const [brief, setBrief] = useState("");
-  const [types, setTypes] = useState<ProjectType[]>(defaultTypes);
+  const router = useRouter();
+  const {
+    draft: { brief, types },
+    setDraft,
+  } = useBriefDraft();
   const [notice, setNotice] = useState("");
 
-  function resetBrief() {
-    setBrief("");
-    setTypes(defaultTypes);
-    setNotice("");
-    document.getElementById("brief")?.focus();
-  }
-
   function toggleType(type: ProjectType) {
-    setTypes((current) =>
-      current.includes(type) ? current.filter((item) => item !== type) : [...current, type],
-    );
+    setDraft((draft) => ({
+      ...draft,
+      types: draft.types.includes(type)
+        ? draft.types.filter((item) => item !== type)
+        : [...draft.types, type],
+    }));
   }
 
-  function submitBrief(event: FormEvent<HTMLFormElement>) {
+  function previewDirections(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    setNotice("Your brief is ready. AI direction generation is coming next.");
+    if (!brief.trim()) {
+      setNotice("Describe your idea before previewing directions.");
+      document.getElementById("brief")?.focus();
+      return;
+    }
+    setNotice("");
+    router.push("/create/directions");
   }
 
   return (
     <div className={styles.page}>
-      <SiteHeader
-        action={
-          <button className={styles.newButton} type="button" onClick={resetBrief}>
-            + NEW
-          </button>
-        }
-      />
+      <SiteHeader action={<NewBriefButton />} />
       <main className={styles.content}>
         <section className={styles.hero} aria-labelledby="hero-title">
           <span className={`${styles.sticker} ${styles.stickerGreen}`}>START HERE</span>
@@ -85,7 +82,7 @@ export function BriefPage() {
               <span className="desktop-only">A sentence or a brain dump both work.</span>
               <span className="mobile-only">No perfect prompt needed.</span>
             </p>
-            <form onSubmit={submitBrief}>
+            <form onSubmit={previewDirections}>
               <label className="sr-only" htmlFor="brief">
                 Describe your creative idea
               </label>
@@ -94,7 +91,8 @@ export function BriefPage() {
                 required
                 value={brief}
                 onChange={(event) => {
-                  setBrief(event.target.value);
+                  const value = event.target.value;
+                  setDraft((draft) => ({ ...draft, brief: value }));
                   setNotice("");
                 }}
                 placeholder="I’m building a warm, modern brand for a neighborhood bakery. I want it to feel welcoming and handmade, but not too rustic."
@@ -121,7 +119,7 @@ export function BriefPage() {
               </fieldset>
               <div className={styles.formActions}>
                 <button className={styles.submitButton} type="submit">
-                  FIND MY DIRECTION <span aria-hidden="true">↗</span>
+                  PREVIEW DIRECTIONS <span aria-hidden="true">↗</span>
                 </button>
               </div>
             </form>
