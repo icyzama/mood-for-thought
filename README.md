@@ -19,14 +19,14 @@ The clickable prototype covers the brief, brief confirmation, direction choices,
 
 ## Planned tech stack
 
-| Layer | Technology |
-| --- | --- |
-| Responsive web app | Next.js, React, TypeScript |
-| Styling | Tailwind CSS |
-| Server API | Next.js Route Handlers |
-| AI direction generation | OpenAI Responses API with Structured Outputs |
-| Accounts, projects, and images | Supabase Auth, Postgres, and Storage |
-| Deployment | Vercel |
+| Layer                          | Technology                                   |
+| ------------------------------ | -------------------------------------------- |
+| Responsive web app             | Next.js, React, TypeScript                   |
+| Styling                        | Tailwind CSS                                 |
+| Server API                     | Next.js Route Handlers                       |
+| AI direction generation        | OpenAI Responses API with Structured Outputs |
+| Accounts, projects, and images | Supabase Auth, Postgres, and Storage         |
+| Deployment                     | Vercel                                       |
 
 ## Status
 

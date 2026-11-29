@@ -27,16 +27,16 @@ mood-for-thought/
 
 Create these routes when you build the corresponding feature. The exact URLs can evolve as the Figma flow is implemented.
 
-| Route | Purpose |
-| --- | --- |
-| `/` | Landing page and start of a new brief |
-| `/create` | Enter and confirm a branding brief |
-| `/create/directions` | Compare three generated directions |
-| `/create/directions/[directionId]` | Inspect and refine one direction |
-| `/create/moodboard` | Collect references and arrange a board |
-| `/projects` | List saved projects; requires sign-in |
-| `/projects/[projectId]` | Resume a saved project; requires ownership |
-| `/auth/callback` | Complete the chosen Supabase sign-in flow |
+| Route                              | Purpose                                    |
+| ---------------------------------- | ------------------------------------------ |
+| `/`                                | Landing page and start of a new brief      |
+| `/create`                          | Enter and confirm a branding brief         |
+| `/create/directions`               | Compare three generated directions         |
+| `/create/directions/[directionId]` | Inspect and refine one direction           |
+| `/create/moodboard`                | Collect references and arrange a board     |
+| `/projects`                        | List saved projects; requires sign-in      |
+| `/projects/[projectId]`            | Resume a saved project; requires ownership |
+| `/auth/callback`                   | Complete the chosen Supabase sign-in flow  |
 
 Keep page files in `src/app` thin. Put the feature's forms, state, validation, and view components under its `src/features` folder. Use `src/components/ui` only for genuinely shared controls. Keep secrets, AI calls, and trusted asset-source requests on the server.
 

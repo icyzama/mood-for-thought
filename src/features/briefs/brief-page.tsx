@@ -107,7 +107,9 @@ export function BriefPage() {
                       key={type}
                       type="button"
                       className={
-                        types.includes(type) ? `${styles.typeButton} ${styles.selected}` : styles.typeButton
+                        types.includes(type)
+                          ? `${styles.typeButton} ${styles.selected}`
+                          : styles.typeButton
                       }
                       aria-pressed={types.includes(type)}
                       onClick={() => toggleType(type)}

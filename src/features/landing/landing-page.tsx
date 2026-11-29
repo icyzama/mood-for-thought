@@ -27,7 +27,10 @@ const steps = [
 
 function StartButton({ children, yellow = false }: { children: ReactNode; yellow?: boolean }) {
   return (
-    <Link className={yellow ? `${styles.button} ${styles.buttonYellow}` : styles.button} href="/create">
+    <Link
+      className={yellow ? `${styles.button} ${styles.buttonYellow}` : styles.button}
+      href="/create"
+    >
       {children} <span aria-hidden="true">↗</span>
     </Link>
   );
@@ -49,8 +52,8 @@ export function LandingPage() {
               <span>LITTLE MESS.</span>
             </h1>
             <p>
-              Turn a rough idea into a creative direction. Explore the mood, colors, and visual world
-              behind your next brand.
+              Turn a rough idea into a creative direction. Explore the mood, colors, and visual
+              world behind your next brand.
             </p>
             <StartButton>LET’S FIND YOUR DIRECTION</StartButton>
             <small>NO ACCOUNT NEEDED TO EXPLORE</small>
