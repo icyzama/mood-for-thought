@@ -1,24 +1,31 @@
+.page {
+  min-height: 100vh;
+  background: var(--ruled-paper);
+}
+
 .content {
   max-width: 1440px;
   margin-inline: auto;
   padding: 39px 3% 40px 5.2%;
 }
 
-.projects {
-  color: #706e68;
-  font: 700 10px 'IBM Plex Mono', monospace;
-}
-
-.projects small {
-  font-size: 8px;
-}
-
 .intro {
   position: relative;
 }
 
+.sticker {
+  display: inline-block;
+  border: 1.5px solid var(--ink);
+  border-radius: 3px;
+  padding: 6px 10px;
+  font: 700 10px/1.2 var(--font-label);
+}
+
 .status {
   min-width: 159px;
+  text-align: center;
+  background: var(--green);
+  transform: rotate(3deg);
 }
 
 .project {
@@ -26,13 +33,16 @@
   top: 48px;
   right: 5%;
   min-width: 199px;
+  background: var(--pink);
   transform: rotate(-4deg);
 }
 
 .heading {
   margin-top: 19px;
   font-size: clamp(48px, 4.65vw, 67px);
+  font-weight: 800;
   line-height: 1.27;
+  letter-spacing: -0.035em;
 }
 
 .highlight {
@@ -62,24 +72,24 @@
   padding: 12px;
   border: 1.5px solid var(--ink);
   border-radius: 7px;
-  background: white;
+  background: var(--white);
 }
 
 .yellow {
   --board: var(--yellow);
-  --block: #f08c5a;
-  --pill: #fffdf6;
+  --block: var(--clay);
+  --pill: var(--cream);
 }
 
 .pink {
   --board: var(--pink);
-  --block: #3863db;
+  --block: var(--blue);
   --pill: var(--yellow);
 }
 
 .green {
   --board: var(--green);
-  --block: #fffdf6;
+  --block: var(--cream);
   --pill: var(--yellow);
 }
 
@@ -119,7 +129,7 @@
 
 .art p {
   z-index: 1;
-  font: 800 clamp(26px, 2.6vw, 37px)/1.16 'Bricolage Grotesque', sans-serif;
+  font: 800 clamp(26px, 2.6vw, 37px)/1.16 var(--font-heading);
   font-optical-sizing: none;
 }
 
@@ -158,8 +168,11 @@
 .explore {
   margin-top: auto;
   min-height: 26px;
+  padding: 0 8px;
+  border: 1.5px solid var(--ink);
+  border-radius: 3px;
   cursor: pointer;
-  font: 700 10px 'IBM Plex Mono', monospace;
+  font: 700 10px var(--font-label);
   text-transform: uppercase;
 }
 
@@ -180,9 +193,20 @@
   align-items: center;
   min-height: 44px;
   margin-top: 28px;
-  font: 700 11px 'IBM Plex Mono', monospace;
+  font: 700 11px var(--font-label);
   text-decoration: underline;
   text-underline-offset: 3px;
+}
+
+.dialogButton {
+  min-height: 44px;
+  padding: 0 20px;
+  color: var(--white);
+  background: var(--ink);
+  border: 1.5px solid var(--ink);
+  border-radius: 3px;
+  font: 700 12px var(--font-label);
+  cursor: pointer;
 }
 
 .dialog {
@@ -198,7 +222,7 @@
 }
 
 .dialog::backdrop {
-  background: rgb(23 21 19 / 65%);
+  background: color-mix(in srgb, var(--ink) 65%, transparent);
 }
 
 .dialog h2 {
@@ -220,6 +244,10 @@
 }
 
 @media (max-width: 700px) {
+  .page {
+    background: var(--ruled-paper-mobile);
+  }
+
   .content {
     padding: 32px 20px 32px;
   }
@@ -299,7 +327,7 @@
     text-align: left;
     font-size: 11px;
     border-radius: 3px;
-    color: white;
+    color: var(--white);
     background: var(--ink);
   }
 }

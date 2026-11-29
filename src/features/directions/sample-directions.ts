@@ -6,7 +6,8 @@ export const sampleDirections = [
     mood: "Warm / Nostalgic",
     headline: ["GOOD", "MORNING"],
     description: "Soft nostalgia, sunlit mornings, and the comfort of something made by hand.",
-    guidance: "Pair warm yellow and cream with clay-orange accents. Try rounded display lettering, sunlit photos, and uncoated paper for a handmade feel.",
+    guidance:
+      "Pair warm yellow and cream with clay-orange accents. Try rounded display lettering, sunlit photos, and uncoated paper for a handmade feel.",
   },
   {
     id: "counter-culture",
@@ -15,7 +16,8 @@ export const sampleDirections = [
     mood: "Bold / Playful",
     headline: ["BAKE", "SOME", "NOISE"],
     description: "Big personality, bright contrast, and a bakery that refuses to blend in.",
-    guidance: "Put hot pink, cobalt blue, and golden yellow together. Try oversized lettering, short punchy copy, and high-contrast stickers that stand out on packaging.",
+    guidance:
+      "Put hot pink, cobalt blue, and golden yellow together. Try oversized lettering, short punchy copy, and high-contrast stickers that stand out on packaging.",
   },
   {
     id: "the-good-garden",
@@ -24,7 +26,8 @@ export const sampleDirections = [
     mood: "Fresh / Organic",
     headline: ["GROWN", "WITH", "LOVE"],
     description: "Fresh ingredients, easy optimism, and a little neighborhood charm.",
-    guidance: "Lead with mint green and warm cream, then add a touch of yellow. Try simple ingredient illustrations, natural light, and generous space around the type.",
+    guidance:
+      "Lead with mint green and warm cream, then add a touch of yellow. Try simple ingredient illustrations, natural light, and generous space around the type.",
   },
 ] as const;
 

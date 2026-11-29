@@ -13,12 +13,15 @@ export function DirectionCard({ direction }: { direction: SampleDirection }) {
       <div className={styles.art} aria-hidden="true">
         <p>
           {direction.headline.map((line, index) => (
-            <Fragment key={line}>{index > 0 && <br />}{line}</Fragment>
+            <Fragment key={line}>
+              {index > 0 && <br />}
+              {line}
+            </Fragment>
           ))}
         </p>
       </div>
       <div className={styles.cardBody}>
-        <span className={`sticker ${styles.mood}`}>{direction.mood}</span>
+        <span className={`${styles.sticker} ${styles.mood}`}>{direction.mood}</span>
         <h2>{direction.title}</h2>
         <p className={styles.description}>{direction.description}</p>
         <button
@@ -28,15 +31,18 @@ export function DirectionCard({ direction }: { direction: SampleDirection }) {
           aria-label={`Explore ${direction.title}`}
           onClick={() => dialog.current?.showModal()}
         >
-          Explore <span className="desktop-title">this </span>direction <span aria-hidden="true">↗</span>
+          Explore <span className="desktop-only">this </span>direction{" "}
+          <span aria-hidden="true">↗</span>
         </button>
       </div>
       <dialog ref={dialog} className={styles.dialog} aria-labelledby={titleId}>
-        <span className={`sticker ${styles.mood}`}>{direction.mood}</span>
+        <span className={`${styles.sticker} ${styles.mood}`}>{direction.mood}</span>
         <h2 id={titleId}>{direction.title}</h2>
         <p>{direction.guidance}</p>
         <form method="dialog">
-          <button type="submit" className="submit-button">Back to directions</button>
+          <button type="submit" className={styles.dialogButton}>
+            Back to directions
+          </button>
         </form>
       </dialog>
     </article>
