@@ -12,13 +12,14 @@ mood-for-thought/
 │   ├── features/
 │   │   ├── landing/             Landing page view
 │   │   ├── auth/                Sign-in and save gate
-│   │   ├── briefs/              Idea entry and brief confirmation
+│   │   ├── briefs/              Idea entry, the shared brief schema and summary
+│   │   ├── guest/               Versioned localStorage store for guests
 │   │   ├── directions/          Direction cards, detail, and refinement
 │   │   ├── references/          Asset search and source/license display
 │   │   ├── moodboards/          Moodboard editing and presentation
 │   │   └── projects/            Saved projects and project navigation
 │   ├── lib/
-│   │   ├── ai/                  Server-only prompts and response schemas
+│   │   ├── ai/                  Server-only OpenAI client, prompts and validation
 │   │   └── supabase/            Client/server setup and data access
 │   └── types/                  Types shared across features
 └── supabase/migrations/         Versioned SQL schema and RLS policies
@@ -38,8 +39,13 @@ Create these routes when you build the corresponding feature. The exact URLs can
 | `/projects`                        | List saved projects; requires sign-in      |
 | `/projects/[projectId]`            | Resume a saved project; requires ownership |
 | `/auth/callback`                   | Complete the chosen Supabase sign-in flow  |
+| `POST /api/briefs/structure`       | Turn a rough brief into a structured one   |
 
 Keep page files in `src/app` thin. Put the feature's forms, state, validation, and view components under its `src/features` folder. Use `src/components/ui` only for genuinely shared controls. Keep secrets, AI calls, and trusted asset-source requests on the server.
+
+## AI responses
+
+Every AI call goes through `generateStructured` in `src/lib/ai/openai.ts`. It sends a zod schema to OpenAI as the Structured Outputs format, validates the answer against the same schema on the server, retries once if the answer is invalid, and otherwise throws an `AiError` that routes turn into a clear message. OpenAI rejects `minLength`/`maxLength`, so string limits are written as zod refinements (see `text()` in `brief-schema.ts`): the server still checks them, but they are left out of the schema sent to the model.
 
 ## Styling
 

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { SiteFooter } from "@/components/ui/site-footer";
 import { SiteHeader } from "@/components/ui/site-header";
+import { BriefSummary } from "@/features/briefs/brief-summary";
 import { NewBriefButton } from "@/features/briefs/new-brief-button";
 import { DirectionCard } from "./direction-card";
 import { sampleDirections } from "./sample-directions";
@@ -37,6 +38,7 @@ export function DirectionsPage() {
             Explore three creative directions for a neighborhood bakery.
           </p>
         </section>
+        <BriefSummary />
         <div className="mt-6 grid grid-cols-[minmax(0,1fr)] gap-[22px] md:mt-[46px] md:grid-cols-3 md:gap-[clamp(18px,3.2vw,46px)]">
           {sampleDirections.map((direction) => (
             <DirectionCard key={direction.id} direction={direction} />
