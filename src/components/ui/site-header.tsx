@@ -7,9 +7,13 @@ import { useEffect, useState, type MouseEvent, type ReactNode } from "react";
 type Props = {
   /** The page's main call to action, shown at the end of the navigation. */
   action?: ReactNode;
+  /** The first navigation link. Defaults to "How it works" on the landing page. */
+  link?: { href: string; label: string };
 };
 
-export function SiteHeader({ action }: Props) {
+const howItWorks = { href: "/#how-it-works", label: "HOW IT WORKS" };
+
+export function SiteHeader({ action, link = howItWorks }: Props) {
   const [menuOpen, setMenuOpen] = useState(false);
 
   // Let Escape close the mobile menu.
@@ -54,7 +58,7 @@ export function SiteHeader({ action }: Props) {
         onClick={closeAfterChoice}
         className={`font-label text-[10px] leading-[normal] font-bold max-md:absolute max-md:inset-x-0 max-md:top-[60px] max-md:border-b max-md:border-ink max-md:bg-cream max-md:px-[18px] max-md:pt-2 max-md:pb-[18px] max-md:*:flex max-md:*:min-h-11 max-md:*:items-center max-md:*:gap-[6px] max-md:[&>:last-child]:mt-2 max-md:[&>:last-child]:justify-center md:flex md:items-center md:gap-[35px] ${menuOpen ? "max-md:flex max-md:flex-col max-md:gap-1" : "max-md:hidden"}`}
       >
-        <Link href="/#how-it-works">HOW IT WORKS</Link>
+        <Link href={link.href}>{link.label}</Link>
         <span className="text-muted">
           PROJECTS <small className="text-[8px]">COMING SOON</small>
         </span>
