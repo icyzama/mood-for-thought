@@ -1,32 +1,26 @@
 "use client";
 
-import { createContext, useContext, useState } from "react";
-import type { Dispatch, ReactNode, SetStateAction } from "react";
+import type { SetStateAction } from "react";
+import { emptyGuestState, updateGuestState, useGuestState } from "@/features/guest/guest-store";
+import type { BriefDraft } from "./brief-schema";
 
-export const projectTypes = ["Branding", "Packaging"] as const;
-export type ProjectType = (typeof projectTypes)[number];
+export { emptyBrief, projectTypes, type BriefDraft, type ProjectType } from "./brief-schema";
 
-export type BriefDraft = {
-  brief: string;
-  types: ProjectType[];
-};
+/** Reads and updates the visitor's brief draft, which is kept in the guest store. */
+export function useBriefDraft() {
+  const { draft } = useGuestState();
 
-export const emptyBrief: BriefDraft = { brief: "", types: ["Branding"] };
+  function setDraft(action: SetStateAction<BriefDraft>) {
+    updateGuestState((state) => ({
+      ...state,
+      draft: typeof action === "function" ? action(state.draft) : action,
+    }));
+  }
 
-const BriefDraftContext = createContext<{
-  draft: BriefDraft;
-  setDraft: Dispatch<SetStateAction<BriefDraft>>;
-} | null>(null);
-
-/** Keeps the visitor's brief while they move between the /create steps. */
-export function BriefDraftProvider({ children }: { children: ReactNode }) {
-  const [draft, setDraft] = useState(emptyBrief);
-
-  return <BriefDraftContext value={{ draft, setDraft }}>{children}</BriefDraftContext>;
+  return { draft, setDraft };
 }
 
-export function useBriefDraft() {
-  const context = useContext(BriefDraftContext);
-  if (!context) throw new Error("The brief draft requires a BriefDraftProvider.");
-  return context;
+/** Clears the brief and anything made from it. */
+export function resetGuestBrief() {
+  updateGuestState(() => emptyGuestState);
 }

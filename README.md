@@ -30,7 +30,7 @@ The clickable prototype covers the brief, brief confirmation, direction choices,
 
 ## Status
 
-Design prototype complete. The landing page and brief entry screen are built. AI generation, references, moodboards and accounts are in progress.
+The landing page, brief entry, sample directions and direction detail are built. Briefs are structured by AI (OpenAI) and kept in the browser for guests. AI-generated directions, references, moodboards and accounts are in progress.
 
 ## Run locally
 
@@ -38,7 +38,7 @@ Install Node.js 20.9 or newer, then in the project folder:
 
 ```bash
 npm install
-cp .env.example .env.local   # fill in values once a feature needs them
+cp .env.example .env.local   # then add your OPENAI_API_KEY
 npm run dev                  # http://localhost:3000
 ```
 
@@ -52,6 +52,14 @@ npm run dev                  # http://localhost:3000
 | `npm run format:check` | Check formatting without changing files   |
 
 Every pull request runs lint, typecheck, format check and build in GitHub Actions.
+
+### AI setup
+
+The brief step calls OpenAI from a server route, so the key never reaches the browser. Put `OPENAI_API_KEY` in `.env.local` (and in the Vercel project settings for deployments). Without a key the app still runs: the brief step shows a friendly message and the sample directions stay available. The models default to `gpt-6-luna` for briefs and `gpt-6.2-sol` for directions, and can be changed with the variables listed in `.env.example`.
+
+### Guest data
+
+Guests have no account and no database rows. Their brief and its structured version are saved in the browser's localStorage under `mood-for-thought:guest`, with a `version` number. If the stored data has an unknown version or fails validation, it is discarded and the guest starts fresh.
 
 ## Styling
 

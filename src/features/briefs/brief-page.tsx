@@ -1,10 +1,44 @@
 "use client";
 
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState, type FormEvent } from "react";
 import { SiteFooter } from "@/components/ui/site-footer";
 import { SiteHeader } from "@/components/ui/site-header";
+import {
+  currentStructuredBrief,
+  updateGuestState,
+  useGuestState,
+} from "@/features/guest/guest-store";
 import { projectTypes, useBriefDraft, type ProjectType } from "./brief-draft";
+import { structuredBriefSchema, type BriefDraft, type StructuredBrief } from "./brief-schema";
+
+type Status = { kind: "idle" } | { kind: "loading" } | { kind: "error"; message: string };
+
+/** Sends the draft to the brief API. Returns the structured brief or a message to show. */
+async function requestStructuredBrief(
+  draft: BriefDraft,
+): Promise<{ brief: StructuredBrief } | { error: string }> {
+  try {
+    const response = await fetch("/api/briefs/structure", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(draft),
+    });
+    const body: unknown = await response.json().catch(() => null);
+    if (response.ok && body && typeof body === "object" && "brief" in body) {
+      const parsed = structuredBriefSchema.safeParse(body.brief);
+      if (parsed.success) return { brief: parsed.data };
+    }
+    const message =
+      body && typeof body === "object" && "error" in body && typeof body.error === "string"
+        ? body.error
+        : "Something went wrong reading your brief. Please try again.";
+    return { error: message };
+  } catch {
+    return { error: "You seem to be offline. Check your connection and try again." };
+  }
+}
 import { NewBriefButton } from "./new-brief-button";
 
 const sticker =
@@ -12,11 +46,12 @@ const sticker =
 
 export function BriefPage() {
   const router = useRouter();
-  const {
-    draft: { brief, types },
-    setDraft,
-  } = useBriefDraft();
+  const { draft, setDraft } = useBriefDraft();
+  const { brief, types } = draft;
+  const guestState = useGuestState();
   const [notice, setNotice] = useState("");
+  const [status, setStatus] = useState<Status>({ kind: "idle" });
+  const loading = status.kind === "loading";
 
   function toggleType(type: ProjectType) {
     setDraft((draft) => ({
@@ -27,14 +62,31 @@ export function BriefPage() {
     }));
   }
 
-  function previewDirections(event: FormEvent<HTMLFormElement>) {
+  async function previewDirections(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    if (loading) return;
     if (!brief.trim()) {
       setNotice("Describe your idea before previewing directions.");
       document.getElementById("brief")?.focus();
       return;
     }
     setNotice("");
+
+    // Already structured this exact brief? Skip the AI call.
+    if (currentStructuredBrief(guestState)) {
+      router.push("/create/directions");
+      return;
+    }
+
+    setStatus({ kind: "loading" });
+    const source = { brief: brief.trim(), types };
+    const result = await requestStructuredBrief(source);
+    if ("error" in result) {
+      setStatus({ kind: "error", message: result.error });
+      return;
+    }
+    updateGuestState((state) => ({ ...state, structured: { source, brief: result.brief } }));
+    setStatus({ kind: "idle" });
     router.push("/create/directions");
   }
 
@@ -116,6 +168,7 @@ export function BriefPage() {
                   const value = event.target.value;
                   setDraft((draft) => ({ ...draft, brief: value }));
                   setNotice("");
+                  if (status.kind === "error") setStatus({ kind: "idle" });
                 }}
                 placeholder="I’m building a warm, modern brand for a neighborhood bakery. I want it to feel welcoming and handmade, but not too rustic."
                 className="mt-6 block h-[173px] w-full resize-y rounded-[5px] border-[1.5px] border-ink bg-cream p-[13px] text-[16px] leading-[1.45] placeholder:text-muted placeholder:opacity-100 md:mt-[25px] md:h-[135px] md:px-[18px] md:py-[17px] md:text-[17px]"
@@ -141,19 +194,37 @@ export function BriefPage() {
               <div className="mt-[25px] flex justify-end md:mt-5">
                 <button
                   type="submit"
-                  className="min-h-11 w-full cursor-pointer rounded-[3px] border-[1.5px] border-ink bg-ink px-5 font-label text-[12px] leading-[normal] font-bold text-white md:min-h-[43px] md:w-auto"
+                  disabled={loading}
+                  aria-busy={loading}
+                  className="min-h-11 w-full cursor-pointer rounded-[3px] border-[1.5px] border-ink bg-ink px-5 font-label text-[12px] leading-[normal] font-bold text-white disabled:cursor-wait disabled:opacity-70 md:min-h-[43px] md:w-auto"
                 >
-                  PREVIEW DIRECTIONS{" "}
+                  {loading ? "READING YOUR BRIEF…" : "PREVIEW DIRECTIONS"}{" "}
                   <span aria-hidden="true" className="ml-[10px]">
                     ↗
                   </span>
                 </button>
               </div>
             </form>
-            {notice && (
-              <p role="status" className="mt-3 text-[14px] leading-[1.4]">
-                {notice}
-              </p>
+            <p role="status" className="text-[14px] leading-[1.4] not-empty:mt-3">
+              {notice || (loading ? "Reading your brief. This takes a few seconds." : "")}
+            </p>
+            {status.kind === "error" && (
+              <div
+                role="alert"
+                className="mt-3 rounded-[5px] border-[1.5px] border-ink bg-pink/20 px-[13px] py-[11px] text-[14px] leading-[1.4]"
+              >
+                <p>{status.message}</p>
+                <p className="mt-1">
+                  Press <strong>Preview directions</strong> to try again, or{" "}
+                  <Link
+                    href="/create/directions"
+                    className="font-bold underline underline-offset-2"
+                  >
+                    see the sample directions
+                  </Link>
+                  .
+                </p>
+              </div>
             )}
           </section>
 
