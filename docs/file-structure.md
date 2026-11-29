@@ -1,6 +1,6 @@
 # File structure
 
-This is a planning scaffold for the responsive Next.js app. The folders contain no application code yet. Add files as you implement each slice of the product.
+The responsive Next.js app follows this layout. Empty folders are placeholders for features that are not built yet.
 
 ```text
 mood-for-thought/
@@ -8,8 +8,9 @@ mood-for-thought/
 ├── public/images/              Static images owned by the app
 ├── src/
 │   ├── app/                    Next.js pages, layouts, and server routes
-│   ├── components/ui/          Small reusable visual components
+│   ├── components/ui/          Shared controls such as the site header and footer
 │   ├── features/
+│   │   ├── landing/             Landing page view
 │   │   ├── auth/                Sign-in and save gate
 │   │   ├── briefs/              Idea entry and brief confirmation
 │   │   ├── directions/          Direction cards, detail, and refinement
@@ -40,10 +41,8 @@ Create these routes when you build the corresponding feature. The exact URLs can
 
 Keep page files in `src/app` thin. Put the feature's forms, state, validation, and view components under its `src/features` folder. Use `src/components/ui` only for genuinely shared controls. Keep secrets, AI calls, and trusted asset-source requests on the server.
 
-## First files to add when you start coding
+## Styling
 
-1. Project configuration: `package.json`, `tsconfig.json`, Tailwind setup, and `.env.example` with variable names only.
-2. `src/app/layout.tsx`, `src/app/page.tsx`, and `src/app/globals.css`.
-3. The brief form and its server endpoint, then direction generation and comparison.
-
-The directories are deliberately empty so you can write the app yourself.
+- `src/app/globals.css` holds design tokens, a small reset, base typography and two utilities (`.desktop-only`, `.mobile-only`). Nothing else.
+- Each component or feature view has a CSS Module next to it, for example `brief-page.module.css`.
+- Use tokens such as `var(--ink)` and `var(--font-label)` instead of raw values. Add a token to `globals.css` when a new color is needed.
