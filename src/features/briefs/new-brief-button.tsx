@@ -2,7 +2,6 @@
 
 import { usePathname, useRouter } from "next/navigation";
 import { emptyBrief, useBriefDraft } from "./brief-draft";
-import styles from "./new-brief-button.module.css";
 
 /** Header action that clears the draft and returns to an empty brief form. */
 export function NewBriefButton() {
@@ -20,7 +19,11 @@ export function NewBriefButton() {
   }
 
   return (
-    <button className={styles.button} type="button" onClick={startNewBrief}>
+    <button
+      type="button"
+      onClick={startNewBrief}
+      className="h-9 min-w-[94px] cursor-pointer rounded-[4px] border-[1.5px] border-ink bg-yellow font-label text-[10px] leading-[normal] font-bold max-md:h-11 max-md:w-full"
+    >
       + NEW
     </button>
   );

@@ -4,22 +4,23 @@ import "./globals.css";
 
 // next/font downloads these at build time and serves them from our own domain,
 // with size-matched fallbacks so text doesn't jump when the fonts finish loading.
-// Each font exposes a CSS variable that globals.css uses as a design token.
+// Each font exposes a CSS variable that the Tailwind theme in globals.css maps
+// to font-heading, font-body and font-label.
 const headingFont = Bricolage_Grotesque({
   subsets: ["latin"],
   axes: ["opsz"],
-  variable: "--font-heading",
+  variable: "--font-bricolage",
 });
 
 const bodyFont = DM_Sans({
   subsets: ["latin"],
-  variable: "--font-body",
+  variable: "--font-dm-sans",
 });
 
 const labelFont = IBM_Plex_Mono({
   subsets: ["latin"],
   weight: "700",
-  variable: "--font-label",
+  variable: "--font-plex-mono",
 });
 
 export const metadata: Metadata = {
