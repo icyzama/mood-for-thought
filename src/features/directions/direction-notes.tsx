@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useSyncExternalStore, type FormEvent } from "react";
+import { useState, useSyncExternalStore, type FormEvent, type ReactNode } from "react";
 
 function subscribeToStorage(callback: () => void) {
   window.addEventListener("storage", callback);
@@ -21,11 +21,19 @@ type Props = {
   /** Panel and label classes shared with the moodboard panel beside it. */
   panelClassName: string;
   labelClassName: string;
+  /** Replaces the local note form, e.g. with AI refinement for generated directions. */
+  refine?: ReactNode;
 };
 
 const mono = "font-label text-[10px] leading-[normal] font-bold";
 
-export function DirectionNotes({ directionId, guidance, panelClassName, labelClassName }: Props) {
+export function DirectionNotes({
+  directionId,
+  guidance,
+  panelClassName,
+  labelClassName,
+  refine,
+}: Props) {
   const storageKey = `mood-for-thought:refinement:${directionId}`;
   const savedNote = useSyncExternalStore(
     subscribeToStorage,
@@ -74,38 +82,40 @@ export function DirectionNotes({ directionId, guidance, panelClassName, labelCla
       >
         <h3 className="font-heading text-[26px] leading-[1.2] font-bold">Why this works</h3>
         <p className="mt-[13px] text-[14px] leading-[1.35]">{guidance}</p>
-        <form onSubmit={saveNote} className="mt-[clamp(24px,4.4vw,64px)]">
-          <label htmlFor="refinement-note" className={mono}>
-            MAKE IT YOURS
-          </label>
-          <textarea
-            id="refinement-note"
-            value={note}
-            onChange={(event) => {
-              setDraft(event.target.value);
-              setStatus("");
-            }}
-            placeholder="Make it a little bolder, but keep the warmth."
-            aria-describedby="refinement-note-help"
-            maxLength={1000}
-            className="mt-[14px] block h-[100px] w-full resize-y rounded-[5px] border-[1.5px] border-ink bg-cream px-[13px] py-3 text-[15px] leading-[1.45] placeholder:text-muted placeholder:opacity-100"
-          />
-          <button
-            type="submit"
-            className="mt-[14px] min-h-[43px] w-full cursor-pointer rounded-[3px] border-[1.5px] border-ink bg-ink px-5 font-label text-[12px] leading-[normal] font-bold text-white"
-          >
-            SAVE REFINEMENT NOTE{" "}
-            <span aria-hidden="true" className="ml-[10px]">
-              ↗
-            </span>
-          </button>
-          <p id="refinement-note-help" className="mt-2 text-[12px] leading-[1.4] text-stone">
-            Notes stay in this tab. AI refinement is coming soon.
-          </p>
-          <p role="status" className="text-[12px] leading-[1.4] text-stone not-empty:mt-2">
-            {status}
-          </p>
-        </form>
+        {refine ?? (
+          <form onSubmit={saveNote} className="mt-[clamp(24px,4.4vw,64px)]">
+            <label htmlFor="refinement-note" className={mono}>
+              MAKE IT YOURS
+            </label>
+            <textarea
+              id="refinement-note"
+              value={note}
+              onChange={(event) => {
+                setDraft(event.target.value);
+                setStatus("");
+              }}
+              placeholder="Make it a little bolder, but keep the warmth."
+              aria-describedby="refinement-note-help"
+              maxLength={1000}
+              className="mt-[14px] block h-[100px] w-full resize-y rounded-[5px] border-[1.5px] border-ink bg-cream px-[13px] py-3 text-[15px] leading-[1.45] placeholder:text-muted placeholder:opacity-100"
+            />
+            <button
+              type="submit"
+              className="mt-[14px] min-h-[43px] w-full cursor-pointer rounded-[3px] border-[1.5px] border-ink bg-ink px-5 font-label text-[12px] leading-[normal] font-bold text-white"
+            >
+              SAVE REFINEMENT NOTE{" "}
+              <span aria-hidden="true" className="ml-[10px]">
+                ↗
+              </span>
+            </button>
+            <p id="refinement-note-help" className="mt-2 text-[12px] leading-[1.4] text-stone">
+              Notes stay in this tab. Start your own brief to refine directions with AI.
+            </p>
+            <p role="status" className="text-[12px] leading-[1.4] text-stone not-empty:mt-2">
+              {status}
+            </p>
+          </form>
+        )}
         <p className="mt-[18px] min-h-16 rounded-[3px] border border-ink bg-paper p-[13px] font-label text-[11px] leading-[1.35] font-bold">
           NEXT: FIND FONTS, IMAGERY &amp; REAL REFERENCES THAT MATCH.
         </p>

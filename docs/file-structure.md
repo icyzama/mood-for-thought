@@ -41,12 +41,18 @@ Create these routes when you build the corresponding feature. The exact URLs can
 | `/projects/[projectId]`            | Resume a saved project; requires ownership |
 | `/auth/callback`                   | Complete the chosen Supabase sign-in flow  |
 | `POST /api/briefs/structure`       | Turn a rough brief into a structured one   |
+| `POST /api/directions`             | Three directions for a structured brief    |
+| `POST /api/directions/refine`      | A new version of one direction from notes  |
 
 Keep page files in `src/app` thin. Put the feature's forms, state, validation, and view components under its `src/features` folder. Use `src/components/ui` only for genuinely shared controls. Keep secrets, AI calls, and trusted asset-source requests on the server.
 
 ## AI responses
 
 Every AI call goes through `generateStructured` in `src/lib/ai/openai.ts`. It sends a zod schema to OpenAI as the Structured Outputs format, validates the answer against the same schema on the server, retries once if the answer is invalid, and otherwise throws an `AiError` that routes turn into a clear message. OpenAI rejects `minLength`/`maxLength`, so string limits are written as zod refinements (see `text()` in `brief-schema.ts`): the server still checks them, but they are left out of the schema sent to the model.
+
+### Refinement
+
+On a generated direction's page, the visitor describes a change and `POST /api/directions/refine` returns a full new version of that direction (`src/lib/ai/refine-direction.ts`). Versions are never overwritten: they are stored in the guest state under `directions.revisions`, keyed by direction id, with `current` pointing at the version on show (0 is the original). The newest eight refinements are kept. Because the history lives inside `directions`, generating new directions starts a fresh history, and an answer that arrives after the visitor made new directions is dropped. Sample directions keep the local note instead, since there is no brief to refine against.
 
 ## Styling
 

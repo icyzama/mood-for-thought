@@ -2,6 +2,7 @@ import { SiteFooter } from "@/components/ui/site-footer";
 import { SiteHeader } from "@/components/ui/site-header";
 import { NewBriefButton } from "@/features/briefs/new-brief-button";
 import { DirectionArt } from "./direction-art";
+import type { ReactNode } from "react";
 import { DirectionNotes } from "./direction-notes";
 import { splitTitle, type Direction } from "./direction-schema";
 import { sticker, themes } from "./styles";
@@ -12,12 +13,14 @@ type Props = {
   total: number;
   /** Sample directions are labelled as samples; generated ones as the visitor's own. */
   isSample?: boolean;
+  /** The refine panel for generated directions. */
+  refine?: ReactNode;
 };
 
 const panel = "relative min-w-0 rounded-[7px] border-[1.5px] border-ink bg-white";
 const panelLabel = `${sticker} absolute -top-4 min-w-[141px] text-[9px]`;
 
-export function DirectionDetail({ direction, position, total, isSample = true }: Props) {
+export function DirectionDetail({ direction, position, total, isSample = true, refine }: Props) {
   const titleLines = splitTitle(direction.title);
   return (
     <div className="min-h-screen bg-ruled">
@@ -115,6 +118,7 @@ export function DirectionDetail({ direction, position, total, isSample = true }:
             // Generated ids repeat for every new brief, so the title keeps old notes from showing up.
             directionId={isSample ? direction.id : `${direction.id}:${direction.title}`}
             guidance={direction.guidance}
+            refine={refine}
             panelClassName={panel}
             labelClassName={`${panelLabel} left-5 min-w-[150px] -rotate-2 bg-yellow max-md:hidden`}
           />

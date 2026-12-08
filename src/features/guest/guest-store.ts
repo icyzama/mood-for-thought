@@ -9,7 +9,13 @@ import {
   type BriefDraft,
   type StructuredBrief,
 } from "@/features/briefs/brief-schema";
-import { directionSchema, generatedDirectionIds } from "@/features/directions/direction-schema";
+import {
+  directionSchema,
+  generatedDirectionIds,
+  MAX_REVISIONS,
+  revisionSchema,
+  type Direction,
+} from "@/features/directions/direction-schema";
 
 /*
  * Everything a guest has made lives in this browser's localStorage, under one
@@ -35,6 +41,20 @@ const guestStateSchema = z.object({
     .object({
       source: structuredBriefSchema,
       items: z.array(directionSchema).length(generatedDirectionIds.length),
+      /**
+       * Refined versions of each direction, by direction id. `current` is the
+       * version on show: 0 is the original, 1 is revisions[0], and so on.
+       * Stored inside `directions`, so new directions start with no history.
+       */
+      revisions: z
+        .record(
+          z.string(),
+          z.object({
+            versions: z.array(revisionSchema).max(MAX_REVISIONS),
+            current: z.number().int().min(0),
+          }),
+        )
+        .default({}),
     })
     .nullable()
     .default(null),
@@ -119,11 +139,89 @@ export function currentStructuredBrief(state: GuestState) {
   return sameDraft(structured.source, draft) ? structured.brief : null;
 }
 
-/** The generated directions, but only if they were made for the current structured brief. */
-export function currentDirections(state: GuestState) {
+/**
+ * The generated directions, each at the version on show, but only if they
+ * were made for the current structured brief.
+ */
+export function currentDirections(state: GuestState): Direction[] | null {
+  if (!directionsAreCurrent(state)) return null;
+  return state.directions!.items.map((item) => {
+    const history = directionHistory(state, item.id);
+    return history ? history.versions[history.current] : item;
+  });
+}
+
+/** True when the saved directions were made for the brief the visitor has now. */
+function directionsAreCurrent(state: GuestState) {
   const brief = currentStructuredBrief(state);
-  if (!brief || !state.directions) return null;
-  return sameStructuredBrief(state.directions.source, brief) ? state.directions.items : null;
+  return Boolean(brief && state.directions && sameStructuredBrief(state.directions.source, brief));
+}
+
+export type DirectionHistory = {
+  /** Every version, oldest first. Version 0 is the original. */
+  versions: Direction[];
+  /** The feedback behind each version; null for the original. */
+  feedback: (string | null)[];
+  /** Index of the version on show. */
+  current: number;
+};
+
+/** All versions of one generated direction, or null if it isn't one of the current directions. */
+export function directionHistory(state: GuestState, id: string): DirectionHistory | null {
+  if (!directionsAreCurrent(state) || !state.directions) return null;
+  const original = state.directions.items.find((item) => item.id === id);
+  if (!original) return null;
+  const saved = state.directions.revisions[id];
+  const revisions = saved?.versions ?? [];
+  const versions = [original, ...revisions.map((revision) => revision.direction)];
+  return {
+    versions,
+    feedback: [null, ...revisions.map((revision) => revision.feedback)],
+    current: Math.min(saved?.current ?? 0, versions.length - 1),
+  };
+}
+
+/**
+ * Saves a refined version of a direction and shows it. Keeps the newest MAX_REVISIONS.
+ * `source` is the brief the request was made for: if the visitor made new
+ * directions meanwhile, the answer belongs to old ones and is dropped.
+ */
+export function addRevision(
+  source: StructuredBrief,
+  id: string,
+  direction: Direction,
+  feedback: string,
+) {
+  updateGuestState((state) => {
+    if (!state.directions || !sameStructuredBrief(state.directions.source, source)) return state;
+    const saved = state.directions.revisions[id]?.versions ?? [];
+    const versions = [...saved, { direction, feedback }].slice(-MAX_REVISIONS);
+    return {
+      ...state,
+      directions: {
+        ...state.directions,
+        revisions: { ...state.directions.revisions, [id]: { versions, current: versions.length } },
+      },
+    };
+  });
+}
+
+/** Shows an earlier or later version of a direction (0 is the original). */
+export function showVersion(id: string, current: number) {
+  updateGuestState((state) => {
+    if (!state.directions) return state;
+    const versions = state.directions.revisions[id]?.versions ?? [];
+    return {
+      ...state,
+      directions: {
+        ...state.directions,
+        revisions: {
+          ...state.directions.revisions,
+          [id]: { versions, current: Math.max(0, Math.min(current, versions.length)) },
+        },
+      },
+    };
+  });
 }
 
 export function sameStructuredBrief(a: StructuredBrief, b: StructuredBrief) {
