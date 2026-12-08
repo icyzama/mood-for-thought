@@ -35,8 +35,8 @@ export function DirectionDetail({ direction, position, total, isSample = true, r
           <span
             className={`${sticker} col-start-1 w-fit max-w-full rotate-2 self-center justify-self-start bg-green text-left text-label md:col-span-full md:w-auto md:min-w-[168px] md:self-auto`}
           >
-            {isSample ? "SAMPLE" : "YOUR"} <span className="max-md:hidden">DIRECTION </span>{String(position).padStart(2, "0")} /{" "}
-            {String(total).padStart(2, "0")}
+            {isSample ? "SAMPLE" : "YOUR"} <span className="max-md:hidden">DIRECTION </span>
+            {String(position).padStart(2, "0")} / {String(total).padStart(2, "0")}
           </span>
           <h1 className="col-span-full mt-[13px] text-[clamp(35px,11vw,43px)] leading-[1.26] font-extrabold tracking-[-0.035em] uppercase md:mt-4 md:text-[clamp(42px,4.45vw,64px)] md:leading-[1.2] md:after:mt-2 md:after:block md:after:h-[10px] md:after:w-[min(100%,422px)] md:after:bg-(--board)">
             <span className="max-md:hidden">{direction.title}</span>

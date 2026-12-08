@@ -89,9 +89,7 @@ export function SiteHeader({ action, link = howItWorks, introLogo = false }: Pro
         className={`font-label text-label leading-[normal] font-bold max-md:absolute max-md:inset-x-0 max-md:top-[60px] max-md:border-b max-md:border-ink max-md:bg-cream max-md:px-[18px] max-md:pt-2 max-md:pb-[18px] max-md:*:flex max-md:*:min-h-11 max-md:*:items-center max-md:*:gap-[6px] max-md:[&>:last-child]:mt-2 max-md:[&>:last-child]:justify-center md:flex md:items-center md:gap-[35px] ${menuOpen ? "max-md:flex max-md:flex-col max-md:gap-1" : "max-md:hidden"}`}
       >
         <Link href={link.href}>{link.label}</Link>
-        <span className="text-muted">
-          PROJECTS · SOON
-        </span>
+        <span className="text-muted">PROJECTS · SOON</span>
         {action}
       </nav>
     </header>
