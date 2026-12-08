@@ -9,6 +9,20 @@ import { text } from "@/lib/schema-text";
 export const directionThemes = ["yellow", "pink", "green"] as const;
 export type Theme = (typeof directionThemes)[number];
 
+/**
+ * Font pairings a direction can suggest; the fonts themselves live in
+ * type-pairings.ts. The AI sees each id with the feel it suits.
+ */
+export const typePairingIds = [
+  "warm-serif",
+  "bold-sans",
+  "modern-tech",
+  "elegant-editorial",
+  "poster-condensed",
+  "retro-fun",
+] as const;
+export type TypePairing = (typeof typePairingIds)[number];
+
 export const paletteRoles = ["primary", "secondary", "accent", "background", "text"] as const;
 
 const hexColor = z
@@ -46,6 +60,11 @@ export const generatedDirectionSchema = z.object({
     .min(4)
     .max(4)
     .describe("Four colors that work together, including one light and one dark enough for text."),
+  typePairing: z
+    .enum(typePairingIds)
+    .describe(
+      "Real fonts that suit the mood: warm-serif (warm, nostalgic), bold-sans (bold, loud), modern-tech (modern, precise), elegant-editorial (elegant, premium), poster-condensed (punchy, poster-like), retro-fun (retro, playful).",
+    ),
   typeTitle: text(1, 40).describe("The type style in a few words, e.g. 'Friendly, chunky type'."),
   typeDescription: text(1, 90).describe("One sentence describing the letterforms."),
   feeling: text(1, 160).describe("One or two evocative sentences about how the brand feels."),
@@ -62,6 +81,8 @@ export type GeneratedDirection = z.infer<typeof generatedDirectionSchema>;
 
 export const directionSchema = generatedDirectionSchema.extend({
   id: z.string().min(1),
+  // Directions saved before font pairings existed don't have one.
+  typePairing: z.enum(typePairingIds).optional(),
 });
 export type Direction = z.infer<typeof directionSchema>;
 
