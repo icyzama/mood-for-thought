@@ -57,6 +57,10 @@ Every AI call goes through `generateStructured` in `src/lib/ai/openai.ts`. It se
 
 On a generated direction's page, the visitor describes a change and `POST /api/directions/refine` returns a full new version of that direction (`src/lib/ai/refine-direction.ts`). Versions are never overwritten: they are stored in the guest state under `directions.revisions`, keyed by direction id, with `current` pointing at the version on show (0 is the original). The newest eight refinements are kept. Because the history lives inside `directions`, generating new directions starts a fresh history, and an answer that arrives after the visitor made new directions is dropped. Sample directions keep the local note instead, since there is no brief to refine against.
 
+### Copying a palette
+
+On a direction's page each palette swatch is a button that copies its hex code, and **Copy as CSS** copies the palette as custom properties named after the colors (`--golden-yellow: #f7c945;`). See `src/features/directions/palette-swatches.tsx`. A `role="status"` line confirms each copy, so screen readers announce it too.
+
 ### References and moodboard
 
 The reference finder searches **Unsplash** through `GET /api/references` (`src/lib/references/unsplash.ts`). The key, `UNSPLASH_ACCESS_KEY`, stays on the server. Credits, links and the license come from Unsplash, never from the AI. Following Unsplash's API guidelines:
