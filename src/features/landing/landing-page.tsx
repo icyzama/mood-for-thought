@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { DoodleSquiggle } from "@/components/brand/doodles";
+import { DoodleSparkle, DoodleSquiggle } from "@/components/brand/doodles";
+import { MoodSticker } from "@/components/brand/mood-sticker";
 import { SiteFooter } from "@/components/ui/site-footer";
 import { SiteHeader } from "@/components/ui/site-header";
 import { LiveDemo } from "./live-demo";
@@ -188,13 +189,19 @@ export function LandingPage() {
         </section>
 
         <section className="mt-[30px] min-h-[160px] gap-6 rounded-[6px] bg-ink p-[18px] text-white md:mt-[66px] md:flex md:items-center md:justify-between md:p-8">
-          <div>
-            <h2 className="font-heading text-[23px] leading-[normal] font-extrabold md:text-[36px]">
-              READY WHEN YOU ARE.
-            </h2>
-            <p className="mt-[7px] text-[14px] md:mt-3 md:text-[16px]">
-              Your next idea doesn’t have to start perfect.
-            </p>
+          <div className="flex items-center gap-5">
+            <span aria-hidden="true" className="relative shrink-0 max-md:hidden">
+              <MoodSticker mood="wink" size={72} blink className="-rotate-6" />
+              <DoodleSparkle className="absolute -top-4 -right-4 size-8 text-yellow" />
+            </span>
+            <div>
+              <h2 className="font-heading text-[23px] leading-[normal] font-extrabold md:text-[36px]">
+                READY WHEN YOU ARE.
+              </h2>
+              <p className="mt-[7px] text-[14px] md:mt-3 md:text-[16px]">
+                Your next idea doesn’t have to start perfect.
+              </p>
+            </div>
           </div>
           <StartButton yellow className="mt-5 w-full md:mt-0 md:w-auto md:min-w-[240px]">
             START A NEW BRIEF
