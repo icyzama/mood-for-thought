@@ -1,8 +1,8 @@
 "use client";
 
-import Link from "next/link";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { MoodSticker } from "@/components/brand/mood-sticker";
+import { EmptyState } from "@/components/ui/empty-state";
 import { SiteFooter } from "@/components/ui/site-footer";
 import { SiteHeader } from "@/components/ui/site-header";
 import { NewBriefButton } from "@/features/briefs/new-brief-button";
@@ -22,8 +22,6 @@ import { BoardTile } from "./board-tile";
 
 const panel = "relative min-w-0 rounded-[7px] border-[1.5px] border-ink bg-white";
 const panelLabel = `${sticker} absolute -top-4 left-5 min-w-[141px] text-label`;
-const darkButton =
-  "inline-flex min-h-11 items-center rounded-[3px] border-[1.5px] border-ink bg-ink px-5 font-label text-action leading-[normal] font-bold text-white";
 
 /** Lets Unsplash know a photo was used. Fire and forget: the board doesn't depend on it. */
 function reportUse(reference: Reference) {
@@ -72,21 +70,14 @@ export function MoodboardPage({ directionId }: { directionId: string }) {
     return (
       <Shell link={backLink}>
         {hydrated ? (
-          <>
-            <h1 className="text-[clamp(32px,9vw,43px)] leading-[1.2] font-extrabold tracking-[-0.035em] md:text-[clamp(42px,4.45vw,64px)]">
-              THIS BOARD ISN’T HERE.
-            </h1>
-            <p className="mt-3 max-w-[560px] text-[14px] leading-[1.4] md:text-[17px]">
-              Moodboards belong to directions made from your own brief, and they’re kept in this
-              browser only.
-            </p>
-            <Link href="/create" className={`${darkButton} mt-6`}>
-              START YOUR BRIEF{" "}
-              <span aria-hidden="true" className="ml-[10px]">
-                ↗
-              </span>
-            </Link>
-          </>
+          <EmptyState
+            title="HMM, THIS BOARD"
+            highlight="ISN’T HERE."
+            action={{ href: "/create", label: "START YOUR BRIEF" }}
+          >
+            Moodboards belong to directions made from your own brief, and they’re kept in this
+            browser only.
+          </EmptyState>
         ) : (
           <p role="status" className="text-[14px] md:text-[17px]">
             Loading your board…
