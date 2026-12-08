@@ -19,6 +19,7 @@ import type { Reference } from "@/features/references/reference-schema";
 import { useHydrated } from "@/lib/use-hydrated";
 import { MAX_BOARD_ITEMS, type BoardItem } from "./board-schema";
 import { BoardTile } from "./board-tile";
+import { ExportButton } from "./export-button";
 
 const panel = "relative min-w-0 rounded-[7px] border-[1.5px] border-ink bg-white";
 const panelLabel = `${sticker} absolute -top-4 left-5 min-w-[141px] text-label`;
@@ -184,9 +185,12 @@ export function MoodboardPage({ directionId }: { directionId: string }) {
           <p role="status" className="sr-only">
             {announcement}
           </p>
-          <p className="mt-4 text-[13px] leading-[1.4] text-stone">
-            Your board is saved in this browser only. Clearing site data removes it.
-          </p>
+          <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
+            <p className="text-[13px] leading-[1.4] text-stone">
+              Your board is saved in this browser only. Clearing site data removes it.
+            </p>
+            {items.length > 0 && <ExportButton direction={direction} items={items} />}
+          </div>
         </section>
 
         <section
