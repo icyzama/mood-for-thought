@@ -1,6 +1,7 @@
 import { SiteFooter } from "@/components/ui/site-footer";
 import { SiteHeader } from "@/components/ui/site-header";
 import { NewBriefButton } from "@/features/briefs/new-brief-button";
+import { artStyle } from "./art-colors";
 import { DirectionArt } from "./direction-art";
 import type { ReactNode } from "react";
 import { DirectionNotes } from "./direction-notes";
@@ -29,6 +30,7 @@ export function DirectionDetail({ direction, position, total, isSample = true, r
         link={{ href: "/create/directions", label: "ALL DIRECTIONS" }}
       />
       <main
+        style={artStyle(direction.palette)}
         className={`mx-auto max-w-[1440px] px-5 pt-7 pb-[18px] md:px-[5.2%] md:pt-[39px] md:pb-[60px] ${themes[direction.theme]}`}
       >
         <div className="grid grid-cols-[minmax(0,1fr)_auto] items-start gap-x-5">
@@ -42,7 +44,9 @@ export function DirectionDetail({ direction, position, total, isSample = true, r
             <span className="max-md:hidden">{direction.title}</span>
             <span className="md:hidden">
               {titleLines[0]}{" "}
-              <span className="block w-full bg-(--board) px-[2px]">{titleLines[1]}</span>
+              <span className="block w-full bg-(--board) px-[2px] text-(--art-ink)">
+                {titleLines[1]}
+              </span>
             </span>
           </h1>
           <p className="col-span-full mt-3 text-[14px] leading-[1.3] md:col-span-1 md:mt-[14px] md:self-start md:text-[17px] md:leading-[1.4]">
@@ -71,25 +75,33 @@ export function DirectionDetail({ direction, position, total, isSample = true, r
             >
               THE MOODBOARD
             </h2>
-            <DirectionArt lines={direction.headline} theme={direction.theme} size="hero" />
-            <div className="flex flex-col justify-between gap-[18px] rounded-[3px] bg-green p-[11px] md:px-5 md:py-[18px]">
+            <DirectionArt
+              lines={direction.headline}
+              theme={direction.theme}
+              size="hero"
+              palette={direction.palette}
+            />
+            <div className="flex flex-col justify-between gap-[18px] rounded-[3px] border-[1.5px] border-ink bg-cream p-[11px] md:px-5 md:py-[18px]">
               <h3 className="font-heading text-[17px] leading-[normal] font-bold uppercase max-md:hidden">
                 {direction.paletteMood}
               </h3>
-              <ul className="flex gap-[9px] md:gap-[10px]" aria-label="Color palette">
+              <div aria-hidden="true" className="flex gap-[9px] md:gap-[10px]">
                 {direction.palette.map(({ name, hex }, index) => (
-                  <li
+                  <i
                     key={index}
                     style={{ backgroundColor: hex, animationDelay: `${300 + index * 90}ms` }}
                     title={`${name} ${hex.toUpperCase()}`}
-                    className="h-[38px] w-[min(23%,51px)] border border-ink/12 motion-safe:animate-pop md:h-[30px] md:w-[min(23%,60px)]"
-                  >
-                    <span className="sr-only">
-                      {name}, {hex.toUpperCase()}
-                    </span>
-                  </li>
+                    className="h-[38px] w-[min(23%,51px)] rounded-[3px] border-[1.5px] border-ink motion-safe:animate-pop md:h-[30px] md:w-[min(23%,60px)]"
+                  />
                 ))}
-              </ul>
+              </div>
+              <p className="sr-only">
+                Color palette:{" "}
+                {direction.palette
+                  .map(({ name, hex }) => `${name} ${hex.toUpperCase()}`)
+                  .join(", ")}
+                .
+              </p>
             </div>
             <div className="hidden items-center gap-6 rounded-[3px] border-[1.5px] border-ink bg-cream px-5 py-4 md:flex">
               <span
