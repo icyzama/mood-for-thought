@@ -4,7 +4,7 @@ import { text } from "@/lib/schema-text";
 // Shared by the browser, the API route and OpenAI Structured Outputs,
 // so every side agrees on exactly what a brief looks like.
 
-export const projectTypes = ["Branding", "Packaging"] as const;
+export const projectTypes = ["Branding", "Packaging", "Social", "Poster", "Website"] as const;
 export type ProjectType = (typeof projectTypes)[number];
 
 export const BRIEF_MAX_LENGTH = 4000;
