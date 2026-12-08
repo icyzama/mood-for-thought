@@ -2,6 +2,7 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { SiteFooter } from "@/components/ui/site-footer";
 import { SiteHeader } from "@/components/ui/site-header";
+import { LiveDemo } from "./live-demo";
 import { RotatingWord } from "./rotating-word";
 
 const steps = [
@@ -24,8 +25,6 @@ const steps = [
     color: "bg-pink",
   },
 ];
-
-const swatches = ["bg-green", "bg-yellow", "bg-pink", "bg-blue"];
 
 const sticker =
   "inline-block rotate-2 rounded-[3px] border-[1.5px] border-ink px-[10px] py-[7px] font-label text-label leading-[normal] font-bold text-ink motion-safe:hover:animate-wiggle";
@@ -86,36 +85,7 @@ export function LandingPage() {
             </small>
           </div>
           <div className="relative pt-[55px] motion-safe:animate-entrance-late md:pt-[93px]">
-            <span className={`${sticker} absolute top-[33px] -left-[30px] bg-pink max-md:hidden`}>
-              NO PERFECT PROMPT NEEDED
-            </span>
-            <aside
-              aria-label="Creative direction preview"
-              className="group relative min-h-[275px] rounded-lg border-[1.5px] border-ink bg-ink px-[22px] pt-7 pb-5 text-white md:min-h-[390px] md:px-[30px] md:pt-10 md:pb-[26px]"
-            >
-              <span className={`${sticker} absolute -top-5 left-[22px] bg-pink`}>
-                A LITTLE PREVIEW
-              </span>
-              <h2 className="font-heading text-[29px] leading-[1.15] font-extrabold md:text-[35px]">
-                THE CREATIVE
-                <br />
-                <strong className="text-[43px] text-yellow md:text-[55px]">SPARK</strong>
-              </h2>
-              <p className="mt-[18px] max-w-[335px] text-[14px] leading-[1.4] md:mt-[22px] md:text-[18px]">
-                From a brain dump to a brand world worth exploring.
-              </p>
-              <div className="mt-[30px] flex gap-[11px] md:mt-16 md:gap-[14px]" aria-hidden="true">
-                {swatches.map((color, index) => (
-                  <i
-                    key={color}
-                    className={`h-[45px] flex-1 rounded-[5px] md:h-[70px] ${color} motion-safe:transition-[translate] motion-safe:duration-200 ${index % 2 === 0 ? "motion-safe:group-hover:-translate-y-[5px]" : "motion-safe:group-hover:translate-y-[5px]"}`}
-                  />
-                ))}
-              </div>
-              <small className="mt-3 hidden font-label text-label leading-[normal] font-bold md:block">
-                01 &nbsp;/&nbsp; IDEA TO DIRECTION
-              </small>
-            </aside>
+            <LiveDemo />
           </div>
         </section>
 
