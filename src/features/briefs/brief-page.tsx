@@ -27,6 +27,46 @@ const structureResponseSchema = z.object({ brief: structuredBriefSchema });
 const sticker =
   "rounded-[3px] border-[1.5px] border-ink px-[10px] py-[6px] font-label leading-[1.2] font-bold text-ink motion-safe:hover:animate-wiggle";
 
+/** One-tap starting points, shown while the brief box is empty. */
+const exampleBriefs: { label: string; brief: string; types: readonly ProjectType[] }[] = [
+  {
+    label: "COFFEE CART",
+    brief:
+      "A late-night coffee cart for students. Cozy and a little electric, cheap enough to visit every day.",
+    types: ["Branding"],
+  },
+  {
+    label: "HOT SAUCE",
+    brief:
+      "Packaging for a small-batch hot sauce made by two sisters. Loud, funny and a little dangerous.",
+    types: ["Packaging"],
+  },
+  {
+    label: "BIKE NIGHT",
+    brief:
+      "Posters and social posts for a free community bike repair night. Friendly and DIY, never preachy.",
+    types: ["Poster", "Social"],
+  },
+];
+
+const steps = [
+  {
+    title: "We read your idea",
+    body: "We pull out who it’s for, how it should feel and what it has to include.",
+    color: "bg-green",
+  },
+  {
+    title: "You get three directions",
+    body: "Each one has a mood, colors and type, and a reason it fits.",
+    color: "bg-yellow",
+  },
+  {
+    title: "Remix it, then build a board",
+    body: "Ask for changes in plain words, then pin real photos to a moodboard.",
+    color: "bg-pink",
+  },
+];
+
 export function BriefPage() {
   const router = useRouter();
   const { draft, setDraft } = useBriefDraft();
@@ -82,69 +122,51 @@ export function BriefPage() {
   return (
     <div className="min-h-screen bg-ruled">
       <SiteHeader action={<NewBriefButton />} />
-      <main className="m-auto max-w-[1440px] px-5 pt-8 pb-[25px] md:px-[5.2%] md:py-[42px]">
-        <section aria-labelledby="hero-title" className="relative">
-          <span
-            className={`${sticker} inline-block min-w-[135px] rotate-3 bg-green text-center text-label`}
-          >
-            START HERE
-          </span>
+      <main className="m-auto max-w-[1440px] px-5 pt-7 pb-12 md:px-[5.2%] md:pt-9 md:pb-16">
+        <section aria-labelledby="hero-title">
+          <span className={`${sticker} inline-block rotate-3 bg-green text-label`}>START HERE</span>
           <h1
             id="hero-title"
-            className="mt-6 text-[clamp(34px,11vw,46px)] leading-[1.2] font-extrabold tracking-[-0.035em] md:text-[clamp(48px,4.86vw,70px)] md:leading-[1.3]"
+            className="mt-5 text-[clamp(34px,11vw,46px)] leading-[1.2] font-extrabold tracking-[-0.035em] md:mt-4 md:text-[clamp(40px,4vw,58px)] md:leading-[1.25]"
           >
-            <span className="max-md:hidden">EVERY BIG IDEA</span>
-            <span className="md:hidden">BIG IDEAS</span>
-            <br />
-            <span className="-ml-[.08em] highlight-sweep max-md:mt-[5px] max-md:inline-block max-md:px-[3px] md:px-[.08em]">
+            <span className="max-md:hidden">EVERY BIG IDEA </span>
+            <span className="md:hidden">
+              BIG IDEAS
+              <br />
+            </span>
+            <span className="-ml-[.08em] highlight-sweep px-[.08em] max-md:mt-[5px] max-md:inline-block">
               <span className="max-md:hidden">STARTS MESSY.</span>
               <span className="md:hidden">START MESSY.</span>
             </span>
           </h1>
-          <span
-            className={`${sticker} absolute top-[155px] left-[55%] inline-block -rotate-3 bg-pink text-label max-md:hidden`}
-          >
-            NO PERFECT PROMPT NEEDED
-          </span>
-          <p className="mt-2 max-w-[740px] text-[18px] leading-[1.45] max-md:hidden">
-            Drop your rough idea. We’ll find its feeling, shape a direction, and gather the right
+          <p className="mt-3 max-w-[640px] text-[15px] leading-[1.45] md:text-[18px]">
+            Drop your rough idea. We’ll find its feeling, shape a few directions, and gather real
             references.
           </p>
-          <p className="mt-[17px] text-[14px] leading-[1.45] md:hidden">
-            Tell us what you’re making. A sentence or a brain dump both work.
-          </p>
-          <div
-            aria-hidden="true"
-            className="absolute top-[34px] right-[5%] h-[90px] w-[110px] max-md:hidden *:absolute *:rounded-full *:border-[1.5px] *:border-ink"
-          >
-            <i className="top-0 left-[32px] size-[42px] bg-pink" />
-            <i className="top-[28px] left-[69px] size-[28px] bg-green" />
-            <i className="top-[47px] left-0 size-[22px] bg-yellow" />
-          </div>
         </section>
 
-        <div className="mt-[47px] md:mt-[68px] md:grid md:grid-cols-[minmax(0,811fr)_minmax(0,435fr)] md:items-stretch md:gap-[39px]">
+        <div className="mt-10 grid gap-10 md:mt-12 md:grid-cols-[minmax(0,811fr)_minmax(0,435fr)] md:items-start md:gap-[39px]">
           <section
             aria-labelledby="brief-title"
-            className="relative min-h-[429px] rounded-lg border-[1.5px] border-ink bg-white px-[19px] pt-[25px] pb-3 md:min-h-[376px] md:px-[34px] md:pt-7 md:pb-[14px]"
+            className="relative rounded-lg border-[1.5px] border-ink bg-white px-[19px] pt-[25px] pb-4 md:px-[34px] md:pt-7 md:pb-6"
           >
             <span
-              className={`${sticker} absolute -top-[15px] left-[18px] inline-block min-w-[135px] rotate-2 bg-pink text-label md:-top-5 md:left-[26px] md:min-w-0 md:bg-yellow`}
+              className={`${sticker} absolute -top-[15px] left-[18px] inline-block rotate-2 bg-yellow text-label md:-top-5 md:left-[26px]`}
             >
-              <span className="max-md:hidden">YOUR CREATIVE BRIEF</span>
-              <span className="md:hidden">YOUR BRIEF</span>
+              YOUR BRIEF
+            </span>
+            <span
+              className={`${sticker} absolute -top-5 right-[26px] -rotate-3 bg-pink text-label max-md:hidden`}
+            >
+              NO PERFECT PROMPT NEEDED
             </span>
             <h2
               id="brief-title"
               className="text-[23px] font-bold tracking-[-0.025em] md:text-[29px]"
             >
-              <span className="max-md:hidden">Tell us what you’re making</span>
-              <span className="md:hidden">What’s the idea?</span>
+              Tell us what you’re making
             </h2>
-            <p className="mt-[7px] text-[13px] text-muted md:mt-1 md:text-[14px]">
-              <span className="max-md:hidden">A sentence or a brain dump both work.</span>
-              <span className="md:hidden">No perfect prompt needed.</span>
-            </p>
+            <p className="mt-1 text-[14px] text-muted">A sentence or a brain dump both work.</p>
             <form onSubmit={previewDirections}>
               <label className="sr-only" htmlFor="brief">
                 Describe your creative idea
@@ -164,6 +186,26 @@ export function BriefPage() {
                 placeholder="I’m building a warm, modern brand for a neighborhood bakery. I want it to feel welcoming and handmade, but not too rustic."
                 className="mt-6 block h-[173px] w-full resize-y rounded-[5px] border-[1.5px] border-ink bg-cream p-[13px] text-[16px] leading-[1.45] placeholder:text-muted placeholder:opacity-100 md:mt-[25px] md:h-[135px] md:px-[18px] md:py-[17px] md:text-[17px]"
               />
+              {!brief.trim() && (
+                <div className="mt-3 flex flex-wrap items-center gap-2">
+                  <span className="font-label text-label font-bold text-stone">OR TRY:</span>
+                  {exampleBriefs.map((example) => (
+                    <button
+                      key={example.label}
+                      type="button"
+                      disabled={loading}
+                      onClick={() => {
+                        setDraft({ brief: example.brief, types: [...example.types] });
+                        setNotice("");
+                        document.getElementById("brief")?.focus();
+                      }}
+                      className={`${sticker} min-h-11 cursor-pointer bg-paper text-label md:min-h-9`}
+                    >
+                      {example.label}
+                    </button>
+                  ))}
+                </div>
+              )}
               {brief.length >= COUNTER_FROM && (
                 <p
                   id="brief-count"
@@ -173,19 +215,18 @@ export function BriefPage() {
                   {brief.length >= BRIEF_MAX_LENGTH && " · THAT’S THE LIMIT"}
                 </p>
               )}
-              <fieldset className="mt-4 md:flex md:items-center md:gap-5">
-                <legend className="mb-[7px] block font-label text-label leading-[normal] font-bold md:float-left md:mr-5 md:mb-0 md:py-[7px]">
-                  TYPE OF PROJECT
-                </legend>
-                <div className="flex flex-wrap gap-3">
+              <fieldset className="mt-6">
+                <legend className="mb-2 font-label text-label font-bold">TYPE OF PROJECT</legend>
+                <div className="flex flex-wrap gap-2">
                   {projectTypes.map((type) => (
                     <button
                       key={type}
                       type="button"
                       aria-pressed={types.includes(type)}
                       onClick={() => toggleType(type)}
-                      className={`min-h-11 min-w-[110px] cursor-pointer rounded-[3px] border-[1.5px] border-ink px-[10px] py-[6px] text-left font-label text-label leading-[normal] font-bold md:min-h-0 md:min-w-[112px] ${types.includes(type) ? "bg-green" : "bg-paper"}`}
+                      className={`min-h-11 cursor-pointer rounded-[3px] border-[1.5px] border-ink px-3 font-label text-label font-bold md:min-h-9 ${types.includes(type) ? "bg-green" : "bg-paper"}`}
                     >
+                      {types.includes(type) && <span aria-hidden="true">✓ </span>}
                       {type.toUpperCase()}
                     </button>
                   ))}
@@ -243,44 +284,35 @@ export function BriefPage() {
           </section>
 
           <aside
-            aria-labelledby="preview-title"
-            className="relative hidden min-h-[376px] flex-col rounded-lg border-[1.5px] border-ink bg-ink px-[26px] pt-7 pb-[26px] text-white md:flex"
+            aria-labelledby="next-title"
+            className="relative rounded-lg border-[1.5px] border-ink bg-ink px-[22px] pt-8 pb-6 text-white md:px-[26px]"
           >
             <span
-              className={`${sticker} absolute -top-5 left-[26px] inline-block -rotate-3 bg-pink text-label`}
+              className={`${sticker} absolute -top-[15px] left-[22px] inline-block -rotate-3 bg-pink text-label md:-top-5 md:left-[26px]`}
             >
-              A LITTLE PREVIEW
+              WHAT HAPPENS NEXT
             </span>
-            <h2 id="preview-title" className="text-[38px] leading-[1.1] font-extrabold">
-              THE CREATIVE
-              <br />
-              <strong className="text-[51px] text-yellow">SPARK</strong>
+            <h2 id="next-title" className="text-[28px] leading-[1.1] font-extrabold md:text-[34px]">
+              FROM BLUR TO <span className="text-yellow">BOARD</span>
             </h2>
-            <p className="mt-[18px] max-w-[312px] text-[15px] leading-[1.45]">
-              Your brief becomes multiple ways forward. Pick one, remix it, make it yours.
-            </p>
-            <div
-              aria-hidden="true"
-              className="mt-auto flex gap-[11px] pt-10 *:h-[70px] *:rounded-[5px]"
-            >
-              <i className="flex-1 bg-green" />
-              <i className="flex-1 bg-yellow" />
-              <i className="flex-1 bg-pink" />
-              <i className="flex-[.625] bg-blue" />
-            </div>
-            <span className="mt-5 font-label text-label leading-[normal] font-bold">
-              01 &nbsp;/&nbsp; IDEA TO DIRECTION
-            </span>
+            <ol className="mt-6 grid gap-5">
+              {steps.map((step, index) => (
+                <li key={step.title} className="grid grid-cols-[36px_1fr] items-start gap-3">
+                  <span
+                    aria-hidden="true"
+                    className={`grid size-9 place-items-center rounded-full border-[1.5px] border-white font-label text-label font-bold text-ink ${step.color}`}
+                  >
+                    {index + 1}
+                  </span>
+                  <div>
+                    <h3 className="text-[17px] font-bold">{step.title}</h3>
+                    <p className="mt-1 text-[14px] leading-[1.45] text-paper">{step.body}</p>
+                  </div>
+                </li>
+              ))}
+            </ol>
           </aside>
         </div>
-        <p className="mt-[35px] text-[15px] leading-[1.4] text-muted max-md:hidden">
-          A creative sidekick for when the brief is still a blur.
-        </p>
-        <span
-          className={`${sticker} mx-auto mt-5 block w-fit -rotate-2 bg-yellow text-label md:hidden`}
-        >
-          IDEA TO DIRECTION &nbsp;/&nbsp; 01
-        </span>
       </main>
       <SiteFooter />
     </div>
