@@ -28,7 +28,7 @@ const steps = [
 const swatches = ["bg-green", "bg-yellow", "bg-pink", "bg-blue"];
 
 const sticker =
-  "inline-block rotate-2 rounded-[3px] border-[1.5px] border-ink px-[10px] py-[7px] font-label text-[10px] leading-[normal] font-bold text-ink motion-safe:hover:animate-wiggle";
+  "inline-block rotate-2 rounded-[3px] border-[1.5px] border-ink px-[10px] py-[7px] font-label text-label leading-[normal] font-bold text-ink motion-safe:hover:animate-wiggle";
 
 function StartButton({
   children,
@@ -42,7 +42,7 @@ function StartButton({
   return (
     <Link
       href="/create"
-      className={`group/button inline-flex min-h-[50px] items-center justify-center gap-3 rounded-[4px] border-[1.5px] border-ink px-5 font-label text-[12px] leading-[normal] font-bold hover:opacity-[.82] motion-safe:transition-[translate,box-shadow,opacity] motion-safe:duration-180 motion-safe:hover:-translate-y-[3px] motion-safe:hover:shadow-[0_4px_0_var(--color-green)] motion-safe:focus-visible:-translate-y-[3px] motion-safe:focus-visible:shadow-[0_4px_0_var(--color-green)] motion-safe:active:translate-y-0 motion-safe:active:shadow-none ${yellow ? "bg-yellow text-ink" : "bg-ink text-white"} ${className}`}
+      className={`group/button inline-flex min-h-[50px] items-center justify-center gap-3 rounded-[4px] border-[1.5px] border-ink px-5 font-label text-action leading-[normal] font-bold hover:opacity-[.82] motion-safe:transition-[translate,box-shadow,opacity] motion-safe:duration-180 motion-safe:hover:-translate-y-[3px] motion-safe:hover:shadow-[0_4px_0_var(--color-green)] motion-safe:focus-visible:-translate-y-[3px] motion-safe:focus-visible:shadow-[0_4px_0_var(--color-green)] motion-safe:active:translate-y-0 motion-safe:active:shadow-none ${yellow ? "bg-yellow text-ink" : "bg-ink text-white"} ${className}`}
     >
       {children}{" "}
       <span
@@ -81,7 +81,7 @@ export function LandingPage() {
               world behind your next brand.
             </p>
             <StartButton className="max-md:w-full">LET’S FIND YOUR DIRECTION</StartButton>
-            <small className="mt-4 block font-label text-[9px] leading-[normal] font-bold md:mt-5 md:text-[10px]">
+            <small className="mt-4 block font-label text-label leading-[normal] font-bold md:mt-5">
               NO ACCOUNT NEEDED TO EXPLORE
             </small>
           </div>
@@ -112,7 +112,7 @@ export function LandingPage() {
                   />
                 ))}
               </div>
-              <small className="mt-3 hidden font-label text-[10px] leading-[normal] font-bold md:block">
+              <small className="mt-3 hidden font-label text-label leading-[normal] font-bold md:block">
                 01 &nbsp;/&nbsp; IDEA TO DIRECTION
               </small>
             </aside>

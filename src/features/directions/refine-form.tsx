@@ -15,9 +15,9 @@ import { directionSchema, REFINE_FEEDBACK_MAX_LENGTH } from "./direction-schema"
 
 const responseSchema = z.object({ direction: directionSchema });
 
-const mono = "font-label text-[10px] leading-[normal] font-bold";
+const mono = "font-label text-label leading-[normal] font-bold";
 const smallButton =
-  "inline-flex min-h-11 min-w-11 cursor-pointer items-center justify-center rounded-[3px] border-[1.5px] border-ink bg-white px-3 font-label text-[11px] leading-[normal] font-bold disabled:cursor-not-allowed disabled:opacity-40 md:min-h-9 md:min-w-9";
+  "inline-flex min-h-11 min-w-11 cursor-pointer items-center justify-center rounded-[3px] border-[1.5px] border-ink bg-white px-3 font-label text-label leading-[normal] font-bold disabled:cursor-not-allowed disabled:opacity-40 md:min-h-9 md:min-w-9";
 
 type Status = { kind: "idle" } | { kind: "loading" } | { kind: "error"; message: string };
 
@@ -124,14 +124,14 @@ export function RefineForm({ directionId }: { directionId: string }) {
         <button
           type="submit"
           disabled={loading}
-          className="mt-[14px] min-h-[43px] w-full cursor-pointer rounded-[3px] border-[1.5px] border-ink bg-ink px-5 font-label text-[12px] leading-[normal] font-bold text-white disabled:cursor-wait disabled:bg-stone"
+          className="mt-[14px] min-h-[43px] w-full cursor-pointer rounded-[3px] border-[1.5px] border-ink bg-ink px-5 font-label text-action leading-[normal] font-bold text-white disabled:cursor-wait disabled:bg-stone"
         >
           {loading ? "REFINING…" : "REFINE WITH AI"}{" "}
           <span aria-hidden="true" className="ml-[10px]">
             ↗
           </span>
         </button>
-        <p id="refine-feedback-help" className="mt-2 text-[12px] leading-[1.4] text-stone">
+        <p id="refine-feedback-help" className="mt-2 text-[13px] leading-[1.4] text-stone">
           The AI makes a new version. Your earlier versions stay here, in this browser.
         </p>
       </form>

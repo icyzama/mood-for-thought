@@ -12,7 +12,7 @@ export function DirectionsPage() {
         <DirectionsBoard />
         <Link
           href="/create"
-          className="mt-7 inline-flex min-h-11 items-center font-label text-[11px] leading-[normal] font-bold underline underline-offset-3"
+          className="mt-7 inline-flex min-h-11 items-center font-label text-label leading-[normal] font-bold underline underline-offset-3"
         >
           ← EDIT YOUR BRIEF
         </Link>

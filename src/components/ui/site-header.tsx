@@ -61,7 +61,7 @@ export function SiteHeader({ action, link = howItWorks, introLogo = false }: Pro
       <a
         href="#main-content"
         onClick={skipToContent}
-        className="absolute top-2 left-2 z-20 inline-flex min-h-11 -translate-y-[200%] items-center rounded-[3px] border-[1.5px] border-ink bg-yellow px-3 font-label text-[11px] font-bold focus:translate-y-0"
+        className="absolute top-2 left-2 z-20 inline-flex min-h-11 -translate-y-[200%] items-center rounded-[3px] border-[1.5px] border-ink bg-yellow px-3 font-label text-label font-bold focus:translate-y-0"
       >
         SKIP TO CONTENT
       </a>
@@ -86,11 +86,11 @@ export function SiteHeader({ action, link = howItWorks, introLogo = false }: Pro
         id="site-navigation"
         aria-label="Main navigation"
         onClick={closeAfterChoice}
-        className={`font-label text-[10px] leading-[normal] font-bold max-md:absolute max-md:inset-x-0 max-md:top-[60px] max-md:border-b max-md:border-ink max-md:bg-cream max-md:px-[18px] max-md:pt-2 max-md:pb-[18px] max-md:*:flex max-md:*:min-h-11 max-md:*:items-center max-md:*:gap-[6px] max-md:[&>:last-child]:mt-2 max-md:[&>:last-child]:justify-center md:flex md:items-center md:gap-[35px] ${menuOpen ? "max-md:flex max-md:flex-col max-md:gap-1" : "max-md:hidden"}`}
+        className={`font-label text-label leading-[normal] font-bold max-md:absolute max-md:inset-x-0 max-md:top-[60px] max-md:border-b max-md:border-ink max-md:bg-cream max-md:px-[18px] max-md:pt-2 max-md:pb-[18px] max-md:*:flex max-md:*:min-h-11 max-md:*:items-center max-md:*:gap-[6px] max-md:[&>:last-child]:mt-2 max-md:[&>:last-child]:justify-center md:flex md:items-center md:gap-[35px] ${menuOpen ? "max-md:flex max-md:flex-col max-md:gap-1" : "max-md:hidden"}`}
       >
         <Link href={link.href}>{link.label}</Link>
         <span className="text-muted">
-          PROJECTS <small className="text-[8px]">COMING SOON</small>
+          PROJECTS · SOON
         </span>
         {action}
       </nav>

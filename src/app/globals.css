@@ -141,6 +141,28 @@
   --font-label: var(--font-plex-mono);
 }
 
+/* Small mono labels (stickers, tags, step names). 12px is the floor so they
+   stay readable; phones get 13px. A little letter spacing keeps the capitals
+   from running together. */
+@utility text-label {
+  font-size: 13px;
+  letter-spacing: 0.06em;
+
+  @variant md {
+    font-size: 12px;
+  }
+}
+
+/* Mono text on buttons and links: one step bigger than labels. */
+@utility text-action {
+  font-size: 14px;
+  letter-spacing: 0.05em;
+
+  @variant md {
+    font-size: 13px;
+  }
+}
+
 /* Notebook-paper page background, with tighter lines on mobile. */
 @utility bg-ruled {
   background: repeating-linear-gradient(

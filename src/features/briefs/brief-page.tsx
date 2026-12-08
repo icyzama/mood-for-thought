@@ -85,7 +85,7 @@ export function BriefPage() {
       <main className="m-auto max-w-[1440px] px-5 pt-8 pb-[25px] md:px-[5.2%] md:py-[42px]">
         <section aria-labelledby="hero-title" className="relative">
           <span
-            className={`${sticker} inline-block min-w-[135px] rotate-3 bg-green text-center text-[10px]`}
+            className={`${sticker} inline-block min-w-[135px] rotate-3 bg-green text-center text-label`}
           >
             START HERE
           </span>
@@ -102,7 +102,7 @@ export function BriefPage() {
             </span>
           </h1>
           <span
-            className={`${sticker} absolute top-[155px] left-[55%] inline-block -rotate-3 bg-pink text-[10px] max-md:hidden`}
+            className={`${sticker} absolute top-[155px] left-[55%] inline-block -rotate-3 bg-pink text-label max-md:hidden`}
           >
             NO PERFECT PROMPT NEEDED
           </span>
@@ -129,7 +129,7 @@ export function BriefPage() {
             className="relative min-h-[429px] rounded-lg border-[1.5px] border-ink bg-white px-[19px] pt-[25px] pb-3 md:min-h-[376px] md:px-[34px] md:pt-7 md:pb-[14px]"
           >
             <span
-              className={`${sticker} absolute -top-[15px] left-[18px] inline-block min-w-[135px] rotate-2 bg-pink text-[10px] md:-top-5 md:left-[26px] md:min-w-0 md:bg-yellow`}
+              className={`${sticker} absolute -top-[15px] left-[18px] inline-block min-w-[135px] rotate-2 bg-pink text-label md:-top-5 md:left-[26px] md:min-w-0 md:bg-yellow`}
             >
               <span className="max-md:hidden">YOUR CREATIVE BRIEF</span>
               <span className="md:hidden">YOUR BRIEF</span>
@@ -167,14 +167,14 @@ export function BriefPage() {
               {brief.length >= COUNTER_FROM && (
                 <p
                   id="brief-count"
-                  className={`mt-1 text-right font-label text-[10px] font-bold ${brief.length >= BRIEF_MAX_LENGTH ? "text-ink" : "text-stone"}`}
+                  className={`mt-1 text-right font-label text-label font-bold ${brief.length >= BRIEF_MAX_LENGTH ? "text-ink" : "text-stone"}`}
                 >
                   {brief.length.toLocaleString("en")} / {BRIEF_MAX_LENGTH.toLocaleString("en")}
                   {brief.length >= BRIEF_MAX_LENGTH && " · THAT’S THE LIMIT"}
                 </p>
               )}
               <fieldset className="mt-4 md:flex md:items-center md:gap-5">
-                <legend className="mb-[7px] block font-label text-[9px] leading-[normal] font-bold md:float-left md:mr-5 md:mb-0 md:py-[7px] md:text-[10px]">
+                <legend className="mb-[7px] block font-label text-label leading-[normal] font-bold md:float-left md:mr-5 md:mb-0 md:py-[7px]">
                   TYPE OF PROJECT
                 </legend>
                 <div className="flex flex-wrap gap-3">
@@ -184,7 +184,7 @@ export function BriefPage() {
                       type="button"
                       aria-pressed={types.includes(type)}
                       onClick={() => toggleType(type)}
-                      className={`min-h-11 min-w-[110px] cursor-pointer rounded-[3px] border-[1.5px] border-ink px-[10px] py-[6px] text-left font-label text-[9px] leading-[normal] font-bold md:min-h-0 md:min-w-[112px] md:text-[10px] ${types.includes(type) ? "bg-green" : "bg-paper"}`}
+                      className={`min-h-11 min-w-[110px] cursor-pointer rounded-[3px] border-[1.5px] border-ink px-[10px] py-[6px] text-left font-label text-label leading-[normal] font-bold md:min-h-0 md:min-w-[112px] ${types.includes(type) ? "bg-green" : "bg-paper"}`}
                     >
                       {type.toUpperCase()}
                     </button>
@@ -196,7 +196,7 @@ export function BriefPage() {
                   type="submit"
                   disabled={loading}
                   aria-busy={loading}
-                  className="min-h-11 w-full cursor-pointer rounded-[3px] border-[1.5px] border-ink bg-ink px-5 font-label text-[12px] leading-[normal] font-bold text-white disabled:cursor-wait disabled:opacity-70 md:min-h-[43px] md:w-auto"
+                  className="min-h-11 w-full cursor-pointer rounded-[3px] border-[1.5px] border-ink bg-ink px-5 font-label text-action leading-[normal] font-bold text-white disabled:cursor-wait disabled:opacity-70 md:min-h-[43px] md:w-auto"
                 >
                   {loading ? "READING YOUR BRIEF…" : "PREVIEW DIRECTIONS"}{" "}
                   <span aria-hidden="true" className="ml-[10px]">
@@ -247,7 +247,7 @@ export function BriefPage() {
             className="relative hidden min-h-[376px] flex-col rounded-lg border-[1.5px] border-ink bg-ink px-[26px] pt-7 pb-[26px] text-white md:flex"
           >
             <span
-              className={`${sticker} absolute -top-5 left-[26px] inline-block -rotate-3 bg-pink text-[10px]`}
+              className={`${sticker} absolute -top-5 left-[26px] inline-block -rotate-3 bg-pink text-label`}
             >
               A LITTLE PREVIEW
             </span>
@@ -268,16 +268,16 @@ export function BriefPage() {
               <i className="flex-1 bg-pink" />
               <i className="flex-[.625] bg-blue" />
             </div>
-            <span className="mt-5 font-label text-[10px] leading-[normal] font-bold">
+            <span className="mt-5 font-label text-label leading-[normal] font-bold">
               01 &nbsp;/&nbsp; IDEA TO DIRECTION
             </span>
           </aside>
         </div>
-        <p className="mt-[35px] font-label text-[10px] leading-[normal] font-bold text-muted max-md:hidden">
-          A CREATIVE SIDEKICK FOR WHEN THE BRIEF IS STILL A BLUR.
+        <p className="mt-[35px] text-[15px] leading-[1.4] text-muted max-md:hidden">
+          A creative sidekick for when the brief is still a blur.
         </p>
         <span
-          className={`${sticker} mx-auto mt-5 block w-[199px] -rotate-2 bg-yellow text-[9px] md:hidden`}
+          className={`${sticker} mx-auto mt-5 block w-fit -rotate-2 bg-yellow text-label md:hidden`}
         >
           IDEA TO DIRECTION &nbsp;/&nbsp; 01
         </span>

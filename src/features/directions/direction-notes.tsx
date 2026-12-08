@@ -28,7 +28,7 @@ type Props = {
   moodboardHref?: string;
 };
 
-const mono = "font-label text-[10px] leading-[normal] font-bold";
+const mono = "font-label text-label leading-[normal] font-bold";
 
 export function DirectionNotes({
   directionId,
@@ -105,17 +105,17 @@ export function DirectionNotes({
             />
             <button
               type="submit"
-              className="mt-[14px] min-h-[43px] w-full cursor-pointer rounded-[3px] border-[1.5px] border-ink bg-ink px-5 font-label text-[12px] leading-[normal] font-bold text-white"
+              className="mt-[14px] min-h-[43px] w-full cursor-pointer rounded-[3px] border-[1.5px] border-ink bg-ink px-5 font-label text-action leading-[normal] font-bold text-white"
             >
               SAVE REFINEMENT NOTE{" "}
               <span aria-hidden="true" className="ml-[10px]">
                 ↗
               </span>
             </button>
-            <p id="refinement-note-help" className="mt-2 text-[12px] leading-[1.4] text-stone">
+            <p id="refinement-note-help" className="mt-2 text-[13px] leading-[1.4] text-stone">
               Notes stay in this tab. Start your own brief to refine directions with AI.
             </p>
-            <p role="status" className="text-[12px] leading-[1.4] text-stone not-empty:mt-2">
+            <p role="status" className="text-[13px] leading-[1.4] text-stone not-empty:mt-2">
               {status}
             </p>
           </form>
@@ -123,14 +123,14 @@ export function DirectionNotes({
         {moodboardHref ? (
           <Link
             href={moodboardHref}
-            className="mt-[18px] flex min-h-16 items-center justify-between gap-3 rounded-[3px] border-[1.5px] border-ink bg-yellow p-[13px] font-label text-[11px] leading-[1.35] font-bold motion-safe:transition-[translate,box-shadow] motion-safe:hover:-translate-y-[2px] motion-safe:hover:shadow-[3px_3px_0_var(--color-ink)]"
+            className="mt-[18px] flex min-h-16 items-center justify-between gap-3 rounded-[3px] border-[1.5px] border-ink bg-yellow p-[13px] font-label text-label leading-[1.35] font-bold motion-safe:transition-[translate,box-shadow] motion-safe:hover:-translate-y-[2px] motion-safe:hover:shadow-[3px_3px_0_var(--color-ink)]"
           >
             NEXT: FIND REAL PHOTOS &amp; BUILD THE MOODBOARD
             <span aria-hidden="true">↗</span>
           </Link>
         ) : (
-          <p className="mt-[18px] min-h-16 rounded-[3px] border border-ink bg-paper p-[13px] font-label text-[11px] leading-[1.35] font-bold">
-            START YOUR OWN BRIEF TO BUILD A MOODBOARD OF REAL PHOTOS.
+          <p className="mt-[18px] min-h-16 rounded-[3px] border border-ink bg-paper p-[13px] text-[15px] leading-[1.4]">
+            Start your own brief to build a moodboard of real photos.
           </p>
         )}
       </div>
