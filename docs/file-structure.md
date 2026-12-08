@@ -75,6 +75,8 @@ The reference finder searches **Unsplash** through `GET /api/references` (`src/l
 
 Each generated direction has one moodboard, stored in the guest state under `directions.boards`: up to 12 photos, each with a note and a small or big size. Like revisions, boards reset when new directions are made. Tiles are rearranged with buttons rather than drag and drop, so it works the same with a keyboard, a screen reader and on a phone.
 
+**Download PNG** draws the board on a canvas in the browser (`src/features/moodboard/export-board.ts`), so no server or library is involved. The image has the title, palette, photos in board order and size, notes, and the photographer credits Unsplash asks for. Photos are loaded with `crossOrigin="anonymous"`. Without it the browser would refuse to export a canvas holding images from another site. A photo that can't load becomes a labelled placeholder, and the status line counts it.
+
 ## Link previews
 
 Pages get Open Graph images from `opengraph-image.tsx` files, built at build time with `next/og`. `metadataBase` in `src/app/layout.tsx` turns their paths into full URLs: Vercel's `VERCEL_PROJECT_PRODUCTION_URL` when deployed, localhost otherwise. Generated directions are stored only in the visitor's browser, so the server can't draw them and their links use a general preview.
