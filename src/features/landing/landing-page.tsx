@@ -1,7 +1,10 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
+import { DoodleSparkle, DoodleSquiggle } from "@/components/brand/doodles";
+import { MoodSticker } from "@/components/brand/mood-sticker";
 import { SiteFooter } from "@/components/ui/site-footer";
 import { SiteHeader } from "@/components/ui/site-header";
+import { LiveDemo } from "./live-demo";
 import { RotatingWord } from "./rotating-word";
 
 const steps = [
@@ -10,22 +13,77 @@ const steps = [
     title: "DUMP THE IDEA",
     description: "Tell us what you’re making. A sentence or a brain dump both work.",
     color: "bg-green",
+    art: "note",
   },
   {
     number: "02",
     title: "FIND YOUR DIRECTION",
     description: "Explore three distinct creative directions shaped around your brief.",
     color: "bg-yellow",
+    art: "directions",
   },
   {
     number: "03",
     title: "MAKE IT YOURS",
     description: "Refine your favorite and collect references for your moodboard.",
     color: "bg-pink",
+    art: "board",
   },
-];
+] as const;
 
-const swatches = ["bg-green", "bg-yellow", "bg-pink", "bg-blue"];
+/** A tiny picture for each How it works step, drawn with plain shapes. */
+function StepArt({ art }: { art: (typeof steps)[number]["art"] }) {
+  if (art === "note") {
+    // A scribbled sticky note: the messy brief.
+    return (
+      <div className="relative h-full -rotate-2 rounded-[4px] border-[1.5px] border-ink bg-yellow/60 p-3">
+        <i className="absolute -top-2 left-1/2 h-4 w-12 -translate-x-1/2 rotate-3 bg-white/70" />
+        <svg viewBox="0 0 160 60" className="h-full w-full text-ink" aria-hidden="true">
+          <path
+            d="M6 12C30 6 52 16 78 10S120 6 150 12M6 30C26 24 48 34 70 28M6 48C40 42 70 52 110 44"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2.5"
+            strokeLinecap="round"
+            pathLength={1}
+            strokeDasharray={1}
+            className="motion-safe:animate-draw"
+          />
+        </svg>
+      </div>
+    );
+  }
+  if (art === "directions") {
+    // Three direction cards fanned out.
+    return (
+      <div className="relative h-full">
+        {[
+          "left-[6%] -rotate-6 bg-green",
+          "left-[34%] rotate-1 bg-pink z-10",
+          "left-[62%] rotate-6 bg-yellow",
+        ].map((place) => (
+          <div
+            key={place}
+            className={`absolute top-1 h-[88%] w-[32%] rounded-[4px] border-[1.5px] border-ink p-2 motion-safe:transition-transform motion-safe:duration-300 motion-safe:group-hover:-translate-y-1 ${place}`}
+          >
+            <i className="block h-3 w-1/2 rounded-[2px] bg-white" />
+            <i className="mt-2 block h-2 w-4/5 rounded-[2px] bg-ink/80" />
+            <i className="mt-1 block h-2 w-3/5 rounded-[2px] bg-ink/80" />
+          </div>
+        ))}
+      </div>
+    );
+  }
+  // A mini moodboard grid.
+  return (
+    <div className="grid h-full grid-cols-4 grid-rows-2 gap-[6px]">
+      <i className="col-span-2 row-span-2 rounded-[4px] border-[1.5px] border-ink bg-clay" />
+      <i className="rounded-[4px] border-[1.5px] border-ink bg-blue" />
+      <i className="rounded-[4px] border-[1.5px] border-ink bg-yellow" />
+      <i className="col-span-2 rounded-[4px] border-[1.5px] border-ink bg-green" />
+    </div>
+  );
+}
 
 const sticker =
   "inline-block rotate-2 rounded-[3px] border-[1.5px] border-ink px-[10px] py-[7px] font-label text-label leading-[normal] font-bold text-ink motion-safe:hover:animate-wiggle";
@@ -86,36 +144,7 @@ export function LandingPage() {
             </small>
           </div>
           <div className="relative pt-[55px] motion-safe:animate-entrance-late md:pt-[93px]">
-            <span className={`${sticker} absolute top-[33px] -left-[30px] bg-pink max-md:hidden`}>
-              NO PERFECT PROMPT NEEDED
-            </span>
-            <aside
-              aria-label="Creative direction preview"
-              className="group relative min-h-[275px] rounded-lg border-[1.5px] border-ink bg-ink px-[22px] pt-7 pb-5 text-white md:min-h-[390px] md:px-[30px] md:pt-10 md:pb-[26px]"
-            >
-              <span className={`${sticker} absolute -top-5 left-[22px] bg-pink`}>
-                A LITTLE PREVIEW
-              </span>
-              <h2 className="font-heading text-[29px] leading-[1.15] font-extrabold md:text-[35px]">
-                THE CREATIVE
-                <br />
-                <strong className="text-[43px] text-yellow md:text-[55px]">SPARK</strong>
-              </h2>
-              <p className="mt-[18px] max-w-[335px] text-[14px] leading-[1.4] md:mt-[22px] md:text-[18px]">
-                From a brain dump to a brand world worth exploring.
-              </p>
-              <div className="mt-[30px] flex gap-[11px] md:mt-16 md:gap-[14px]" aria-hidden="true">
-                {swatches.map((color, index) => (
-                  <i
-                    key={color}
-                    className={`h-[45px] flex-1 rounded-[5px] md:h-[70px] ${color} motion-safe:transition-[translate] motion-safe:duration-200 ${index % 2 === 0 ? "motion-safe:group-hover:-translate-y-[5px]" : "motion-safe:group-hover:translate-y-[5px]"}`}
-                  />
-                ))}
-              </div>
-              <small className="mt-3 hidden font-label text-label leading-[normal] font-bold md:block">
-                01 &nbsp;/&nbsp; IDEA TO DIRECTION
-              </small>
-            </aside>
+            <LiveDemo />
           </div>
         </section>
 
@@ -129,7 +158,11 @@ export function LandingPage() {
             id="how-title"
             className="mt-[25px] font-heading text-[34px] leading-[1.15] font-extrabold tracking-[-0.025em] md:mt-[34px] md:text-[clamp(34px,3.35vw,48px)]"
           >
-            FROM MESSY TO MEANINGFUL.
+            FROM MESSY TO{" "}
+            <span className="relative inline-block">
+              MEANINGFUL.
+              <DoodleSquiggle className="absolute -bottom-2 left-0 h-3 w-full text-pink" />
+            </span>
           </h2>
           <p className="mt-4 text-[14px] md:mt-[18px] md:text-[18px]">
             A little structure for your next big idea.
@@ -138,26 +171,37 @@ export function LandingPage() {
             {steps.map((step) => (
               <article
                 key={step.number}
-                className="min-h-[145px] rounded-[6px] border-[1.5px] border-ink bg-cream px-[18px] py-3 md:min-h-[246px] md:px-[22px] md:py-5 motion-safe:animate-on-scroll motion-safe:transition-[translate,box-shadow] motion-safe:duration-200 motion-safe:hover:-translate-y-[5px] motion-safe:hover:shadow-[5px_5px_0_var(--color-ink)]"
+                className="group flex min-h-[145px] flex-col rounded-[6px] border-[1.5px] border-ink bg-cream px-[18px] py-3 md:min-h-[246px] md:px-[22px] md:py-5 motion-safe:animate-on-scroll motion-safe:transition-[translate,box-shadow] motion-safe:duration-200 motion-safe:hover:-translate-y-[5px] motion-safe:hover:shadow-[5px_5px_0_var(--color-ink)]"
               >
-                <span className={`${sticker} min-w-[52px] ${step.color}`}>{step.number}</span>
+                <span className={`${sticker} min-w-[52px] self-start ${step.color}`}>
+                  {step.number}
+                </span>
                 <h3 className="mt-[14px] mb-2 font-heading text-[19px] leading-[normal] font-bold md:mt-[30px] md:mb-[14px] md:text-[23px]">
                   {step.title}
                 </h3>
                 <p className="text-[14px] leading-[1.45] md:text-[16px]">{step.description}</p>
+                <div aria-hidden="true" className="mt-5 h-[92px] md:mt-auto md:pt-6 md:h-[124px]">
+                  <StepArt art={step.art} />
+                </div>
               </article>
             ))}
           </div>
         </section>
 
         <section className="mt-[30px] min-h-[160px] gap-6 rounded-[6px] bg-ink p-[18px] text-white md:mt-[66px] md:flex md:items-center md:justify-between md:p-8">
-          <div>
-            <h2 className="font-heading text-[23px] leading-[normal] font-extrabold md:text-[36px]">
-              READY WHEN YOU ARE.
-            </h2>
-            <p className="mt-[7px] text-[14px] md:mt-3 md:text-[16px]">
-              Your next idea doesn’t have to start perfect.
-            </p>
+          <div className="flex items-center gap-5">
+            <span aria-hidden="true" className="relative shrink-0 max-md:hidden">
+              <MoodSticker mood="wink" size={72} blink className="-rotate-6" />
+              <DoodleSparkle className="absolute -top-4 -right-4 size-8 text-yellow" />
+            </span>
+            <div>
+              <h2 className="font-heading text-[23px] leading-[normal] font-extrabold md:text-[36px]">
+                READY WHEN YOU ARE.
+              </h2>
+              <p className="mt-[7px] text-[14px] md:mt-3 md:text-[16px]">
+                Your next idea doesn’t have to start perfect.
+              </p>
+            </div>
           </div>
           <StartButton yellow className="mt-5 w-full md:mt-0 md:w-auto md:min-w-[240px]">
             START A NEW BRIEF
