@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState, type FormEvent } from "react";
 import { SiteFooter } from "@/components/ui/site-footer";
-import { MoodSticker } from "@/components/brand/mood-sticker";
+import { DoodleArrow, DoodleSquiggle } from "@/components/brand/doodles";
 import { SiteHeader } from "@/components/ui/site-header";
 import {
   currentStructuredBrief,
@@ -12,12 +12,15 @@ import {
   useGuestState,
 } from "@/features/guest/guest-store";
 import { postJson } from "@/lib/post-json";
+import { useTypewriter } from "@/lib/use-typewriter";
 import { z } from "zod";
 import { projectTypes, useBriefDraft, type ProjectType } from "./brief-draft";
 import { BRIEF_MAX_LENGTH, structuredBriefSchema } from "./brief-schema";
 
 /** The character counter appears once the brief gets this close to the limit. */
 const COUNTER_FROM = BRIEF_MAX_LENGTH - 500;
+import { BriefMascot } from "./brief-mascot";
+import { LiveMood } from "./live-mood";
 import { NewBriefButton } from "./new-brief-button";
 
 type Status = { kind: "idle" } | { kind: "loading" } | { kind: "error"; message: string };
@@ -26,6 +29,14 @@ const structureResponseSchema = z.object({ brief: structuredBriefSchema });
 
 const sticker =
   "rounded-[3px] border-[1.5px] border-ink px-[10px] py-[6px] font-label leading-[1.2] font-bold text-ink motion-safe:hover:animate-wiggle";
+
+/** Ideas the empty brief box types out, one after another. */
+const placeholderIdeas = [
+  "I’m building a warm, modern brand for a neighborhood bakery. Welcoming and handmade, but not too rustic.",
+  "A zine about city birds. Funny, a bit punk, printed in two colors.",
+  "Packaging for a calm, minimal skincare line that still feels friendly.",
+  "A loud retro poster for our school’s 90s night.",
+] as const;
 
 /** One-tap starting points, shown while the brief box is empty. */
 const exampleBriefs: { label: string; brief: string; types: readonly ProjectType[] }[] = [
@@ -75,6 +86,8 @@ export function BriefPage() {
   const [notice, setNotice] = useState("");
   const [status, setStatus] = useState<Status>({ kind: "idle" });
   const loading = status.kind === "loading";
+  const [focused, setFocused] = useState(false);
+  const placeholder = useTypewriter(placeholderIdeas, !focused && !brief);
 
   function toggleType(type: ProjectType) {
     setDraft((draft) => ({
@@ -123,7 +136,7 @@ export function BriefPage() {
     <div className="min-h-screen bg-ruled">
       <SiteHeader action={<NewBriefButton />} />
       <main className="m-auto max-w-[1440px] px-5 pt-7 pb-12 md:px-[5.2%] md:pt-9 md:pb-16">
-        <section aria-labelledby="hero-title">
+        <section aria-labelledby="hero-title" className="relative">
           <span className={`${sticker} inline-block rotate-3 bg-green text-label`}>START HERE</span>
           <h1
             id="hero-title"
@@ -143,6 +156,18 @@ export function BriefPage() {
             Drop your rough idea. We’ll find its feeling, shape a few directions, and gather real
             references.
           </p>
+          {/* A sticker note with a doodled arrow down to the brief box. */}
+          <div
+            aria-hidden="true"
+            className="absolute top-[140px] left-[min(680px,58%)] max-md:hidden"
+          >
+            <span
+              className={`${sticker} absolute -top-[16px] left-[80px] -rotate-3 bg-pink text-label whitespace-nowrap`}
+            >
+              NO PERFECT PROMPT NEEDED
+            </span>
+            <DoodleArrow className="w-[95px] text-ink" />
+          </div>
         </section>
 
         <div className="mt-10 grid gap-10 md:mt-12 md:grid-cols-[minmax(0,811fr)_minmax(0,435fr)] md:items-start md:gap-[39px]">
@@ -155,11 +180,6 @@ export function BriefPage() {
             >
               YOUR BRIEF
             </span>
-            <span
-              className={`${sticker} absolute -top-5 right-[26px] -rotate-3 bg-pink text-label max-md:hidden`}
-            >
-              NO PERFECT PROMPT NEEDED
-            </span>
             <h2
               id="brief-title"
               className="text-[23px] font-bold tracking-[-0.025em] md:text-[29px]"
@@ -171,21 +191,30 @@ export function BriefPage() {
               <label className="sr-only" htmlFor="brief">
                 Describe your creative idea
               </label>
-              <textarea
-                id="brief"
-                required
-                value={brief}
-                onChange={(event) => {
-                  const value = event.target.value;
-                  setDraft((draft) => ({ ...draft, brief: value }));
-                  setNotice("");
-                  if (status.kind === "error") setStatus({ kind: "idle" });
-                }}
-                maxLength={BRIEF_MAX_LENGTH}
-                aria-describedby={brief.length >= COUNTER_FROM ? "brief-count" : undefined}
-                placeholder="I’m building a warm, modern brand for a neighborhood bakery. I want it to feel welcoming and handmade, but not too rustic."
-                className="mt-6 block h-[173px] w-full resize-y rounded-[5px] border-[1.5px] border-ink bg-cream p-[13px] text-[16px] leading-[1.45] placeholder:text-muted placeholder:opacity-100 md:mt-[25px] md:h-[135px] md:px-[18px] md:py-[17px] md:text-[17px]"
-              />
+              <div className="relative mt-14 md:mt-12">
+                <BriefMascot
+                  length={brief.trim().length}
+                  loading={loading}
+                  error={status.kind === "error"}
+                />
+                <textarea
+                  id="brief"
+                  required
+                  value={brief}
+                  onChange={(event) => {
+                    const value = event.target.value;
+                    setDraft((draft) => ({ ...draft, brief: value }));
+                    setNotice("");
+                    if (status.kind === "error") setStatus({ kind: "idle" });
+                  }}
+                  maxLength={BRIEF_MAX_LENGTH}
+                  aria-describedby={brief.length >= COUNTER_FROM ? "brief-count" : undefined}
+                  onFocus={() => setFocused(true)}
+                  onBlur={() => setFocused(false)}
+                  placeholder={placeholder}
+                  className="block h-[173px] w-full resize-y rounded-[5px] border-[1.5px] border-ink bg-cream p-[13px] text-[16px] leading-[1.45] placeholder:text-muted placeholder:opacity-100 md:mt-[25px] md:h-[135px] md:px-[18px] md:py-[17px] md:text-[17px]"
+                />
+              </div>
               {!brief.trim() && (
                 <div className="mt-3 flex flex-wrap items-center gap-2">
                   <span className="font-label text-label font-bold text-stone">OR TRY:</span>
@@ -215,6 +244,7 @@ export function BriefPage() {
                   {brief.length >= BRIEF_MAX_LENGTH && " · THAT’S THE LIMIT"}
                 </p>
               )}
+              {brief.trim() && <LiveMood brief={brief} compact />}
               <fieldset className="mt-6">
                 <legend className="mb-2 font-label text-label font-bold">TYPE OF PROJECT</legend>
                 <div className="flex flex-wrap gap-2">
@@ -250,14 +280,6 @@ export function BriefPage() {
               role="status"
               className="flex items-center gap-3 text-[14px] leading-[1.4] not-empty:mt-3"
             >
-              {/* While the AI works, the sticker switches to its thinking mood. */}
-              {loading && !notice && (
-                <MoodSticker
-                  mood="thinking"
-                  size={40}
-                  className="shrink-0 motion-safe:animate-bob"
-                />
-              )}
               {notice || (loading ? "Reading your brief. This takes a few seconds." : "")}
             </p>
             {status.kind === "error" && (
@@ -265,7 +287,6 @@ export function BriefPage() {
                 role="alert"
                 className="mt-3 flex items-start gap-3 rounded-[5px] border-[1.5px] border-ink bg-pink/20 px-[13px] py-[11px] text-[14px] leading-[1.4]"
               >
-                <MoodSticker mood="hmm" size={40} className="shrink-0 motion-safe:animate-pop" />
                 <div>
                   <p>{status.message}</p>
                   <p className="mt-1">
@@ -283,35 +304,45 @@ export function BriefPage() {
             )}
           </section>
 
-          <aside
-            aria-labelledby="next-title"
-            className="relative rounded-lg border-[1.5px] border-ink bg-ink px-[22px] pt-8 pb-6 text-white md:px-[26px]"
-          >
-            <span
-              className={`${sticker} absolute -top-[15px] left-[22px] inline-block -rotate-3 bg-pink text-label md:-top-5 md:left-[26px]`}
+          <div className="grid gap-10">
+            <LiveMood brief={brief} />
+            <aside
+              aria-labelledby="next-title"
+              className="relative rounded-lg border-[1.5px] border-ink bg-ink px-[22px] pt-8 pb-6 text-white md:px-[26px]"
             >
-              WHAT HAPPENS NEXT
-            </span>
-            <h2 id="next-title" className="text-[28px] leading-[1.1] font-extrabold md:text-[34px]">
-              FROM BLUR TO <span className="text-yellow">BOARD</span>
-            </h2>
-            <ol className="mt-6 grid gap-5">
-              {steps.map((step, index) => (
-                <li key={step.title} className="grid grid-cols-[36px_1fr] items-start gap-3">
-                  <span
-                    aria-hidden="true"
-                    className={`grid size-9 place-items-center rounded-full border-[1.5px] border-white font-label text-label font-bold text-ink ${step.color}`}
-                  >
-                    {index + 1}
-                  </span>
-                  <div>
-                    <h3 className="text-[17px] font-bold">{step.title}</h3>
-                    <p className="mt-1 text-[14px] leading-[1.45] text-paper">{step.body}</p>
-                  </div>
-                </li>
-              ))}
-            </ol>
-          </aside>
+              <span
+                className={`${sticker} absolute -top-[15px] left-[22px] inline-block -rotate-3 bg-pink text-label md:-top-5 md:left-[26px]`}
+              >
+                WHAT HAPPENS NEXT
+              </span>
+              <h2
+                id="next-title"
+                className="text-[28px] leading-[1.1] font-extrabold md:text-[34px]"
+              >
+                FROM BLUR TO{" "}
+                <span className="relative inline-block text-yellow">
+                  BOARD
+                  <DoodleSquiggle className="absolute -bottom-2 left-0 h-3 w-full text-yellow" />
+                </span>
+              </h2>
+              <ol className="mt-6 grid gap-5">
+                {steps.map((step, index) => (
+                  <li key={step.title} className="grid grid-cols-[36px_1fr] items-start gap-3">
+                    <span
+                      aria-hidden="true"
+                      className={`grid size-9 place-items-center rounded-full border-[1.5px] border-white font-label text-label font-bold text-ink ${step.color}`}
+                    >
+                      {index + 1}
+                    </span>
+                    <div>
+                      <h3 className="text-[17px] font-bold">{step.title}</h3>
+                      <p className="mt-1 text-[14px] leading-[1.45] text-paper">{step.body}</p>
+                    </div>
+                  </li>
+                ))}
+              </ol>
+            </aside>
+          </div>
         </div>
       </main>
       <SiteFooter />
