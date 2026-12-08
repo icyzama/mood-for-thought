@@ -8,6 +8,7 @@ import type { ReactNode } from "react";
 import { DirectionNotes } from "./direction-notes";
 import { splitTitle, type Direction } from "./direction-schema";
 import { sticker, themes } from "./styles";
+import { TypeCard } from "./type-card";
 
 type Props = {
   direction: Direction;
@@ -105,18 +106,7 @@ export function DirectionDetail({ direction, position, total, isSample = true, r
                 .
               </p>
             </div>
-            <div className="hidden items-center gap-6 rounded-[3px] border-[1.5px] border-ink bg-cream px-5 py-4 md:flex">
-              <span
-                aria-hidden="true"
-                className="font-heading text-[clamp(40px,5vw,72px)] leading-none font-extrabold"
-              >
-                Aa
-              </span>
-              <div>
-                <h3 className="text-[18px] leading-[1.25] font-bold">{direction.typeTitle}</h3>
-                <p className="mt-1 text-[13px] text-muted">{direction.typeDescription}</p>
-              </div>
-            </div>
+            <TypeCard direction={direction} />
             <div className="col-span-full min-h-[79px] rounded-[3px] bg-ink px-[13px] py-[11px] text-white md:min-h-0 md:px-[23px] md:py-5">
               <h3 className="font-label text-label leading-[normal] font-bold text-yellow">
                 THE FEELING
