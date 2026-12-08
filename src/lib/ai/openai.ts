@@ -39,6 +39,8 @@ type Request<Schema extends z.ZodType> = {
   schemaName: string;
   instructions: string;
   input: string;
+  /** Milliseconds to wait for one answer. Larger outputs need longer. Default: 60 seconds. */
+  timeout?: number;
 };
 
 /**
@@ -51,18 +53,22 @@ export async function generateStructured<Schema extends z.ZodType>({
   schemaName,
   instructions,
   input,
+  timeout,
 }: Request<Schema>): Promise<z.infer<Schema>> {
   const openai = getClient();
 
   for (let attempt = 1; attempt <= 2; attempt++) {
     let output: unknown;
     try {
-      const response = await openai.responses.parse({
-        model,
-        instructions,
-        input,
-        text: { format: zodTextFormat(schema, schemaName) },
-      });
+      const response = await openai.responses.parse(
+        {
+          model,
+          instructions,
+          input,
+          text: { format: zodTextFormat(schema, schemaName) },
+        },
+        timeout ? { timeout } : undefined,
+      );
       output = response.output_parsed;
     } catch (error) {
       if (error instanceof APIError) {

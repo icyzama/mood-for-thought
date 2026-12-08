@@ -1,5 +1,5 @@
 import { Fragment } from "react";
-import type { Theme } from "./styles";
+import type { Theme } from "./direction-schema";
 
 // The decorative headline block: a colored board with a square and a pill shape.
 // Colors come from the --board, --block and --pill variables set by the theme.
@@ -30,10 +30,10 @@ export function DirectionArt({ lines, theme, size = "card" }: Props) {
   return (
     <div aria-hidden="true" className={`${base} ${sizes[size]}`}>
       <p
-        className={`z-[1] font-heading font-extrabold [font-optical-sizing:none] ${headlineSize(size, theme)}`}
+        className={`z-[1] font-heading font-extrabold [overflow-wrap:anywhere] [font-optical-sizing:none] ${headlineSize(size, theme)}`}
       >
         {lines.map((line, index) => (
-          <Fragment key={line}>
+          <Fragment key={index}>
             {index > 0 && <br />}
             {line}
           </Fragment>
