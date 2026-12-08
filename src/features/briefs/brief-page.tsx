@@ -10,36 +10,15 @@ import {
   updateGuestState,
   useGuestState,
 } from "@/features/guest/guest-store";
+import { postJson } from "@/lib/post-json";
+import { z } from "zod";
 import { projectTypes, useBriefDraft, type ProjectType } from "./brief-draft";
-import { structuredBriefSchema, type BriefDraft, type StructuredBrief } from "./brief-schema";
+import { structuredBriefSchema } from "./brief-schema";
+import { NewBriefButton } from "./new-brief-button";
 
 type Status = { kind: "idle" } | { kind: "loading" } | { kind: "error"; message: string };
 
-/** Sends the draft to the brief API. Returns the structured brief or a message to show. */
-async function requestStructuredBrief(
-  draft: BriefDraft,
-): Promise<{ brief: StructuredBrief } | { error: string }> {
-  try {
-    const response = await fetch("/api/briefs/structure", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(draft),
-    });
-    const body: unknown = await response.json().catch(() => null);
-    if (response.ok && body && typeof body === "object" && "brief" in body) {
-      const parsed = structuredBriefSchema.safeParse(body.brief);
-      if (parsed.success) return { brief: parsed.data };
-    }
-    const message =
-      body && typeof body === "object" && "error" in body && typeof body.error === "string"
-        ? body.error
-        : "Something went wrong reading your brief. Please try again.";
-    return { error: message };
-  } catch {
-    return { error: "You seem to be offline. Check your connection and try again." };
-  }
-}
-import { NewBriefButton } from "./new-brief-button";
+const structureResponseSchema = z.object({ brief: structuredBriefSchema });
 
 const sticker =
   "rounded-[3px] border-[1.5px] border-ink px-[10px] py-[6px] font-label leading-[1.2] font-bold";
@@ -80,12 +59,18 @@ export function BriefPage() {
 
     setStatus({ kind: "loading" });
     const source = { brief: brief.trim(), types };
-    const result = await requestStructuredBrief(source);
+    const result = await postJson(
+      "/api/briefs/structure",
+      source,
+      structureResponseSchema,
+      "Something went wrong reading your brief. Please try again.",
+    );
     if ("error" in result) {
       setStatus({ kind: "error", message: result.error });
       return;
     }
-    updateGuestState((state) => ({ ...state, structured: { source, brief: result.brief } }));
+    const { brief: structured } = result.data;
+    updateGuestState((state) => ({ ...state, structured: { source, brief: structured } }));
     setStatus({ kind: "idle" });
     router.push("/create/directions");
   }

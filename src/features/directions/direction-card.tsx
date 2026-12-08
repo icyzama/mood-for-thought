@@ -1,9 +1,9 @@
 import Link from "next/link";
 import { DirectionArt } from "./direction-art";
-import type { SampleDirection } from "./sample-directions";
+import type { Direction } from "./direction-schema";
 import { sticker, themes } from "./styles";
 
-export function DirectionCard({ direction }: { direction: SampleDirection }) {
+export function DirectionCard({ direction }: { direction: Direction }) {
   return (
     <article
       className={`relative flex min-w-0 flex-col rounded-[7px] border-[1.5px] border-ink bg-white p-[11px] md:p-3 ${themes[direction.theme]}`}
