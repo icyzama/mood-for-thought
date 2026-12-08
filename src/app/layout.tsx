@@ -23,7 +23,14 @@ const labelFont = IBM_Plex_Mono({
   variable: "--font-plex-mono",
 });
 
+// Link previews need full URLs. Vercel sets VERCEL_PROJECT_PRODUCTION_URL at
+// build time; locally the dev server address is used.
+const siteUrl = process.env.VERCEL_PROJECT_PRODUCTION_URL
+  ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+  : `http://localhost:${process.env.PORT ?? 3000}`;
+
 export const metadata: Metadata = {
+  metadataBase: new URL(siteUrl),
   title: "Mood for Thought",
   description: "Turn a rough idea into a creative direction.",
 };
