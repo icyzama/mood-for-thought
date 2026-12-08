@@ -1,6 +1,8 @@
 "use client";
 
 import Link from "next/link";
+import { DoodleSparkle } from "@/components/brand/doodles";
+import { MoodSticker } from "@/components/brand/mood-sticker";
 import { useState, useSyncExternalStore, type FormEvent, type ReactNode } from "react";
 
 function subscribeToStorage(callback: () => void) {
@@ -67,6 +69,11 @@ export function DirectionNotes({
       <h2 id="design-notes-heading" className={labelClassName}>
         DESIGN NOTES
       </h2>
+      {/* The Mood Sticker cheering on the notes from the bottom corner, desktop only. */}
+      <span aria-hidden="true" className="absolute right-5 -bottom-7 max-md:hidden">
+        <MoodSticker mood="wink" size={52} blink className="rotate-6 motion-safe:animate-pop" />
+        <DoodleSparkle className="absolute -top-4 -right-4 size-7 text-ink" />
+      </span>
       {/* On mobile the notes start collapsed behind this toggle. */}
       <button
         type="button"

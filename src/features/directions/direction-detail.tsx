@@ -1,3 +1,4 @@
+import { DoodleSquiggle } from "@/components/brand/doodles";
 import { SiteFooter } from "@/components/ui/site-footer";
 import { SiteHeader } from "@/components/ui/site-header";
 import { NewBriefButton } from "@/features/briefs/new-brief-button";
@@ -40,8 +41,9 @@ export function DirectionDetail({ direction, position, total, isSample = true, r
             {isSample ? "SAMPLE" : "YOUR"} <span className="max-md:hidden">DIRECTION </span>
             {String(position).padStart(2, "0")} / {String(total).padStart(2, "0")}
           </span>
-          <h1 className="col-span-full mt-[13px] text-[clamp(35px,11vw,43px)] leading-[1.26] font-extrabold tracking-[-0.035em] uppercase md:mt-4 md:text-[clamp(42px,4.45vw,64px)] md:leading-[1.2] md:after:mt-2 md:after:block md:after:h-[10px] md:after:w-[min(100%,422px)] md:after:bg-(--board)">
+          <h1 className="col-span-full mt-[13px] text-[clamp(35px,11vw,43px)] leading-[1.26] font-extrabold tracking-[-0.035em] uppercase md:mt-4 md:text-[clamp(42px,4.45vw,64px)] md:leading-[1.2]">
             <span className="max-md:hidden">{direction.title}</span>
+            <DoodleSquiggle className="mt-1 block h-[16px] w-[min(100%,422px)] text-(--board) max-md:hidden" />
             <span className="md:hidden">
               {titleLines[0]}{" "}
               <span className="block w-full bg-(--board) px-[2px] text-(--art-ink)">
