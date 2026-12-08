@@ -6,6 +6,7 @@ import { artStyle } from "./art-colors";
 import { DirectionArt } from "./direction-art";
 import type { ReactNode } from "react";
 import { DirectionNotes } from "./direction-notes";
+import { PaletteSwatches } from "./palette-swatches";
 import { splitTitle, type Direction } from "./direction-schema";
 import { sticker, themes } from "./styles";
 
@@ -87,23 +88,7 @@ export function DirectionDetail({ direction, position, total, isSample = true, r
               <h3 className="font-heading text-[17px] leading-[normal] font-bold uppercase max-md:hidden">
                 {direction.paletteMood}
               </h3>
-              <div aria-hidden="true" className="flex gap-[9px] md:gap-[10px]">
-                {direction.palette.map(({ name, hex }, index) => (
-                  <i
-                    key={index}
-                    style={{ backgroundColor: hex, animationDelay: `${300 + index * 90}ms` }}
-                    title={`${name} ${hex.toUpperCase()}`}
-                    className="h-[38px] w-[min(23%,51px)] rounded-[3px] border-[1.5px] border-ink motion-safe:animate-pop md:h-[30px] md:w-[min(23%,60px)]"
-                  />
-                ))}
-              </div>
-              <p className="sr-only">
-                Color palette:{" "}
-                {direction.palette
-                  .map(({ name, hex }) => `${name} ${hex.toUpperCase()}`)
-                  .join(", ")}
-                .
-              </p>
+              <PaletteSwatches palette={direction.palette} />
             </div>
             <div className="hidden items-center gap-6 rounded-[3px] border-[1.5px] border-ink bg-cream px-5 py-4 md:flex">
               <span
