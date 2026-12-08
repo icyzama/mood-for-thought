@@ -20,7 +20,11 @@ export const emptyBrief: BriefDraft = { brief: "", types: ["Branding"] };
 
 /** The body the brief API accepts: the same draft, but the idea can't be blank. */
 export const briefRequestSchema = briefDraftSchema.extend({
-  brief: z.string().trim().min(1, "Describe your idea first.").max(BRIEF_MAX_LENGTH),
+  brief: z
+    .string()
+    .trim()
+    .min(1, "Describe your idea first.")
+    .max(BRIEF_MAX_LENGTH, "Your brief is a little long. Keep it under 4,000 characters."),
 });
 
 /**
