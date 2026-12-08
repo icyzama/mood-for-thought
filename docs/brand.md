@@ -44,10 +44,14 @@ One sticker, four faces. **Only Happy is the logo.** The other moods appear only
 
 ## Icons
 
-| File                     | What it is                                                                     |
-| ------------------------ | ------------------------------------------------------------------------------ |
-| `src/app/icon.svg`       | Browser tab icon (the simple sticker). Fixes the old 404.                      |
-| `src/app/apple-icon.tsx` | 180px home-screen icon: the sticker on a yellow tile, generated at build time. |
+| File                                                          | What it is                                                                                                      |
+| ------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------- |
+| `src/app/icon.svg`                                            | Browser tab icon (the simple sticker). Fixes the old 404.                                                       |
+| `src/app/apple-icon.tsx`                                      | 180px home-screen icon: the sticker on a yellow tile, generated at build time.                                  |
+| `src/app/opengraph-image.tsx`                                 | 1200×630 link preview for the site: the headline and a palette strip.                                           |
+| `src/app/create/directions/[directionId]/opengraph-image.tsx` | Link preview per direction. Samples show their art, title and palette; generated directions get a general card. |
+
+Link previews share their frame and colors through `src/lib/og.tsx`. ImageResponse only has Geist Regular built in, so headlines get a thin same-color outline (`heavy()`) to look bold without shipping a font file.
 
 ## Colors
 
