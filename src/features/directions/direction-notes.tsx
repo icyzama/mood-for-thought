@@ -87,7 +87,7 @@ export function DirectionNotes({
         <h3 className="font-heading text-[26px] leading-[1.2] font-bold">Why this works</h3>
         <p className="mt-[13px] text-[14px] leading-[1.35]">{guidance}</p>
         {refine ?? (
-          <form onSubmit={saveNote} className="mt-[clamp(24px,4.4vw,64px)]">
+          <form onSubmit={saveNote} className="mt-6 border-t border-dashed border-ink/40 pt-5">
             <label htmlFor="refinement-note" className={mono}>
               MAKE IT YOURS
             </label>

@@ -64,7 +64,7 @@ export function DirectionDetail({ direction, position, total, isSample = true, r
           </button>
         </div>
 
-        <div className="mt-[33px] grid grid-cols-1 gap-7 md:mt-[30px] md:gap-[29px] min-[901px]:grid-cols-[minmax(0,2.07fr)_minmax(0,1fr)]">
+        <div className="mt-[33px] grid grid-cols-1 gap-7 md:mt-[30px] md:gap-[29px] min-[901px]:grid-cols-[minmax(0,2.07fr)_minmax(0,1fr)] min-[901px]:items-start">
           <section
             aria-labelledby="moodboard-heading"
             className={`${panel} grid grid-cols-1 gap-[14px] px-[15px] pt-[14px] pb-[15px] md:grid-cols-[minmax(0,360fr)_minmax(0,424fr)] md:grid-rows-[minmax(127px,auto)_minmax(134px,auto)_minmax(160px,auto)] md:gap-[15px] md:px-6 md:pt-[27px] md:pb-6`}

@@ -70,7 +70,7 @@ export function RefineForm({ directionId }: { directionId: string }) {
   }
 
   return (
-    <div className="mt-[clamp(24px,4.4vw,64px)]">
+    <div className="mt-6 border-t border-dashed border-ink/40 pt-5">
       {versions.length > 1 && (
         <div className="mb-5 rounded-[5px] border-[1.5px] border-ink bg-paper p-3">
           <div className="flex items-center justify-between gap-3">
