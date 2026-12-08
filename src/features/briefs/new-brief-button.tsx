@@ -1,16 +1,15 @@
 "use client";
 
 import { usePathname, useRouter } from "next/navigation";
-import { emptyBrief, useBriefDraft } from "./brief-draft";
+import { resetGuestBrief } from "./brief-draft";
 
 /** Header action that clears the draft and returns to an empty brief form. */
 export function NewBriefButton() {
-  const { setDraft } = useBriefDraft();
   const pathname = usePathname();
   const router = useRouter();
 
   function startNewBrief() {
-    setDraft(emptyBrief);
+    resetGuestBrief();
     if (pathname === "/create") {
       document.getElementById("brief")?.focus();
     } else {
