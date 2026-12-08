@@ -5,6 +5,7 @@ import { z } from "zod";
 import { boardSchema, MAX_BOARD_ITEMS, type BoardItem } from "@/features/moodboard/board-schema";
 import type { Reference } from "@/features/references/reference-schema";
 import {
+  BRIEF_MAX_LENGTH,
   briefDraftSchema,
   emptyBrief,
   structuredBriefSchema,
@@ -24,7 +25,8 @@ import {
  * key, until they sign in and save. There are no database rows for guests.
  *
  * `version` lets a future release change the shape safely: stored data with an
- * unknown version (or that fails validation) is discarded instead of crashing.
+ * unknown version is discarded instead of crashing. If only some fields fail
+ * validation, the valid ones are kept (see `salvage`).
  */
 
 const STORAGE_KEY = "mood-for-thought:guest";
@@ -81,11 +83,40 @@ const listeners = new Set<() => void>();
 function parse(raw: string | null): GuestState {
   if (!raw) return emptyGuestState;
   try {
-    const result = guestStateSchema.safeParse(JSON.parse(raw));
-    return result.success ? result.data : emptyGuestState;
+    const json: unknown = JSON.parse(raw);
+    const result = guestStateSchema.safeParse(json);
+    return result.success ? result.data : salvage(json);
   } catch {
     return emptyGuestState;
   }
+}
+
+/**
+ * Keeps whatever parts of stored data are still valid, so one bad field (for
+ * example an over-long draft) doesn't throw away the visitor's directions.
+ */
+function salvage(json: unknown): GuestState {
+  if (!json || typeof json !== "object" || !("version" in json)) return emptyGuestState;
+  if (json.version !== GUEST_STATE_VERSION) return emptyGuestState;
+  const stored = json as Record<string, unknown>;
+  const { shape } = guestStateSchema;
+  const structured = shape.structured.safeParse(stored.structured);
+  const directions = shape.directions.safeParse(stored.directions);
+  // A draft that is only too long is cut to the limit rather than lost.
+  const rawDraft = stored.draft as { brief?: unknown } | undefined;
+  const draft =
+    typeof rawDraft?.brief === "string"
+      ? shape.draft.safeParse({
+          ...rawDraft,
+          brief: rawDraft.brief.slice(0, BRIEF_MAX_LENGTH),
+        })
+      : null;
+  return {
+    version: GUEST_STATE_VERSION,
+    draft: draft?.success ? draft.data : emptyGuestState.draft,
+    structured: structured.success ? structured.data : null,
+    directions: directions.success ? directions.data : null,
+  };
 }
 
 function read(): GuestState {

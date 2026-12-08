@@ -14,7 +14,10 @@ import {
 import { postJson } from "@/lib/post-json";
 import { z } from "zod";
 import { projectTypes, useBriefDraft, type ProjectType } from "./brief-draft";
-import { structuredBriefSchema } from "./brief-schema";
+import { BRIEF_MAX_LENGTH, structuredBriefSchema } from "./brief-schema";
+
+/** The character counter appears once the brief gets this close to the limit. */
+const COUNTER_FROM = BRIEF_MAX_LENGTH - 500;
 import { NewBriefButton } from "./new-brief-button";
 
 type Status = { kind: "idle" } | { kind: "loading" } | { kind: "error"; message: string };
@@ -22,7 +25,7 @@ type Status = { kind: "idle" } | { kind: "loading" } | { kind: "error"; message:
 const structureResponseSchema = z.object({ brief: structuredBriefSchema });
 
 const sticker =
-  "rounded-[3px] border-[1.5px] border-ink px-[10px] py-[6px] font-label leading-[1.2] font-bold motion-safe:hover:animate-wiggle";
+  "rounded-[3px] border-[1.5px] border-ink px-[10px] py-[6px] font-label leading-[1.2] font-bold text-ink motion-safe:hover:animate-wiggle";
 
 export function BriefPage() {
   const router = useRouter();
@@ -156,9 +159,20 @@ export function BriefPage() {
                   setNotice("");
                   if (status.kind === "error") setStatus({ kind: "idle" });
                 }}
+                maxLength={BRIEF_MAX_LENGTH}
+                aria-describedby={brief.length >= COUNTER_FROM ? "brief-count" : undefined}
                 placeholder="I’m building a warm, modern brand for a neighborhood bakery. I want it to feel welcoming and handmade, but not too rustic."
                 className="mt-6 block h-[173px] w-full resize-y rounded-[5px] border-[1.5px] border-ink bg-cream p-[13px] text-[16px] leading-[1.45] placeholder:text-muted placeholder:opacity-100 md:mt-[25px] md:h-[135px] md:px-[18px] md:py-[17px] md:text-[17px]"
               />
+              {brief.length >= COUNTER_FROM && (
+                <p
+                  id="brief-count"
+                  className={`mt-1 text-right font-label text-[10px] font-bold ${brief.length >= BRIEF_MAX_LENGTH ? "text-ink" : "text-stone"}`}
+                >
+                  {brief.length.toLocaleString("en")} / {BRIEF_MAX_LENGTH.toLocaleString("en")}
+                  {brief.length >= BRIEF_MAX_LENGTH && " · THAT’S THE LIMIT"}
+                </p>
+              )}
               <fieldset className="mt-4 md:flex md:items-center md:gap-5">
                 <legend className="mb-[7px] block font-label text-[9px] leading-[normal] font-bold md:float-left md:mr-5 md:mb-0 md:py-[7px] md:text-[10px]">
                   TYPE OF PROJECT

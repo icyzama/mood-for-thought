@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState, type MouseEvent, type ReactNode } from "react";
+import { useEffect, useRef, useState, type MouseEvent, type ReactNode } from "react";
 import { Logo } from "@/components/brand/logo";
 
 type Props = {
@@ -17,16 +17,33 @@ const howItWorks = { href: "/#how-it-works", label: "HOW IT WORKS" };
 
 export function SiteHeader({ action, link = howItWorks, introLogo = false }: Props) {
   const [menuOpen, setMenuOpen] = useState(false);
+  const headerRef = useRef<HTMLElement>(null);
 
-  // Let Escape close the mobile menu.
+  // Let Escape, or a tap anywhere outside the header, close the mobile menu.
   useEffect(() => {
     if (!menuOpen) return;
     const closeOnEscape = (event: KeyboardEvent) => {
       if (event.key === "Escape") setMenuOpen(false);
     };
+    const closeOnOutsideTap = (event: PointerEvent) => {
+      if (!headerRef.current?.contains(event.target as Node)) setMenuOpen(false);
+    };
     window.addEventListener("keydown", closeOnEscape);
-    return () => window.removeEventListener("keydown", closeOnEscape);
+    window.addEventListener("pointerdown", closeOnOutsideTap);
+    return () => {
+      window.removeEventListener("keydown", closeOnEscape);
+      window.removeEventListener("pointerdown", closeOnOutsideTap);
+    };
   }, [menuOpen]);
+
+  // Moves keyboard focus past the header to the page's main content.
+  function skipToContent(event: MouseEvent<HTMLAnchorElement>) {
+    const main = document.querySelector("main");
+    if (!main) return;
+    event.preventDefault();
+    main.tabIndex = -1;
+    main.focus();
+  }
 
   // Close the mobile menu after any link or button inside it is used.
   function closeAfterChoice(event: MouseEvent<HTMLElement>) {
@@ -36,8 +53,23 @@ export function SiteHeader({ action, link = howItWorks, introLogo = false }: Pro
   }
 
   return (
-    <header className="relative z-10 flex h-[61px] items-center justify-between border-b border-ink bg-cream px-[18px] md:h-[66px] md:px-[2.4%]">
-      <Link href="/" aria-label="Mood for Thought, home">
+    <header
+      ref={headerRef}
+      className="relative z-10 flex h-[61px] items-center justify-between border-b border-ink bg-cream px-[18px] md:h-[66px] md:px-[2.4%]"
+    >
+      {/* Hidden until a keyboard user tabs to it. */}
+      <a
+        href="#main-content"
+        onClick={skipToContent}
+        className="absolute top-2 left-2 z-20 inline-flex min-h-11 -translate-y-[200%] items-center rounded-[3px] border-[1.5px] border-ink bg-yellow px-3 font-label text-[11px] font-bold focus:translate-y-0"
+      >
+        SKIP TO CONTENT
+      </a>
+      <Link
+        href="/"
+        aria-label="Mood for Thought, home"
+        className="inline-flex min-h-11 items-center"
+      >
         <Logo intro={introLogo} />
       </Link>
       <button

@@ -51,3 +51,4 @@ The landing headline "GOOD IDEAS START WITH A ___" cycles through short phrases 
 - Keep phrases at **12 characters or fewer** so they fit on one line on a 375px phone and the page never jumps.
 - Screen readers always hear the first phrase ("LITTLE MESS."), not the changing ones.
 - Visitors who prefer reduced motion see only the first phrase.
+- Hovering the phrase holds it still so it can be read, and it pauses while the tab is in the background.
