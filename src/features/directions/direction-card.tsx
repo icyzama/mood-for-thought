@@ -31,17 +31,18 @@ export function DirectionCard({ direction, index = 0 }: Props) {
         <p className="mt-[10px] mb-[18px] text-[13px] leading-[1.4] md:mt-[7px] md:mb-2">
           {direction.description}
         </p>
-        <ul aria-label="Palette" className="mb-4 flex w-full gap-[6px] md:mt-2">
+        <div aria-hidden="true" className="mb-4 flex w-full gap-[6px] md:mt-2">
           {direction.palette.map((swatch) => (
-            <li
+            <i
               key={swatch.hex + swatch.role}
               style={{ backgroundColor: swatch.hex }}
               className="h-5 flex-1 rounded-[3px] border-[1.5px] border-ink"
-            >
-              <span className="sr-only">{swatch.name}</span>
-            </li>
+            />
           ))}
-        </ul>
+        </div>
+        <p className="sr-only">
+          Palette: {direction.palette.map((swatch) => swatch.name).join(", ")}.
+        </p>
         {/* The ::after layer stretches the link over the whole card, so the card is clickable. */}
         <Link
           href={`/create/directions/${direction.id}`}
