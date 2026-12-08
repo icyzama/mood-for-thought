@@ -1,6 +1,8 @@
+import { DoodleSquiggle } from "@/components/brand/doodles";
 import { SiteFooter } from "@/components/ui/site-footer";
 import { SiteHeader } from "@/components/ui/site-header";
 import { NewBriefButton } from "@/features/briefs/new-brief-button";
+import { artStyle } from "./art-colors";
 import { DirectionArt } from "./direction-art";
 import type { ReactNode } from "react";
 import { DirectionNotes } from "./direction-notes";
@@ -29,6 +31,7 @@ export function DirectionDetail({ direction, position, total, isSample = true, r
         link={{ href: "/create/directions", label: "ALL DIRECTIONS" }}
       />
       <main
+        style={artStyle(direction.palette)}
         className={`mx-auto max-w-[1440px] px-5 pt-7 pb-[18px] md:px-[5.2%] md:pt-[39px] md:pb-[60px] ${themes[direction.theme]}`}
       >
         <div className="grid grid-cols-[minmax(0,1fr)_auto] items-start gap-x-5">
@@ -38,11 +41,14 @@ export function DirectionDetail({ direction, position, total, isSample = true, r
             {isSample ? "SAMPLE" : "YOUR"} <span className="max-md:hidden">DIRECTION </span>
             {String(position).padStart(2, "0")} / {String(total).padStart(2, "0")}
           </span>
-          <h1 className="col-span-full mt-[13px] text-[clamp(35px,11vw,43px)] leading-[1.26] font-extrabold tracking-[-0.035em] uppercase md:mt-4 md:text-[clamp(42px,4.45vw,64px)] md:leading-[1.2] md:after:mt-2 md:after:block md:after:h-[10px] md:after:w-[min(100%,422px)] md:after:bg-(--board)">
+          <h1 className="col-span-full mt-[13px] text-[clamp(35px,11vw,43px)] leading-[1.26] font-extrabold tracking-[-0.035em] uppercase md:mt-4 md:text-[clamp(42px,4.45vw,64px)] md:leading-[1.2]">
             <span className="max-md:hidden">{direction.title}</span>
+            <DoodleSquiggle className="mt-1 block h-[16px] w-[min(100%,422px)] text-(--board) max-md:hidden" />
             <span className="md:hidden">
               {titleLines[0]}{" "}
-              <span className="block w-full bg-(--board) px-[2px]">{titleLines[1]}</span>
+              <span className="block w-full bg-(--board) px-[2px] text-(--art-ink)">
+                {titleLines[1]}
+              </span>
             </span>
           </h1>
           <p className="col-span-full mt-3 text-[14px] leading-[1.3] md:col-span-1 md:mt-[14px] md:self-start md:text-[17px] md:leading-[1.4]">
@@ -60,7 +66,7 @@ export function DirectionDetail({ direction, position, total, isSample = true, r
           </button>
         </div>
 
-        <div className="mt-[33px] grid grid-cols-1 gap-7 md:mt-[30px] md:gap-[29px] min-[901px]:grid-cols-[minmax(0,2.07fr)_minmax(0,1fr)]">
+        <div className="mt-[33px] grid grid-cols-1 gap-7 md:mt-[30px] md:gap-[29px] min-[901px]:grid-cols-[minmax(0,2.07fr)_minmax(0,1fr)] min-[901px]:items-start">
           <section
             aria-labelledby="moodboard-heading"
             className={`${panel} grid grid-cols-1 gap-[14px] px-[15px] pt-[14px] pb-[15px] md:grid-cols-[minmax(0,360fr)_minmax(0,424fr)] md:grid-rows-[minmax(127px,auto)_minmax(134px,auto)_minmax(160px,auto)] md:gap-[15px] md:px-6 md:pt-[27px] md:pb-6`}
@@ -71,25 +77,33 @@ export function DirectionDetail({ direction, position, total, isSample = true, r
             >
               THE MOODBOARD
             </h2>
-            <DirectionArt lines={direction.headline} theme={direction.theme} size="hero" />
-            <div className="flex flex-col justify-between gap-[18px] rounded-[3px] bg-green p-[11px] md:px-5 md:py-[18px]">
+            <DirectionArt
+              lines={direction.headline}
+              theme={direction.theme}
+              size="hero"
+              palette={direction.palette}
+            />
+            <div className="flex flex-col justify-between gap-[18px] rounded-[3px] border-[1.5px] border-ink bg-cream p-[11px] md:px-5 md:py-[18px]">
               <h3 className="font-heading text-[17px] leading-[normal] font-bold uppercase max-md:hidden">
                 {direction.paletteMood}
               </h3>
-              <ul className="flex gap-[9px] md:gap-[10px]" aria-label="Color palette">
+              <div aria-hidden="true" className="flex gap-[9px] md:gap-[10px]">
                 {direction.palette.map(({ name, hex }, index) => (
-                  <li
+                  <i
                     key={index}
                     style={{ backgroundColor: hex, animationDelay: `${300 + index * 90}ms` }}
                     title={`${name} ${hex.toUpperCase()}`}
-                    className="h-[38px] w-[min(23%,51px)] border border-ink/12 motion-safe:animate-pop md:h-[30px] md:w-[min(23%,60px)]"
-                  >
-                    <span className="sr-only">
-                      {name}, {hex.toUpperCase()}
-                    </span>
-                  </li>
+                    className="h-[38px] w-[min(23%,51px)] rounded-[3px] border-[1.5px] border-ink motion-safe:animate-pop md:h-[30px] md:w-[min(23%,60px)]"
+                  />
                 ))}
-              </ul>
+              </div>
+              <p className="sr-only">
+                Color palette:{" "}
+                {direction.palette
+                  .map(({ name, hex }) => `${name} ${hex.toUpperCase()}`)
+                  .join(", ")}
+                .
+              </p>
             </div>
             <div className="hidden items-center gap-6 rounded-[3px] border-[1.5px] border-ink bg-cream px-5 py-4 md:flex">
               <span

@@ -1,6 +1,8 @@
 "use client";
 
 import Link from "next/link";
+import { DoodleSparkle } from "@/components/brand/doodles";
+import { MoodSticker } from "@/components/brand/mood-sticker";
 import { useState, useSyncExternalStore, type FormEvent, type ReactNode } from "react";
 
 function subscribeToStorage(callback: () => void) {
@@ -67,6 +69,11 @@ export function DirectionNotes({
       <h2 id="design-notes-heading" className={labelClassName}>
         DESIGN NOTES
       </h2>
+      {/* The Mood Sticker cheering on the notes from the bottom corner, desktop only. */}
+      <span aria-hidden="true" className="absolute right-5 -bottom-7 max-md:hidden">
+        <MoodSticker mood="wink" size={52} blink className="rotate-6 motion-safe:animate-pop" />
+        <DoodleSparkle className="absolute -top-4 -right-4 size-7 text-ink" />
+      </span>
       {/* On mobile the notes start collapsed behind this toggle. */}
       <button
         type="button"
@@ -87,7 +94,7 @@ export function DirectionNotes({
         <h3 className="font-heading text-[26px] leading-[1.2] font-bold">Why this works</h3>
         <p className="mt-[13px] text-[14px] leading-[1.35]">{guidance}</p>
         {refine ?? (
-          <form onSubmit={saveNote} className="mt-[clamp(24px,4.4vw,64px)]">
+          <form onSubmit={saveNote} className="mt-6 border-t border-dashed border-ink/40 pt-5">
             <label htmlFor="refinement-note" className={mono}>
               MAKE IT YOURS
             </label>
