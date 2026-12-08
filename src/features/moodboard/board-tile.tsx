@@ -26,6 +26,7 @@ export function BoardTile({ item, position, total, onMove, onEdit, onRemove }: P
 
   return (
     <li
+      data-reference-id={reference.id}
       className={`flex min-w-0 flex-col rounded-[5px] border-[1.5px] border-ink bg-white p-2 motion-safe:animate-pop ${large ? "col-span-2 row-span-2" : ""}`}
     >
       {/* Unsplash asks apps to load images straight from its own servers, sized by URL. */}
@@ -47,13 +48,14 @@ export function BoardTile({ item, position, total, onMove, onEdit, onRemove }: P
           onBlur={() => note !== item.note && onEdit({ note: note.trim() })}
           maxLength={BOARD_NOTE_MAX_LENGTH}
           placeholder="Add a note…"
-          className="min-h-10 w-full rounded-[3px] border border-ink/40 bg-cream px-2 text-[13px] placeholder:text-muted placeholder:opacity-100 md:min-h-8"
+          className="min-h-11 w-full rounded-[3px] border border-ink/40 bg-cream px-2 text-[13px] placeholder:text-muted placeholder:opacity-100 md:min-h-8"
         />
       </label>
       <div className="mt-2 flex flex-wrap gap-[6px]">
         <button
           type="button"
           className={control}
+          data-control="earlier"
           onClick={() => onMove(-1)}
           disabled={position === 1}
           aria-label={`Move ${label} earlier`}
@@ -63,6 +65,7 @@ export function BoardTile({ item, position, total, onMove, onEdit, onRemove }: P
         <button
           type="button"
           className={control}
+          data-control="later"
           onClick={() => onMove(1)}
           disabled={position === total}
           aria-label={`Move ${label} later`}
@@ -81,6 +84,7 @@ export function BoardTile({ item, position, total, onMove, onEdit, onRemove }: P
         <button
           type="button"
           className={`${control} ml-auto`}
+          data-control="remove"
           onClick={onRemove}
           aria-label={`Remove ${label} from the board`}
         >

@@ -184,7 +184,7 @@ export function ReferenceFinder({ suggestions, pinned, boardFull, onAdd }: Props
                         isPinned ? "On your board" : `Add to board: ${reference.description}`
                       }
                       title={boardFull && !isPinned ? "Your board is full" : undefined}
-                      className="absolute right-2 bottom-2 min-h-10 min-w-10 cursor-pointer rounded-[3px] border-[1.5px] border-ink bg-yellow px-2 font-label text-[11px] font-bold disabled:cursor-default disabled:bg-white motion-safe:active:scale-95"
+                      className="absolute right-2 bottom-2 min-h-11 min-w-11 cursor-pointer rounded-[3px] border-[1.5px] border-ink bg-yellow px-2 font-label text-[11px] font-bold disabled:cursor-default disabled:bg-white motion-safe:active:scale-95"
                     >
                       {isPinned ? "✓" : "+ ADD"}
                     </button>
