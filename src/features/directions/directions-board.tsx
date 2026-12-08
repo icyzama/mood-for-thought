@@ -10,45 +10,49 @@ import { useGeneratedDirections } from "./use-generated-directions";
  * The heading, brief summary and three direction cards. Shows the samples until
  * the visitor has a structured brief, then the directions made for it.
  */
+/** What the mascot on the brief note says in each state. */
+const mascot = {
+  samples: { mood: "happy", line: "Try your own!" },
+  loading: { mood: "thinking", line: "Sketching…" },
+  ready: { mood: "wink", line: "Here you go!" },
+  error: { mood: "hmm", line: "Hmm, one sec." },
+} as const;
+
 export function DirectionsBoard() {
   const view = useGeneratedDirections();
   const isSample = view.kind === "samples" || view.kind === "error";
 
   return (
     <>
-      <section aria-labelledby="directions-title" className="relative">
-        <span
-          className={`${sticker} min-w-[145px] rotate-3 bg-green text-left text-label md:min-w-[159px] md:text-center`}
-        >
-          {isSample ? "SAMPLE DIRECTIONS" : "YOUR DIRECTIONS"}
-        </span>
-        {/* A second, wider breakpoint from the original design keeps this sticker clear of the title. */}
-        <span
-          className={`${sticker} absolute top-0 right-0 min-w-[199px] -rotate-4 bg-pink text-label max-md:hidden min-[1001px]:top-[48px] min-[1001px]:right-[5%] ${isSample ? "" : "max-w-[300px] truncate uppercase"}`}
-        >
-          {isSample ? "EXAMPLE: BAKERY BRAND" : `FOR: ${view.brief.projectName}`}
-        </span>
-        <h1
-          id="directions-title"
-          className="mt-4 text-[clamp(32px,11vw,43px)] leading-[1.3] font-extrabold tracking-[-0.035em] md:mt-[19px] md:text-[clamp(48px,4.65vw,67px)] md:leading-[1.27]"
-        >
-          <span className="max-md:hidden">THREE WAYS TO</span>
-          <span className="md:hidden">3 WAYS TO</span>{" "}
-          <span className="block w-[min(100%,625px)] bg-[linear-gradient(transparent_7%,var(--color-yellow)_7%_91%,transparent_91%)]">
-            MAKE IT FEEL.
+      <div className="md:grid md:grid-cols-[minmax(0,1fr)_minmax(320px,440px)] md:items-center md:gap-12">
+        <section aria-labelledby="directions-title" className="relative">
+          <span
+            className={`${sticker} min-w-[145px] rotate-3 bg-green text-left text-label md:min-w-[159px] md:text-center`}
+          >
+            {isSample ? "SAMPLE DIRECTIONS" : "YOUR DIRECTIONS"}
           </span>
-        </h1>
-        <p className="mt-3 max-w-[330px] text-[14px] leading-[1.4] md:max-w-none md:text-[17px]">
-          {view.kind === "samples" &&
-            "Explore three creative directions for a neighborhood bakery."}
-          {view.kind === "loading" && "Sketching three creative directions for your brief…"}
-          {view.kind === "ready" &&
-            "Three creative directions made for your brief. Pick one to explore."}
-          {view.kind === "error" &&
-            "While yours aren’t ready, here are three directions for a neighborhood bakery."}
-        </p>
-      </section>
-      <BriefSummary />
+          <h1
+            id="directions-title"
+            className="mt-4 text-[clamp(32px,11vw,43px)] leading-[1.3] font-extrabold tracking-[-0.035em] md:mt-[19px] md:text-[clamp(48px,4.65vw,67px)] md:leading-[1.27]"
+          >
+            <span className="max-md:hidden">THREE WAYS TO</span>
+            <span className="md:hidden">3 WAYS TO</span>{" "}
+            <span className="block w-fit pr-[.1em] bg-[linear-gradient(transparent_7%,var(--color-yellow)_7%_91%,transparent_91%)]">
+              MAKE IT FEEL.
+            </span>
+          </h1>
+          <p className="mt-3 max-w-[330px] text-[14px] leading-[1.4] md:max-w-none md:text-[17px]">
+            {view.kind === "samples" &&
+              "Explore three creative directions for a neighborhood bakery."}
+            {view.kind === "loading" && "Sketching three creative directions for your brief…"}
+            {view.kind === "ready" &&
+              "Three creative directions made for your brief. Pick one to explore."}
+            {view.kind === "error" &&
+              "While yours aren’t ready, here are three directions for a neighborhood bakery."}
+          </p>
+        </section>
+        <BriefSummary mascot={mascot[view.kind]} />
+      </div>
       {view.kind === "error" && (
         <div
           role="alert"
