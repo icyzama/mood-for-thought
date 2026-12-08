@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import type { ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { MoodSticker } from "@/components/brand/mood-sticker";
 import { SiteFooter } from "@/components/ui/site-footer";
 import { SiteHeader } from "@/components/ui/site-header";
@@ -17,7 +17,7 @@ import {
 import { ReferenceFinder } from "@/features/references/reference-finder";
 import type { Reference } from "@/features/references/reference-schema";
 import { useHydrated } from "@/lib/use-hydrated";
-import { MAX_BOARD_ITEMS } from "./board-schema";
+import { MAX_BOARD_ITEMS, type BoardItem } from "./board-schema";
 import { BoardTile } from "./board-tile";
 
 const panel = "relative min-w-0 rounded-[7px] border-[1.5px] border-ink bg-white";
@@ -47,6 +47,26 @@ export function MoodboardPage({ directionId }: { directionId: string }) {
   const direction = directions?.find(({ id }) => id === directionId);
   const items = boardItems(state, directionId);
   const backLink = { href: `/create/directions/${directionId}`, label: "BACK TO DIRECTION" };
+
+  // Moving or removing a tile re-renders the board, which drops keyboard focus.
+  // Remember where focus should go, then put it there once the board has updated.
+  const pendingFocus = useRef<{ referenceId: string; control: string } | "search" | null>(null);
+  const [announcement, setAnnouncement] = useState("");
+  useEffect(() => {
+    const target = pendingFocus.current;
+    if (!target) return;
+    pendingFocus.current = null;
+    if (target === "search") {
+      document.getElementById("reference-query")?.focus();
+      return;
+    }
+    const tile = document.querySelector(`[data-reference-id="${CSS.escape(target.referenceId)}"]`);
+    const button = tile?.querySelector<HTMLButtonElement>(`[data-control="${target.control}"]`);
+    (button && !button.disabled
+      ? button
+      : tile?.querySelector<HTMLElement>("button:not(:disabled)")
+    )?.focus();
+  }, [items]);
 
   if (!direction || !items || !brief) {
     return (
@@ -80,9 +100,30 @@ export function MoodboardPage({ directionId }: { directionId: string }) {
   const full = items.length >= MAX_BOARD_ITEMS;
 
   function add(reference: Reference) {
-    if (!brief) return;
+    if (!brief || !items) return;
     boardActions.add(brief, directionId, reference);
     reportUse(reference);
+    setAnnouncement(`Added to your board. ${items.length + 1} of ${MAX_BOARD_ITEMS} photos.`);
+  }
+
+  function move(item: BoardItem, index: number, by: -1 | 1) {
+    if (!brief || !items) return;
+    boardActions.move(brief, directionId, item.reference.id, by);
+    const position = index + by + 1;
+    // Keep focus on the same arrow, unless the tile reached the end and that arrow is now disabled.
+    const atEnd = by < 0 ? position === 1 : position === items.length;
+    const control = by < 0 !== atEnd ? "earlier" : "later";
+    pendingFocus.current = { referenceId: item.reference.id, control };
+    setAnnouncement(`Moved to position ${position} of ${items.length}.`);
+  }
+
+  function remove(item: BoardItem, index: number) {
+    if (!brief || !items) return;
+    boardActions.remove(brief, directionId, item.reference.id);
+    const next = items[index + 1] ?? items[index - 1];
+    pendingFocus.current = next ? { referenceId: next.reference.id, control: "remove" } : "search";
+    const left = items.length - 1;
+    setAnnouncement(`Removed from your board. ${left} ${left === 1 ? "photo" : "photos"} left.`);
   }
 
   return (
@@ -140,15 +181,18 @@ export function MoodboardPage({ directionId }: { directionId: string }) {
                   item={item}
                   position={index + 1}
                   total={items.length}
-                  onMove={(by) => boardActions.move(brief, directionId, item.reference.id, by)}
+                  onMove={(by) => move(item, index, by)}
                   onEdit={(patch) =>
                     boardActions.edit(brief, directionId, item.reference.id, patch)
                   }
-                  onRemove={() => boardActions.remove(brief, directionId, item.reference.id)}
+                  onRemove={() => remove(item, index)}
                 />
               ))}
             </ul>
           )}
+          <p role="status" className="sr-only">
+            {announcement}
+          </p>
           <p className="mt-4 text-[12px] leading-[1.4] text-stone">
             Your board is saved in this browser only. Clearing site data removes it.
           </p>
