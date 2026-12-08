@@ -71,8 +71,8 @@ export function DirectionsBoard() {
       <div className="mt-6 grid grid-cols-[minmax(0,1fr)] gap-[22px] md:mt-[46px] md:grid-cols-3 md:gap-[clamp(18px,3.2vw,46px)]">
         {view.kind === "loading"
           ? [1, 2, 3].map((number) => <LoadingCard key={number} number={number} />)
-          : (view.kind === "ready" ? view.directions : sampleDirections).map((direction) => (
-              <DirectionCard key={direction.id} direction={direction} />
+          : (view.kind === "ready" ? view.directions : sampleDirections).map((direction, index) => (
+              <DirectionCard key={direction.id} direction={direction} index={index} />
             ))}
       </div>
     </>

@@ -77,9 +77,9 @@ export function DirectionDetail({ direction, position, total, isSample = true }:
                 {direction.palette.map(({ name, hex }, index) => (
                   <li
                     key={index}
-                    style={{ backgroundColor: hex }}
+                    style={{ backgroundColor: hex, animationDelay: `${300 + index * 90}ms` }}
                     title={`${name} ${hex.toUpperCase()}`}
-                    className="h-[38px] w-[min(23%,51px)] border border-ink/12 md:h-[30px] md:w-[min(23%,60px)]"
+                    className="h-[38px] w-[min(23%,51px)] border border-ink/12 motion-safe:animate-pop md:h-[30px] md:w-[min(23%,60px)]"
                   >
                     <span className="sr-only">
                       {name}, {hex.toUpperCase()}

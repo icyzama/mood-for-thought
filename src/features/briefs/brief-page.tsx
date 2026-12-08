@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState, type FormEvent } from "react";
 import { SiteFooter } from "@/components/ui/site-footer";
+import { MoodSticker } from "@/components/brand/mood-sticker";
 import { SiteHeader } from "@/components/ui/site-header";
 import {
   currentStructuredBrief,
@@ -21,7 +22,7 @@ type Status = { kind: "idle" } | { kind: "loading" } | { kind: "error"; message:
 const structureResponseSchema = z.object({ brief: structuredBriefSchema });
 
 const sticker =
-  "rounded-[3px] border-[1.5px] border-ink px-[10px] py-[6px] font-label leading-[1.2] font-bold";
+  "rounded-[3px] border-[1.5px] border-ink px-[10px] py-[6px] font-label leading-[1.2] font-bold motion-safe:hover:animate-wiggle";
 
 export function BriefPage() {
   const router = useRouter();
@@ -92,7 +93,7 @@ export function BriefPage() {
             <span className="max-md:hidden">EVERY BIG IDEA</span>
             <span className="md:hidden">BIG IDEAS</span>
             <br />
-            <span className="-ml-[.08em] bg-yellow max-md:mt-[5px] max-md:inline-block max-md:px-[3px] md:px-[.08em]">
+            <span className="-ml-[.08em] highlight-sweep max-md:mt-[5px] max-md:inline-block max-md:px-[3px] md:px-[.08em]">
               <span className="max-md:hidden">STARTS MESSY.</span>
               <span className="md:hidden">START MESSY.</span>
             </span>
@@ -190,25 +191,39 @@ export function BriefPage() {
                 </button>
               </div>
             </form>
-            <p role="status" className="text-[14px] leading-[1.4] not-empty:mt-3">
+            <p
+              role="status"
+              className="flex items-center gap-3 text-[14px] leading-[1.4] not-empty:mt-3"
+            >
+              {/* While the AI works, the sticker switches to its thinking mood. */}
+              {loading && !notice && (
+                <MoodSticker
+                  mood="thinking"
+                  size={40}
+                  className="shrink-0 motion-safe:animate-bob"
+                />
+              )}
               {notice || (loading ? "Reading your brief. This takes a few seconds." : "")}
             </p>
             {status.kind === "error" && (
               <div
                 role="alert"
-                className="mt-3 rounded-[5px] border-[1.5px] border-ink bg-pink/20 px-[13px] py-[11px] text-[14px] leading-[1.4]"
+                className="mt-3 flex items-start gap-3 rounded-[5px] border-[1.5px] border-ink bg-pink/20 px-[13px] py-[11px] text-[14px] leading-[1.4]"
               >
-                <p>{status.message}</p>
-                <p className="mt-1">
-                  Press <strong>Preview directions</strong> to try again, or{" "}
-                  <Link
-                    href="/create/directions"
-                    className="font-bold underline underline-offset-2"
-                  >
-                    see the sample directions
-                  </Link>
-                  .
-                </p>
+                <MoodSticker mood="hmm" size={40} className="shrink-0 motion-safe:animate-pop" />
+                <div>
+                  <p>{status.message}</p>
+                  <p className="mt-1">
+                    Press <strong>Preview directions</strong> to try again, or{" "}
+                    <Link
+                      href="/create/directions"
+                      className="font-bold underline underline-offset-2"
+                    >
+                      see the sample directions
+                    </Link>
+                    .
+                  </p>
+                </div>
               </div>
             )}
           </section>

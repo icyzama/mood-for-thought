@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <!-- The simple Mood Sticker, for favicons. Keep in sync with src/components/brand/mood-sticker.tsx. -->
+  <path d="M16 4.4A3 3 0 0 1 21.8 5.95A3 3 0 0 1 26.05 10.2A3 3 0 0 1 27.6 16A3 3 0 0 1 26.05 21.8A3 3 0 0 1 21.8 26.05A3 3 0 0 1 16 27.6A3 3 0 0 1 10.2 26.05A3 3 0 0 1 5.95 21.8A3 3 0 0 1 4.4 16A3 3 0 0 1 5.95 10.2A3 3 0 0 1 10.2 5.95A3 3 0 0 1 16 4.4Z" fill="#3863db" stroke="#171513" stroke-width="2.4" stroke-linejoin="round"/>
+  <circle cx="12.6" cy="14" r="1.9" fill="#fffdf6"/>
+  <circle cx="19.4" cy="14" r="1.9" fill="#fffdf6"/>
+  <path d="M11.8 18.4c2.2 3 6.2 3 8.4 0" fill="none" stroke="#fffdf6" stroke-width="2.6" stroke-linecap="round"/>
+</svg>

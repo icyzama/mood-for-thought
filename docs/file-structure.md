@@ -5,9 +5,10 @@ The responsive Next.js app follows this layout. Empty folders are placeholders f
 ```text
 mood-for-thought/
 ├── docs/                       Product and implementation decisions
-├── public/images/              Static images owned by the app
+├── public/                     Static files served as-is (empty for now)
 ├── src/
 │   ├── app/                    Next.js pages, layouts, and server routes
+│   ├── components/brand/       The Mood Sticker logo and wordmark (see brand.md)
 │   ├── components/ui/          Shared controls such as the site header and footer
 │   ├── features/
 │   │   ├── landing/             Landing page view
@@ -50,6 +51,7 @@ Every AI call goes through `generateStructured` in `src/lib/ai/openai.ts`. It se
 ## Styling
 
 - Style components with Tailwind utility classes in their markup. There are no per-component CSS files.
-- `src/app/globals.css` holds the Tailwind `@theme` (colors, fonts, the single `md` breakpoint, animations), the `bg-ruled` page background and a few base styles. Nothing else.
+- `src/app/globals.css` holds the Tailwind `@theme` (colors, fonts, the single `md` breakpoint, animations), the `bg-ruled` and `highlight-sweep` utilities and a few base styles. Nothing else.
+- Logo and brand rules are in [brand.md](brand.md); animation rules and tokens are in [motion.md](motion.md).
 - Use token classes such as `bg-ink`, `text-muted` and `font-label` instead of raw hex values. Add a token to the `@theme` block when a new color is needed.
 - Mobile first: unprefixed classes are the mobile design, `md:` adds the desktop design from 701px, and `max-md:` targets mobile only.

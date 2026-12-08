@@ -3,10 +3,17 @@ import { DirectionArt } from "./direction-art";
 import type { Direction } from "./direction-schema";
 import { sticker, themes } from "./styles";
 
-export function DirectionCard({ direction }: { direction: Direction }) {
+type Props = {
+  direction: Direction;
+  /** Position in the list, used to stagger the cards' entrance. */
+  index?: number;
+};
+
+export function DirectionCard({ direction, index = 0 }: Props) {
   return (
     <article
-      className={`relative flex min-w-0 flex-col rounded-[7px] border-[1.5px] border-ink bg-white p-[11px] md:p-3 ${themes[direction.theme]}`}
+      style={{ animationDelay: `${index * 110}ms` }}
+      className={`relative flex min-w-0 flex-col rounded-[7px] border-[1.5px] border-ink bg-white p-[11px] md:p-3 motion-safe:animate-card-in motion-safe:transition-[translate,box-shadow] motion-safe:duration-200 motion-safe:hover:-translate-y-[5px] motion-safe:hover:shadow-[5px_5px_0_var(--color-ink)] ${themes[direction.theme]}`}
     >
       <DirectionArt lines={direction.headline} theme={direction.theme} />
       <div className="flex flex-1 flex-col items-start px-[10px] pt-[15px] pb-[2px] md:pt-[17px]">

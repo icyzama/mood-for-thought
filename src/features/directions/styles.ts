@@ -3,7 +3,7 @@ import type { Theme } from "./direction-schema";
 // Class lists shared by the direction views.
 
 export const sticker =
-  "inline-block rounded-[3px] border-[1.5px] border-ink px-[10px] py-[6px] font-label leading-[1.2] font-bold";
+  "inline-block rounded-[3px] border-[1.5px] border-ink px-[10px] py-[6px] font-label leading-[1.2] font-bold motion-safe:hover:animate-wiggle";
 
 /**
  * Each direction theme sets three colors for its card art:
