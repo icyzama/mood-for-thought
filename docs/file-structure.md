@@ -61,6 +61,10 @@ Each direction picks one of six curated font pairings (`typePairing` in `directi
 
 On a generated direction's page, the visitor describes a change and `POST /api/directions/refine` returns a full new version of that direction (`src/lib/ai/refine-direction.ts`). Versions are never overwritten: they are stored in the guest state under `directions.revisions`, keyed by direction id, with `current` pointing at the version on show (0 is the original). The newest eight refinements are kept. Because the history lives inside `directions`, generating new directions starts a fresh history, and an answer that arrives after the visitor made new directions is dropped. Sample directions keep the local note instead, since there is no brief to refine against.
 
+### Mixing directions
+
+The refine form also lists the other generated directions under **Mix with**. Picking one sends it as `mixWith` in the same `POST /api/directions/refine` request. The AI keeps the current direction as the base, borrows the other one's strongest qualities and gives the blend a new title. The result is stored like any refinement, with the feedback "Mixed with <title>", so it can be stepped back from.
+
 ### Copying a palette
 
 On a direction's page each palette swatch is a button that copies its hex code, and **Copy as CSS** copies the palette as custom properties named after the colors (`--golden-yellow: #f7c945;`). See `src/features/directions/palette-swatches.tsx`. A `role="status"` line confirms each copy, so screen readers announce it too.
