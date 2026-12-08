@@ -1,22 +1,13 @@
 "use client";
 
 import Link from "next/link";
-import { useSyncExternalStore } from "react";
 import { SiteFooter } from "@/components/ui/site-footer";
 import { SiteHeader } from "@/components/ui/site-header";
 import { NewBriefButton } from "@/features/briefs/new-brief-button";
 import { currentDirections, useGuestState } from "@/features/guest/guest-store";
+import { useHydrated } from "@/lib/use-hydrated";
 import { DirectionDetail } from "./direction-detail";
 import { RefineForm } from "./refine-form";
-
-/** False on the server and during hydration, true once the browser has taken over. */
-function useHydrated() {
-  return useSyncExternalStore(
-    () => () => {},
-    () => true,
-    () => false,
-  );
-}
 
 /**
  * The detail page for one of the visitor's generated directions. They live in

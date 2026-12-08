@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useState, useSyncExternalStore, type FormEvent, type ReactNode } from "react";
 
 function subscribeToStorage(callback: () => void) {
@@ -23,6 +24,8 @@ type Props = {
   labelClassName: string;
   /** Replaces the local note form, e.g. with AI refinement for generated directions. */
   refine?: ReactNode;
+  /** Where the moodboard for this direction lives, if it has one. */
+  moodboardHref?: string;
 };
 
 const mono = "font-label text-[10px] leading-[normal] font-bold";
@@ -33,6 +36,7 @@ export function DirectionNotes({
   panelClassName,
   labelClassName,
   refine,
+  moodboardHref,
 }: Props) {
   const storageKey = `mood-for-thought:refinement:${directionId}`;
   const savedNote = useSyncExternalStore(
@@ -116,9 +120,19 @@ export function DirectionNotes({
             </p>
           </form>
         )}
-        <p className="mt-[18px] min-h-16 rounded-[3px] border border-ink bg-paper p-[13px] font-label text-[11px] leading-[1.35] font-bold">
-          NEXT: FIND FONTS, IMAGERY &amp; REAL REFERENCES THAT MATCH.
-        </p>
+        {moodboardHref ? (
+          <Link
+            href={moodboardHref}
+            className="mt-[18px] flex min-h-16 items-center justify-between gap-3 rounded-[3px] border-[1.5px] border-ink bg-yellow p-[13px] font-label text-[11px] leading-[1.35] font-bold motion-safe:transition-[translate,box-shadow] motion-safe:hover:-translate-y-[2px] motion-safe:hover:shadow-[3px_3px_0_var(--color-ink)]"
+          >
+            NEXT: FIND REAL PHOTOS &amp; BUILD THE MOODBOARD
+            <span aria-hidden="true">↗</span>
+          </Link>
+        ) : (
+          <p className="mt-[18px] min-h-16 rounded-[3px] border border-ink bg-paper p-[13px] font-label text-[11px] leading-[1.35] font-bold">
+            START YOUR OWN BRIEF TO BUILD A MOODBOARD OF REAL PHOTOS.
+          </p>
+        )}
       </div>
     </section>
   );
