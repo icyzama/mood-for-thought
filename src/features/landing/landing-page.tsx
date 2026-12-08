@@ -27,7 +27,7 @@ const steps = [
 const swatches = ["bg-green", "bg-yellow", "bg-pink", "bg-blue"];
 
 const sticker =
-  "inline-block rotate-2 rounded-[3px] border-[1.5px] border-ink px-[10px] py-[7px] font-label text-[10px] leading-[normal] font-bold text-ink";
+  "inline-block rotate-2 rounded-[3px] border-[1.5px] border-ink px-[10px] py-[7px] font-label text-[10px] leading-[normal] font-bold text-ink motion-safe:hover:animate-wiggle";
 
 function StartButton({
   children,
@@ -57,7 +57,7 @@ function StartButton({
 export function LandingPage() {
   return (
     <div className="min-h-screen bg-ruled">
-      <SiteHeader action={<StartButton yellow>START CREATING</StartButton>} />
+      <SiteHeader introLogo action={<StartButton yellow>START CREATING</StartButton>} />
       <main className="mx-auto max-w-[1440px] px-5 pb-[30px] md:px-[5.4%] md:pb-[66px]">
         <section
           aria-labelledby="landing-title"
@@ -73,7 +73,7 @@ export function LandingPage() {
               <br />
               START WITH A
               <br />
-              <span className="-ml-[5px] inline-block bg-yellow px-[5px]">LITTLE MESS.</span>
+              <span className="-ml-[5px] inline-block px-[5px] highlight-sweep">LITTLE MESS.</span>
             </h1>
             <p className="mb-[30px] max-w-[630px] text-[16px] leading-[1.45] md:mb-7 md:text-[20px]">
               Turn a rough idea into a creative direction. Explore the mood, colors, and visual

@@ -40,8 +40,8 @@ export function DirectionsPage() {
         </section>
         <BriefSummary />
         <div className="mt-6 grid grid-cols-[minmax(0,1fr)] gap-[22px] md:mt-[46px] md:grid-cols-3 md:gap-[clamp(18px,3.2vw,46px)]">
-          {sampleDirections.map((direction) => (
-            <DirectionCard key={direction.id} direction={direction} />
+          {sampleDirections.map((direction, index) => (
+            <DirectionCard key={direction.id} direction={direction} index={index} />
           ))}
         </div>
         <Link

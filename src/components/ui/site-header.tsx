@@ -1,19 +1,21 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState, type MouseEvent, type ReactNode } from "react";
+import { Logo } from "@/components/brand/logo";
 
 type Props = {
   /** The page's main call to action, shown at the end of the navigation. */
   action?: ReactNode;
   /** The first navigation link. Defaults to "How it works" on the landing page. */
   link?: { href: string; label: string };
+  /** Plays the logo's intro. Only the landing page uses it, so it doesn't repeat on every page. */
+  introLogo?: boolean;
 };
 
 const howItWorks = { href: "/#how-it-works", label: "HOW IT WORKS" };
 
-export function SiteHeader({ action, link = howItWorks }: Props) {
+export function SiteHeader({ action, link = howItWorks, introLogo = false }: Props) {
   const [menuOpen, setMenuOpen] = useState(false);
 
   // Let Escape close the mobile menu.
@@ -35,12 +37,8 @@ export function SiteHeader({ action, link = howItWorks }: Props) {
 
   return (
     <header className="relative z-10 flex h-[61px] items-center justify-between border-b border-ink bg-cream px-[18px] md:h-[66px] md:px-[2.4%]">
-      <Link
-        href="/"
-        className="flex items-center gap-[10px] font-heading text-[15px] leading-[normal] font-extrabold md:text-[18px]"
-      >
-        <Image src="/images/logo.svg" alt="" width={26} height={26} className="size-[26px]" />
-        MOOD FOR THOUGHT
+      <Link href="/" aria-label="Mood for Thought, home">
+        <Logo intro={introLogo} />
       </Link>
       <button
         type="button"

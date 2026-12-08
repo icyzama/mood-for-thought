@@ -70,12 +70,12 @@ export function DirectionDetail({ direction, position, total }: Props) {
                 {direction.paletteMood}
               </h3>
               <ul className="flex gap-[9px] md:gap-[10px]" aria-label="Color palette">
-                {direction.palette.map(({ name, hex }) => (
+                {direction.palette.map(({ name, hex }, index) => (
                   <li
                     key={hex}
-                    style={{ backgroundColor: hex }}
+                    style={{ backgroundColor: hex, animationDelay: `${300 + index * 90}ms` }}
                     title={`${name} ${hex.toUpperCase()}`}
-                    className="h-[38px] w-[min(23%,51px)] border border-ink/12 md:h-[30px] md:w-[min(23%,60px)]"
+                    className="h-[38px] w-[min(23%,51px)] border border-ink/12 motion-safe:animate-pop md:h-[30px] md:w-[min(23%,60px)]"
                   >
                     <span className="sr-only">
                       {name}, {hex.toUpperCase()}

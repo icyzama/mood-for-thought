@@ -1,0 +1,58 @@
+# Brand
+
+Mood for Thought speaks first to **students and creators**: design students, content creators and first-time founders. The brand is loud, friendly and a little playful, like a sticker on a laptop.
+
+## The Mood Sticker
+
+The logo is a smiling, scalloped vinyl sticker. It has 12 even bumps, a cream die-cut border, an ink outline and a hard ink shadow that falls to the bottom right.
+
+Code: `src/components/brand/mood-sticker.tsx` (`<MoodSticker />`). Use the component. Don't copy the SVG into other files, so every sticker stays identical. The only copy is `src/app/icon.svg`, because Next.js needs the favicon as a file.
+
+### Moods
+
+One sticker, four faces. **Only Happy is the logo.** The other moods appear only in their moments, so they keep their meaning.
+
+| Mood       | Color  | Use it for                                         |
+| ---------- | ------ | -------------------------------------------------- |
+| `happy`    | Blue   | The logo: header, favicon, app icon, social avatar |
+| `thinking` | Pink   | While the AI works (reading a brief, sketching)    |
+| `wink`     | Green  | Success: directions ready, project saved           |
+| `hmm`      | Yellow | Errors, empty states and the "page not found" page |
+
+```tsx
+<MoodSticker />                              // happy, 32px, decorative
+<MoodSticker mood="thinking" size={40} />    // loading
+<MoodSticker mood="hmm" label="Error" />     // with a label for screen readers
+<MoodSticker simple size={16} />             // tiny sizes
+```
+
+### Sizes
+
+- **24px and up:** the full sticker (border, shadow, shine, cheeks).
+- **Below 24px:** pass `simple`. It drops the border and details and thickens the outline so it stays readable. The favicon uses this version.
+- Leave clear space around the sticker of at least half its width.
+
+### Don't
+
+- Recolor the Happy sticker or use another mood as the logo.
+- Stretch, rotate (except in an animation), or add effects such as gradients or glows.
+- Put the sticker on a busy photo. The cream border helps on flat colors, not on noise.
+
+## Wordmark
+
+`MOOD FOR THOUGHT` in Bricolage Grotesque ExtraBold, uppercase, slightly tightened, with a blue smile curve under **THOUGHT** that echoes the sticker's smile. The header lockup (sticker + wordmark) is `src/components/brand/logo.tsx`.
+
+## Icons
+
+| File                     | What it is                                                                     |
+| ------------------------ | ------------------------------------------------------------------------------ |
+| `src/app/icon.svg`       | Browser tab icon (the simple sticker). Fixes the old 404.                      |
+| `src/app/apple-icon.tsx` | 180px home-screen icon: the sticker on a yellow tile, generated at build time. |
+
+## Colors
+
+The brand uses the tokens in `src/app/globals.css`: ink `#171513`, paper `#faf8f0`, cream `#fffdf6`, blue `#3863db`, pink `#f45aa0`, green `#51c59d`, yellow `#f7c945`. Each mood owns one color; ink and cream are for outlines and text.
+
+## Figma
+
+The sticker replaces the pink-circle logo in the approved Figma designs. Update the Figma file to match so design and code stay in sync. The concept sheet used to choose it is a private Claude artifact; ask the project owner for the link.
