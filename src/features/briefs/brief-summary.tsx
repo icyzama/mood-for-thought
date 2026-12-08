@@ -3,7 +3,7 @@
 import { currentStructuredBrief, useGuestState } from "@/features/guest/guest-store";
 
 const sticker =
-  "inline-block rounded-[3px] border-[1.5px] border-ink px-[10px] py-[6px] font-label text-[10px] leading-[1.2] font-bold";
+  "inline-block rounded-[3px] border-[1.5px] border-ink px-[10px] py-[6px] font-label text-label leading-[1.2] font-bold";
 
 /** Shows how the AI read the visitor's brief. Renders nothing until a brief is structured. */
 export function BriefSummary() {

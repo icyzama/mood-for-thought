@@ -17,7 +17,7 @@ export function DirectionCard({ direction, index = 0 }: Props) {
     >
       <DirectionArt lines={direction.headline} theme={direction.theme} />
       <div className="flex flex-1 flex-col items-start px-[10px] pt-[15px] pb-[2px] md:pt-[17px]">
-        <span className={`${sticker} min-w-[150px] rotate-2 bg-(--board) text-[10px] uppercase`}>
+        <span className={`${sticker} min-w-[150px] rotate-2 bg-(--board) text-label uppercase`}>
           {direction.mood}
         </span>
         <h2 className="mt-2 text-[25px] leading-[1.2] font-bold">{direction.title}</h2>
@@ -28,7 +28,7 @@ export function DirectionCard({ direction, index = 0 }: Props) {
         <Link
           href={`/create/directions/${direction.id}`}
           aria-label={`Explore ${direction.title}`}
-          className="mt-auto block min-h-11 w-full content-center rounded-[3px] bg-ink px-[18px] text-left font-label text-[11px] leading-[normal] font-bold text-white uppercase after:absolute after:inset-0 after:rounded-[6px] hover:underline hover:underline-offset-3 md:min-h-[26px] md:w-auto md:rounded-none md:bg-transparent md:px-0 md:text-[10px] md:text-ink"
+          className="mt-auto block min-h-11 w-full content-center rounded-[3px] bg-ink px-[18px] text-left font-label text-label leading-[normal] font-bold text-white uppercase after:absolute after:inset-0 after:rounded-[6px] hover:underline hover:underline-offset-3 md:min-h-[26px] md:w-auto md:rounded-none md:bg-transparent md:px-0 md:text-ink"
         >
           Explore <span className="max-md:hidden">this </span>direction{" "}
           <span aria-hidden="true">↗</span>

@@ -25,7 +25,7 @@ type Status =
   | { kind: "done" };
 
 const chip =
-  "min-h-11 cursor-pointer rounded-[3px] border-[1.5px] border-ink bg-cream px-3 font-label text-[11px] leading-[normal] font-bold motion-safe:hover:animate-wiggle md:min-h-9";
+  "min-h-11 cursor-pointer rounded-[3px] border-[1.5px] border-ink bg-cream px-3 font-label text-label leading-[normal] font-bold motion-safe:hover:animate-wiggle md:min-h-9";
 
 /** Searches real photos on Unsplash and lets the designer pin them to the board. */
 export function ReferenceFinder({ suggestions, pinned, boardFull, onAdd }: Props) {
@@ -98,7 +98,7 @@ export function ReferenceFinder({ suggestions, pinned, boardFull, onAdd }: Props
         <button
           type="submit"
           disabled={loading}
-          className="min-h-11 cursor-pointer rounded-[3px] border-[1.5px] border-ink bg-ink px-4 font-label text-[11px] leading-[normal] font-bold text-white disabled:cursor-wait disabled:bg-stone"
+          className="min-h-11 cursor-pointer rounded-[3px] border-[1.5px] border-ink bg-ink px-4 font-label text-label leading-[normal] font-bold text-white disabled:cursor-wait disabled:bg-stone"
         >
           SEARCH
         </button>
@@ -106,7 +106,7 @@ export function ReferenceFinder({ suggestions, pinned, boardFull, onAdd }: Props
 
       {suggestions.length > 0 && (
         <div className="mt-3">
-          <p className="font-label text-[10px] leading-[normal] font-bold text-stone">
+          <p className="font-label text-label leading-[normal] font-bold text-stone">
             TRY THIS DIRECTION’S IDEAS
           </p>
           <ul className="mt-2 flex flex-wrap gap-2">
@@ -184,7 +184,7 @@ export function ReferenceFinder({ suggestions, pinned, boardFull, onAdd }: Props
                         isPinned ? "On your board" : `Add to board: ${reference.description}`
                       }
                       title={boardFull && !isPinned ? "Your board is full" : undefined}
-                      className="absolute right-2 bottom-2 min-h-11 min-w-11 cursor-pointer rounded-[3px] border-[1.5px] border-ink bg-yellow px-2 font-label text-[11px] font-bold disabled:cursor-default disabled:bg-white motion-safe:active:scale-95"
+                      className="absolute right-2 bottom-2 min-h-11 min-w-11 cursor-pointer rounded-[3px] border-[1.5px] border-ink bg-yellow px-2 font-label text-label font-bold disabled:cursor-default disabled:bg-white motion-safe:active:scale-95"
                     >
                       {isPinned ? "✓" : "+ ADD"}
                     </button>
@@ -199,7 +199,7 @@ export function ReferenceFinder({ suggestions, pinned, boardFull, onAdd }: Props
               type="button"
               onClick={() => search(searched, page + 1)}
               disabled={loading}
-              className="mt-4 min-h-11 w-full cursor-pointer rounded-[3px] border-[1.5px] border-ink bg-white font-label text-[11px] font-bold disabled:cursor-wait disabled:opacity-60"
+              className="mt-4 min-h-11 w-full cursor-pointer rounded-[3px] border-[1.5px] border-ink bg-white font-label text-label font-bold disabled:cursor-wait disabled:opacity-60"
             >
               {loading ? "LOADING…" : "MORE PHOTOS"}
             </button>

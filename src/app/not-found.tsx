@@ -29,7 +29,7 @@ export default function NotFound() {
           </p>
           <Link
             href="/create"
-            className="mt-6 inline-flex min-h-11 items-center rounded-[3px] border-[1.5px] border-ink bg-ink px-5 font-label text-[12px] leading-[normal] font-bold text-white"
+            className="mt-6 inline-flex min-h-11 items-center rounded-[3px] border-[1.5px] border-ink bg-ink px-5 font-label text-action leading-[normal] font-bold text-white"
           >
             BACK TO YOUR BRIEF{" "}
             <span aria-hidden="true" className="ml-[10px]">

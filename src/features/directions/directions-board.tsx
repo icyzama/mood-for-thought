@@ -18,13 +18,13 @@ export function DirectionsBoard() {
     <>
       <section aria-labelledby="directions-title" className="relative">
         <span
-          className={`${sticker} min-w-[145px] rotate-3 bg-green text-left text-[9px] md:min-w-[159px] md:text-center md:text-[10px]`}
+          className={`${sticker} min-w-[145px] rotate-3 bg-green text-left text-label md:min-w-[159px] md:text-center`}
         >
           {isSample ? "SAMPLE DIRECTIONS" : "YOUR DIRECTIONS"}
         </span>
         {/* A second, wider breakpoint from the original design keeps this sticker clear of the title. */}
         <span
-          className={`${sticker} absolute top-0 right-0 min-w-[199px] -rotate-4 bg-pink text-[10px] max-md:hidden min-[1001px]:top-[48px] min-[1001px]:right-[5%] ${isSample ? "" : "max-w-[300px] truncate uppercase"}`}
+          className={`${sticker} absolute top-0 right-0 min-w-[199px] -rotate-4 bg-pink text-label max-md:hidden min-[1001px]:top-[48px] min-[1001px]:right-[5%] ${isSample ? "" : "max-w-[300px] truncate uppercase"}`}
         >
           {isSample ? "EXAMPLE: BAKERY BRAND" : `FOR: ${view.brief.projectName}`}
         </span>
@@ -58,7 +58,7 @@ export function DirectionsBoard() {
           <button
             type="button"
             onClick={view.retry}
-            className="mt-2 min-h-11 cursor-pointer rounded-[3px] border-[1.5px] border-ink bg-ink px-5 font-label text-[11px] leading-[normal] font-bold text-white md:min-h-[36px]"
+            className="mt-2 min-h-11 cursor-pointer rounded-[3px] border-[1.5px] border-ink bg-ink px-5 font-label text-label leading-[normal] font-bold text-white md:min-h-[36px]"
           >
             TRY AGAIN
           </button>
@@ -88,7 +88,7 @@ function LoadingCard({ number }: { number: number }) {
     >
       <div className="min-h-[196px] animate-pulse rounded-[3px] bg-ink/10 md:min-h-[206px]" />
       <div className="px-[10px] pt-[15px] pb-[2px] md:pt-[17px]">
-        <span className={`${sticker} min-w-[150px] rotate-2 bg-yellow text-[10px]`}>
+        <span className={`${sticker} min-w-[150px] rotate-2 bg-yellow text-label`}>
           SKETCHING {String(number).padStart(2, "0")}…
         </span>
         <div className="mt-3 h-[26px] w-3/4 animate-pulse rounded-[3px] bg-ink/10" />

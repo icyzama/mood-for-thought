@@ -14,7 +14,7 @@ type Props = {
 };
 
 const control =
-  "inline-flex min-h-11 min-w-11 cursor-pointer items-center justify-center rounded-[3px] border-[1.5px] border-ink bg-white px-2 font-label text-[11px] leading-[normal] font-bold disabled:cursor-not-allowed disabled:opacity-40 md:min-h-8 md:min-w-8";
+  "inline-flex min-h-11 min-w-11 cursor-pointer items-center justify-center rounded-[3px] border-[1.5px] border-ink bg-white px-2 font-label text-label leading-[normal] font-bold disabled:cursor-not-allowed disabled:opacity-40 md:min-h-8 md:min-w-8";
 
 /** One pinned reference: the photo, its credit, a note, and controls to arrange it. */
 export function BoardTile({ item, position, total, onMove, onEdit, onRemove }: Props) {

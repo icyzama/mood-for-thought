@@ -13,7 +13,7 @@ export function ReferenceCredit({
 }) {
   const link = "underline underline-offset-2 hover:text-ink";
   return (
-    <p className={`text-[11px] leading-[1.35] text-stone ${className}`}>
+    <p className={`text-action leading-[1.35] text-stone ${className}`}>
       Photo by{" "}
       <a href={reference.creatorUrl} target="_blank" rel="noopener noreferrer" className={link}>
         {reference.creatorName}

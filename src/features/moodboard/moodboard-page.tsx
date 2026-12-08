@@ -21,9 +21,9 @@ import { MAX_BOARD_ITEMS, type BoardItem } from "./board-schema";
 import { BoardTile } from "./board-tile";
 
 const panel = "relative min-w-0 rounded-[7px] border-[1.5px] border-ink bg-white";
-const panelLabel = `${sticker} absolute -top-4 left-5 min-w-[141px] text-[9px]`;
+const panelLabel = `${sticker} absolute -top-4 left-5 min-w-[141px] text-label`;
 const darkButton =
-  "inline-flex min-h-11 items-center rounded-[3px] border-[1.5px] border-ink bg-ink px-5 font-label text-[12px] leading-[normal] font-bold text-white";
+  "inline-flex min-h-11 items-center rounded-[3px] border-[1.5px] border-ink bg-ink px-5 font-label text-action leading-[normal] font-bold text-white";
 
 /** Lets Unsplash know a photo was used. Fire and forget: the board doesn't depend on it. */
 function reportUse(reference: Reference) {
@@ -128,7 +128,7 @@ export function MoodboardPage({ directionId }: { directionId: string }) {
 
   return (
     <Shell link={backLink} className={themes[direction.theme]}>
-      <span className={`${sticker} rotate-2 bg-green text-[9px] md:text-[10px]`}>
+      <span className={`${sticker} rotate-2 bg-green text-label`}>
         YOUR MOODBOARD · {items.length} / {MAX_BOARD_ITEMS}
       </span>
       <h1 className="mt-[13px] text-[clamp(35px,11vw,43px)] leading-[1.2] font-extrabold tracking-[-0.035em] uppercase md:mt-4 md:text-[clamp(42px,4.45vw,64px)] md:after:mt-2 md:after:block md:after:h-[10px] md:after:w-[min(100%,422px)] md:after:bg-(--board)">
@@ -193,7 +193,7 @@ export function MoodboardPage({ directionId }: { directionId: string }) {
           <p role="status" className="sr-only">
             {announcement}
           </p>
-          <p className="mt-4 text-[12px] leading-[1.4] text-stone">
+          <p className="mt-4 text-[13px] leading-[1.4] text-stone">
             Your board is saved in this browser only. Clearing site data removes it.
           </p>
         </section>

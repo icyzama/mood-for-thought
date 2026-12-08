@@ -21,7 +21,7 @@ export function NewBriefButton() {
     <button
       type="button"
       onClick={startNewBrief}
-      className="h-9 min-w-[94px] cursor-pointer rounded-[4px] border-[1.5px] border-ink bg-yellow font-label text-[10px] leading-[normal] font-bold max-md:h-11 max-md:w-full"
+      className="h-9 min-w-[94px] cursor-pointer rounded-[4px] border-[1.5px] border-ink bg-yellow font-label text-label leading-[normal] font-bold max-md:h-11 max-md:w-full"
     >
       + NEW
     </button>

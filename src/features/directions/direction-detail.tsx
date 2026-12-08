@@ -18,7 +18,7 @@ type Props = {
 };
 
 const panel = "relative min-w-0 rounded-[7px] border-[1.5px] border-ink bg-white";
-const panelLabel = `${sticker} absolute -top-4 min-w-[141px] text-[9px]`;
+const panelLabel = `${sticker} absolute -top-4 min-w-[141px] text-label`;
 
 export function DirectionDetail({ direction, position, total, isSample = true, refine }: Props) {
   const titleLines = splitTitle(direction.title);
@@ -33,9 +33,9 @@ export function DirectionDetail({ direction, position, total, isSample = true, r
       >
         <div className="grid grid-cols-[minmax(0,1fr)_auto] items-start gap-x-5">
           <span
-            className={`${sticker} col-start-1 w-[min(100%,164px)] rotate-2 self-center justify-self-start bg-green text-left text-[9px] md:col-span-full md:w-auto md:min-w-[168px] md:self-auto`}
+            className={`${sticker} col-start-1 w-fit max-w-full rotate-2 self-center justify-self-start bg-green text-left text-label md:col-span-full md:w-auto md:min-w-[168px] md:self-auto`}
           >
-            {isSample ? "SAMPLE" : "YOUR"} DIRECTION {String(position).padStart(2, "0")} /{" "}
+            {isSample ? "SAMPLE" : "YOUR"} <span className="max-md:hidden">DIRECTION </span>{String(position).padStart(2, "0")} /{" "}
             {String(total).padStart(2, "0")}
           </span>
           <h1 className="col-span-full mt-[13px] text-[clamp(35px,11vw,43px)] leading-[1.26] font-extrabold tracking-[-0.035em] uppercase md:mt-4 md:text-[clamp(42px,4.45vw,64px)] md:leading-[1.2] md:after:mt-2 md:after:block md:after:h-[10px] md:after:w-[min(100%,422px)] md:after:bg-(--board)">
@@ -53,7 +53,7 @@ export function DirectionDetail({ direction, position, total, isSample = true, r
             type="button"
             disabled
             aria-label="Save project, coming soon"
-            className="col-start-2 row-start-1 min-h-[31px] min-w-[103px] justify-self-end rounded-[3px] border-[1.5px] border-ink bg-yellow px-[10px] text-left font-label text-[10px] leading-[normal] font-bold text-ink md:col-start-auto md:row-start-auto md:mt-[7px] md:min-h-[42px] md:min-w-[212px] md:px-4 md:text-[12px]"
+            className="col-start-2 row-start-1 min-h-[31px] min-w-[103px] justify-self-end rounded-[3px] border-[1.5px] border-ink bg-yellow px-[10px] text-left font-label text-label leading-[normal] font-bold text-ink md:col-start-auto md:row-start-auto md:mt-[7px] md:min-h-[42px] md:min-w-[212px] md:px-4"
           >
             SAVE <span className="max-md:hidden">PROJECT </span>
             <span>· SOON</span>
@@ -104,7 +104,7 @@ export function DirectionDetail({ direction, position, total, isSample = true, r
               </div>
             </div>
             <div className="col-span-full min-h-[79px] rounded-[3px] bg-ink px-[13px] py-[11px] text-white md:min-h-0 md:px-[23px] md:py-5">
-              <h3 className="font-label text-[10px] leading-[normal] font-bold text-yellow">
+              <h3 className="font-label text-label leading-[normal] font-bold text-yellow">
                 THE FEELING
               </h3>
               <p className="mt-2 font-heading text-[18px] leading-[1.2] font-bold md:mt-3 md:text-[24px]">
