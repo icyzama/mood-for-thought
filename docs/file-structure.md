@@ -53,6 +53,10 @@ Keep page files in `src/app` thin. Put the feature's forms, state, validation, a
 
 Every AI call goes through `generateStructured` in `src/lib/ai/openai.ts`. It sends a zod schema to OpenAI as the Structured Outputs format, validates the answer against the same schema on the server, retries once if the answer is invalid, and otherwise throws an `AiError` that routes turn into a clear message. OpenAI rejects `minLength`/`maxLength`, so string limits are written as zod refinements (see `text()` in `brief-schema.ts`): the server still checks them, but they are left out of the schema sent to the model.
 
+### Font pairings
+
+Each direction picks one of six curated font pairings (`typePairing` in `direction-schema.ts`), and the type card shows the real fonts. The fonts are set up in `src/features/directions/type-pairings.ts` with `next/font` and `preload: false`. That way they're self-hosted and a font downloads only when a card shows it. The schema keeps just the ids, so server code never imports fonts. To add a pairing, add its id to `typePairingIds`, describe its feel in the schema's `.describe()` text, and add its fonts to `typePairings`. TypeScript will flag a missing entry.
+
 ### Refinement
 
 On a generated direction's page, the visitor describes a change and `POST /api/directions/refine` returns a full new version of that direction (`src/lib/ai/refine-direction.ts`). Versions are never overwritten: they are stored in the guest state under `directions.revisions`, keyed by direction id, with `current` pointing at the version on show (0 is the original). The newest eight refinements are kept. Because the history lives inside `directions`, generating new directions starts a fresh history, and an answer that arrives after the visitor made new directions is dropped. Sample directions keep the local note instead, since there is no brief to refine against.

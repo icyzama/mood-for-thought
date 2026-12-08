@@ -18,6 +18,7 @@ export const sampleDirections: Direction[] = [
       { name: "Warm cream", hex: "#fffdf6", role: "background" },
       { name: "Ink black", hex: "#171513", role: "text" },
     ],
+    typePairing: "warm-serif",
     typeTitle: "Friendly, chunky type",
     typeDescription: "A type style with warmth and character.",
     feeling:
@@ -43,6 +44,7 @@ export const sampleDirections: Direction[] = [
       { name: "Golden yellow", hex: "#f7c945", role: "accent" },
       { name: "Ink black", hex: "#171513", role: "text" },
     ],
+    typePairing: "bold-sans",
     typeTitle: "Big, punchy lettering",
     typeDescription: "Oversized type with a poster-like rhythm.",
     feeling:
@@ -68,6 +70,7 @@ export const sampleDirections: Direction[] = [
       { name: "Golden yellow", hex: "#f7c945", role: "accent" },
       { name: "Ink black", hex: "#171513", role: "text" },
     ],
+    typePairing: "retro-fun",
     typeTitle: "Open, easygoing type",
     typeDescription: "Clear letterforms with room to breathe.",
     feeling:

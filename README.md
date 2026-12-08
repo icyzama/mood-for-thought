@@ -63,7 +63,7 @@ Guests have no account and no database rows. Their brief and its structured vers
 
 ## Styling
 
-Components are styled with Tailwind CSS utility classes. The design tokens live in the `@theme` block of `src/app/globals.css`, so the brand colors and fonts are available as classes such as `bg-ink`, `text-muted`, `bg-yellow`, `font-heading` and `font-label`. Fonts load through `next/font` in `src/app/layout.tsx`.
+Components are styled with Tailwind CSS utility classes. The design tokens live in the `@theme` block of `src/app/globals.css`, so the brand colors and fonts are available as classes such as `bg-ink`, `text-muted`, `bg-yellow`, `font-heading` and `font-label`. Fonts load through `next/font` in `src/app/layout.tsx`. The font pairings a direction can suggest load the same way, from `src/features/directions/type-pairings.ts`, and only when shown.
 
 There is one breakpoint. Classes are mobile first, and `md:` applies from 701px up (`max-md:` targets mobile only).
 
