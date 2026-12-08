@@ -58,6 +58,8 @@ export const generatedDirectionSchema = z.object({
     .describe("Keywords for finding matching photos, fonts and illustrations later."),
 });
 
+export type GeneratedDirection = z.infer<typeof generatedDirectionSchema>;
+
 export const directionSchema = generatedDirectionSchema.extend({
   id: z.string().min(1),
 });
@@ -70,6 +72,32 @@ export const generatedDirectionsSchema = z.object({
 
 /** The body the directions API accepts. */
 export const directionsRequestSchema = z.object({ brief: structuredBriefSchema });
+
+export const REFINE_FEEDBACK_MAX_LENGTH = 500;
+
+/** The body the refine API accepts: the brief, the version to change, and what to change. */
+export const refineRequestSchema = z.object({
+  brief: structuredBriefSchema,
+  direction: directionSchema,
+  feedback: z
+    .string({ error: "Describe what you’d like to change first." })
+    .trim()
+    .min(1, "Describe what you’d like to change first.")
+    .max(
+      REFINE_FEEDBACK_MAX_LENGTH,
+      `Keep your request under ${REFINE_FEEDBACK_MAX_LENGTH} characters.`,
+    ),
+});
+
+/** One refined version: the new direction and the feedback that produced it. */
+export const revisionSchema = z.object({
+  direction: directionSchema,
+  feedback: z.string(),
+});
+export type Revision = z.infer<typeof revisionSchema>;
+
+/** How many refinements of one direction are kept. Older ones are dropped, never the original. */
+export const MAX_REVISIONS = 8;
 
 /** Generated directions get fixed ids, so their detail pages can be built ahead of time. */
 export const generatedDirectionIds = ["your-1", "your-2", "your-3"] as const;

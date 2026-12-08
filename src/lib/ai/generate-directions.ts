@@ -5,6 +5,7 @@ import {
   generatedDirectionIds,
   generatedDirectionsSchema,
   type Direction,
+  type GeneratedDirection,
 } from "@/features/directions/direction-schema";
 import { generateStructured, models } from "./openai";
 
@@ -40,12 +41,16 @@ export async function generateDirections(brief: StructuredBrief): Promise<Direct
       ? (unusedThemes.shift() ?? direction.theme)
       : direction.theme;
     seenThemes.add(theme);
-    return {
-      ...direction,
-      id: generatedDirectionIds[index],
-      theme,
-      headline: direction.headline.map((line) => line.toUpperCase()),
-      palette: direction.palette.map((color) => ({ ...color, hex: color.hex.toLowerCase() })),
-    };
+    return tidyDirection({ ...direction, theme }, generatedDirectionIds[index]);
   });
+}
+
+/** Gives an AI direction its id and consistent formatting: capitals in the slogan, lowercase hex. */
+export function tidyDirection(direction: GeneratedDirection, id: string): Direction {
+  return {
+    ...direction,
+    id,
+    headline: direction.headline.map((line) => line.toUpperCase()),
+    palette: direction.palette.map((color) => ({ ...color, hex: color.hex.toLowerCase() })),
+  };
 }

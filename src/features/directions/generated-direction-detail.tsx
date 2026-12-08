@@ -7,6 +7,7 @@ import { SiteHeader } from "@/components/ui/site-header";
 import { NewBriefButton } from "@/features/briefs/new-brief-button";
 import { currentDirections, useGuestState } from "@/features/guest/guest-store";
 import { DirectionDetail } from "./direction-detail";
+import { RefineForm } from "./refine-form";
 
 /** False on the server and during hydration, true once the browser has taken over. */
 function useHydrated() {
@@ -34,6 +35,7 @@ export function GeneratedDirectionDetail({ directionId }: { directionId: string 
         position={position + 1}
         total={directions.length}
         isSample={false}
+        refine={<RefineForm directionId={direction.id} />}
       />
     );
   }

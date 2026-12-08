@@ -38,7 +38,7 @@ function requestDirections(brief: StructuredBrief, key: string) {
       if ("data" in result) {
         updateGuestState((state) => ({
           ...state,
-          directions: { source: brief, items: result.data.directions },
+          directions: { source: brief, items: result.data.directions, revisions: {} },
         }));
       }
     });
