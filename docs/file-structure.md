@@ -17,10 +17,11 @@ mood-for-thought/
 │   │   ├── guest/               Versioned localStorage store for guests
 │   │   ├── directions/          Direction cards, detail, and refinement
 │   │   ├── references/          Asset search and source/license display
-│   │   ├── moodboards/          Moodboard editing and presentation
+│   │   ├── moodboard/           Moodboard editing and presentation
 │   │   └── projects/            Saved projects and project navigation
 │   ├── lib/
 │   │   ├── ai/                  Server-only OpenAI client, prompts and validation
+│   │   ├── references/          Server-only asset-source clients (Unsplash)
 │   │   └── supabase/            Client/server setup and data access
 │   └── types/                  Types shared across features
 └── supabase/migrations/         Versioned SQL schema and RLS policies
@@ -30,19 +31,21 @@ mood-for-thought/
 
 Create these routes when you build the corresponding feature. The exact URLs can evolve as the Figma flow is implemented.
 
-| Route                              | Purpose                                    |
-| ---------------------------------- | ------------------------------------------ |
-| `/`                                | Landing page and start of a new brief      |
-| `/create`                          | Enter and confirm a branding brief         |
-| `/create/directions`               | Compare three generated directions         |
-| `/create/directions/[directionId]` | Inspect and refine one direction           |
-| `/create/moodboard`                | Collect references and arrange a board     |
-| `/projects`                        | List saved projects; requires sign-in      |
-| `/projects/[projectId]`            | Resume a saved project; requires ownership |
-| `/auth/callback`                   | Complete the chosen Supabase sign-in flow  |
-| `POST /api/briefs/structure`       | Turn a rough brief into a structured one   |
-| `POST /api/directions`             | Three directions for a structured brief    |
-| `POST /api/directions/refine`      | A new version of one direction from notes  |
+| Route                                        | Purpose                                    |
+| -------------------------------------------- | ------------------------------------------ |
+| `/`                                          | Landing page and start of a new brief      |
+| `/create`                                    | Enter and confirm a branding brief         |
+| `/create/directions`                         | Compare three generated directions         |
+| `/create/directions/[directionId]`           | Inspect and refine one direction           |
+| `/create/directions/[directionId]/moodboard` | Find real photos and arrange a board       |
+| `/projects`                                  | List saved projects; requires sign-in      |
+| `/projects/[projectId]`                      | Resume a saved project; requires ownership |
+| `/auth/callback`                             | Complete the chosen Supabase sign-in flow  |
+| `POST /api/briefs/structure`                 | Turn a rough brief into a structured one   |
+| `POST /api/directions`                       | Three directions for a structured brief    |
+| `POST /api/directions/refine`                | A new version of one direction from notes  |
+| `GET /api/references`                        | Search Unsplash photos for a query         |
+| `POST /api/references/track`                 | Tell Unsplash a photo was added to a board |
 
 Keep page files in `src/app` thin. Put the feature's forms, state, validation, and view components under its `src/features` folder. Use `src/components/ui` only for genuinely shared controls. Keep secrets, AI calls, and trusted asset-source requests on the server.
 
@@ -53,6 +56,16 @@ Every AI call goes through `generateStructured` in `src/lib/ai/openai.ts`. It se
 ### Refinement
 
 On a generated direction's page, the visitor describes a change and `POST /api/directions/refine` returns a full new version of that direction (`src/lib/ai/refine-direction.ts`). Versions are never overwritten: they are stored in the guest state under `directions.revisions`, keyed by direction id, with `current` pointing at the version on show (0 is the original). The newest eight refinements are kept. Because the history lives inside `directions`, generating new directions starts a fresh history, and an answer that arrives after the visitor made new directions is dropped. Sample directions keep the local note instead, since there is no brief to refine against.
+
+### References and moodboard
+
+The reference finder searches **Unsplash** through `GET /api/references` (`src/lib/references/unsplash.ts`). The key, `UNSPLASH_ACCESS_KEY`, stays on the server. Credits, links and the license come from Unsplash, never from the AI. Following Unsplash's API guidelines:
+
+- images load straight from Unsplash's servers, which is why these components use plain `<img>` tags
+- every credit links to the photographer and the photo, with `utm_source=mood_for_thought&utm_medium=referral`
+- adding a photo to a board reports a download through `POST /api/references/track`
+
+Each generated direction has one moodboard, stored in the guest state under `directions.boards`: up to 12 photos, each with a note and a small or big size. Like revisions, boards reset when new directions are made. Tiles are rearranged with buttons rather than drag and drop, so it works the same with a keyboard, a screen reader and on a phone.
 
 ## Styling
 

@@ -2,6 +2,8 @@
 
 import { useSyncExternalStore } from "react";
 import { z } from "zod";
+import { boardSchema, MAX_BOARD_ITEMS, type BoardItem } from "@/features/moodboard/board-schema";
+import type { Reference } from "@/features/references/reference-schema";
 import {
   BRIEF_MAX_LENGTH,
   briefDraftSchema,
@@ -57,6 +59,8 @@ const guestStateSchema = z.object({
           }),
         )
         .default({}),
+      /** Each direction's moodboard, by direction id. Also starts empty for new directions. */
+      boards: z.record(z.string(), boardSchema).default({}),
     })
     .nullable()
     .default(null),
@@ -262,3 +266,61 @@ export function sameStructuredBrief(a: StructuredBrief, b: StructuredBrief) {
 export function sameDraft(a: BriefDraft, b: BriefDraft) {
   return a.brief.trim() === b.brief.trim() && a.types.join() === b.types.join();
 }
+
+/** The moodboard of one of the current generated directions, or null if there is none. */
+export function boardItems(state: GuestState, id: string): BoardItem[] | null {
+  if (!directionsAreCurrent(state) || !state.directions) return null;
+  if (!state.directions.items.some((item) => item.id === id)) return null;
+  return state.directions.boards[id] ?? [];
+}
+
+/** Applies a change to one direction's board, but only for the directions made for `source`. */
+function updateBoard(
+  source: StructuredBrief,
+  id: string,
+  change: (items: BoardItem[]) => BoardItem[],
+) {
+  updateGuestState((state) => {
+    if (!state.directions || !sameStructuredBrief(state.directions.source, source)) return state;
+    const items = change(state.directions.boards[id] ?? []).slice(0, MAX_BOARD_ITEMS);
+    return {
+      ...state,
+      directions: { ...state.directions, boards: { ...state.directions.boards, [id]: items } },
+    };
+  });
+}
+
+/** Changes to a direction's moodboard. Each takes the brief the page was showing. */
+export const boardActions = {
+  add(source: StructuredBrief, id: string, reference: Reference) {
+    updateBoard(source, id, (items) =>
+      items.some((item) => item.reference.id === reference.id)
+        ? items
+        : [...items, { reference, note: "", size: "small" }],
+    );
+  },
+  remove(source: StructuredBrief, id: string, referenceId: string) {
+    updateBoard(source, id, (items) => items.filter((item) => item.reference.id !== referenceId));
+  },
+  /** Moves a tile one place earlier (-1) or later (+1). */
+  move(source: StructuredBrief, id: string, referenceId: string, by: -1 | 1) {
+    updateBoard(source, id, (items) => {
+      const from = items.findIndex((item) => item.reference.id === referenceId);
+      const to = from + by;
+      if (from < 0 || to < 0 || to >= items.length) return items;
+      const next = [...items];
+      [next[from], next[to]] = [next[to], next[from]];
+      return next;
+    });
+  },
+  edit(
+    source: StructuredBrief,
+    id: string,
+    referenceId: string,
+    patch: Partial<Pick<BoardItem, "note" | "size">>,
+  ) {
+    updateBoard(source, id, (items) =>
+      items.map((item) => (item.reference.id === referenceId ? { ...item, ...patch } : item)),
+    );
+  },
+};

@@ -119,6 +119,7 @@ export function DirectionDetail({ direction, position, total, isSample = true, r
             directionId={isSample ? direction.id : `${direction.id}:${direction.title}`}
             guidance={direction.guidance}
             refine={refine}
+            moodboardHref={isSample ? undefined : `/create/directions/${direction.id}/moodboard`}
             panelClassName={panel}
             labelClassName={`${panelLabel} left-5 min-w-[150px] -rotate-2 bg-yellow max-md:hidden`}
           />
