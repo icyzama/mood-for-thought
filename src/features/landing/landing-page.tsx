@@ -2,6 +2,7 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { SiteFooter } from "@/components/ui/site-footer";
 import { SiteHeader } from "@/components/ui/site-header";
+import { RotatingWord } from "./rotating-word";
 
 const steps = [
   {
@@ -73,7 +74,7 @@ export function LandingPage() {
               <br />
               START WITH A
               <br />
-              <span className="-ml-[5px] inline-block px-[5px] highlight-sweep">LITTLE MESS.</span>
+              <RotatingWord />
             </h1>
             <p className="mb-[30px] max-w-[630px] text-[16px] leading-[1.45] md:mb-7 md:text-[20px]">
               Turn a rough idea into a creative direction. Explore the mood, colors, and visual
