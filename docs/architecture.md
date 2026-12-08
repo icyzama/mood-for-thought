@@ -62,4 +62,6 @@ Keep prompts focused on branding strategy and visual direction. Do not present g
 7. Add Supabase sign-in, project persistence, storage for uploads, and row level security.
 8. Test the desktop/mobile flow, guest-to-signed-in save, ownership rules, and invalid AI/source responses.
 
+**Progress:** steps 1 to 6 are done. Step 7 waits on a Supabase project, so guests keep their work in the browser for now.
+
 Ship a vertical slice after each step. The first useful slice is idea → confirmed brief → three directions; it needs no account or database.
