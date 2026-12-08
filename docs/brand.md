@@ -55,4 +55,4 @@ The brand uses the tokens in `src/app/globals.css`: ink `#171513`, paper `#faf8f
 
 ## Figma
 
-The sticker replaces the pink-circle logo in the approved Figma designs. Update the Figma file to match so design and code stay in sync. The concept sheet used to choose it is a private Claude artifact; ask the project owner for the link.
+The sticker replaces the pink-circle logo in the approved Figma designs. Update the Figma file to match so design and code stay in sync. The concept sheet used to choose it is kept in [logo-picks.html](logo-picks.html): download it, or open it from a local copy of the repo, to see it in a browser.
