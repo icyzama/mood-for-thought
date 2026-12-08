@@ -3,19 +3,22 @@ import { SiteHeader } from "@/components/ui/site-header";
 import { NewBriefButton } from "@/features/briefs/new-brief-button";
 import { DirectionArt } from "./direction-art";
 import { DirectionNotes } from "./direction-notes";
-import type { SampleDirection } from "./sample-directions";
+import { splitTitle, type Direction } from "./direction-schema";
 import { sticker, themes } from "./styles";
 
 type Props = {
-  direction: SampleDirection;
+  direction: Direction;
   position: number;
   total: number;
+  /** Sample directions are labelled as samples; generated ones as the visitor's own. */
+  isSample?: boolean;
 };
 
 const panel = "relative min-w-0 rounded-[7px] border-[1.5px] border-ink bg-white";
 const panelLabel = `${sticker} absolute -top-4 min-w-[141px] text-[9px]`;
 
-export function DirectionDetail({ direction, position, total }: Props) {
+export function DirectionDetail({ direction, position, total, isSample = true }: Props) {
+  const titleLines = splitTitle(direction.title);
   return (
     <div className="min-h-screen bg-ruled">
       <SiteHeader
@@ -29,13 +32,14 @@ export function DirectionDetail({ direction, position, total }: Props) {
           <span
             className={`${sticker} col-start-1 w-[min(100%,164px)] rotate-2 self-center justify-self-start bg-green text-left text-[9px] md:col-span-full md:w-auto md:min-w-[168px] md:self-auto`}
           >
-            SAMPLE DIRECTION {String(position).padStart(2, "0")} / {String(total).padStart(2, "0")}
+            {isSample ? "SAMPLE" : "YOUR"} DIRECTION {String(position).padStart(2, "0")} /{" "}
+            {String(total).padStart(2, "0")}
           </span>
           <h1 className="col-span-full mt-[13px] text-[clamp(35px,11vw,43px)] leading-[1.26] font-extrabold tracking-[-0.035em] uppercase md:mt-4 md:text-[clamp(42px,4.45vw,64px)] md:leading-[1.2] md:after:mt-2 md:after:block md:after:h-[10px] md:after:w-[min(100%,422px)] md:after:bg-(--board)">
             <span className="max-md:hidden">{direction.title}</span>
             <span className="md:hidden">
-              {direction.titleLines[0]}{" "}
-              <span className="block w-full bg-(--board) px-[2px]">{direction.titleLines[1]}</span>
+              {titleLines[0]}{" "}
+              <span className="block w-full bg-(--board) px-[2px]">{titleLines[1]}</span>
             </span>
           </h1>
           <p className="col-span-full mt-3 text-[14px] leading-[1.3] md:col-span-1 md:mt-[14px] md:self-start md:text-[17px] md:leading-[1.4]">
@@ -72,7 +76,7 @@ export function DirectionDetail({ direction, position, total }: Props) {
               <ul className="flex gap-[9px] md:gap-[10px]" aria-label="Color palette">
                 {direction.palette.map(({ name, hex }, index) => (
                   <li
-                    key={hex}
+                    key={index}
                     style={{ backgroundColor: hex, animationDelay: `${300 + index * 90}ms` }}
                     title={`${name} ${hex.toUpperCase()}`}
                     className="h-[38px] w-[min(23%,51px)] border border-ink/12 motion-safe:animate-pop md:h-[30px] md:w-[min(23%,60px)]"
@@ -108,7 +112,8 @@ export function DirectionDetail({ direction, position, total }: Props) {
           </section>
           <DirectionNotes
             key={direction.id}
-            directionId={direction.id}
+            // Generated ids repeat for every new brief, so the title keeps old notes from showing up.
+            directionId={isSample ? direction.id : `${direction.id}:${direction.title}`}
             guidance={direction.guidance}
             panelClassName={panel}
             labelClassName={`${panelLabel} left-5 min-w-[150px] -rotate-2 bg-yellow max-md:hidden`}

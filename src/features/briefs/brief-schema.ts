@@ -1,21 +1,8 @@
 import { z } from "zod";
+import { text } from "@/lib/schema-text";
 
 // Shared by the browser, the API route and OpenAI Structured Outputs,
 // so every side agrees on exactly what a brief looks like.
-
-/**
- * A string with length limits checked by zod only. OpenAI Structured Outputs
- * rejects minLength/maxLength, so the limits are a refinement, which is left out
- * of the JSON schema sent to the model but still checked on the server.
- */
-function text(min: number, max: number) {
-  return z
-    .string()
-    .refine(
-      (value) => value.length >= min && value.length <= max,
-      `Must be ${min}–${max} characters.`,
-    );
-}
 
 export const projectTypes = ["Branding", "Packaging"] as const;
 export type ProjectType = (typeof projectTypes)[number];

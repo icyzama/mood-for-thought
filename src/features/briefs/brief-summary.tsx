@@ -29,9 +29,6 @@ export function BriefSummary() {
           </li>
         ))}
       </ul>
-      <p className="mt-3 font-label text-[10px] leading-[1.4] font-bold text-muted">
-        DIRECTIONS MADE FOR YOUR BRIEF ARE COMING SOON. FOR NOW, HERE ARE THE SAMPLES.
-      </p>
     </section>
   );
 }

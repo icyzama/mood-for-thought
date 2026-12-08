@@ -7,7 +7,9 @@ import {
   emptyBrief,
   structuredBriefSchema,
   type BriefDraft,
+  type StructuredBrief,
 } from "@/features/briefs/brief-schema";
+import { directionSchema, generatedDirectionIds } from "@/features/directions/direction-schema";
 
 /*
  * Everything a guest has made lives in this browser's localStorage, under one
@@ -25,6 +27,17 @@ const guestStateSchema = z.object({
   draft: briefDraftSchema,
   /** The AI-structured brief, plus the exact draft it was made from. */
   structured: z.object({ source: briefDraftSchema, brief: structuredBriefSchema }).nullable(),
+  /**
+   * The three AI directions, plus the structured brief they were made for.
+   * Added after version 1 shipped; the default keeps older stored data valid.
+   */
+  directions: z
+    .object({
+      source: structuredBriefSchema,
+      items: z.array(directionSchema).length(generatedDirectionIds.length),
+    })
+    .nullable()
+    .default(null),
 });
 export type GuestState = z.infer<typeof guestStateSchema>;
 
@@ -32,6 +45,7 @@ export const emptyGuestState: GuestState = {
   version: GUEST_STATE_VERSION,
   draft: emptyBrief,
   structured: null,
+  directions: null,
 };
 
 // Cache the parsed value so React gets the same object until storage changes.
@@ -103,6 +117,17 @@ export function currentStructuredBrief(state: GuestState) {
   const { structured, draft } = state;
   if (!structured) return null;
   return sameDraft(structured.source, draft) ? structured.brief : null;
+}
+
+/** The generated directions, but only if they were made for the current structured brief. */
+export function currentDirections(state: GuestState) {
+  const brief = currentStructuredBrief(state);
+  if (!brief || !state.directions) return null;
+  return sameStructuredBrief(state.directions.source, brief) ? state.directions.items : null;
+}
+
+export function sameStructuredBrief(a: StructuredBrief, b: StructuredBrief) {
+  return JSON.stringify(a) === JSON.stringify(b);
 }
 
 export function sameDraft(a: BriefDraft, b: BriefDraft) {

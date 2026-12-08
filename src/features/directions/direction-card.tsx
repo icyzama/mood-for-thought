@@ -1,10 +1,10 @@
 import Link from "next/link";
 import { DirectionArt } from "./direction-art";
-import type { SampleDirection } from "./sample-directions";
+import type { Direction } from "./direction-schema";
 import { sticker, themes } from "./styles";
 
 type Props = {
-  direction: SampleDirection;
+  direction: Direction;
   /** Position in the list, used to stagger the cards' entrance. */
   index?: number;
 };
