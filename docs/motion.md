@@ -14,19 +14,19 @@ Motion should feel like stickers being slapped, peeled and shuffled on a board: 
 
 Defined in the `@theme` block of `src/app/globals.css`. Each becomes an `animate-*` class.
 
-| Class                     | What it does                            | Where it's used                              |
-| ------------------------- | --------------------------------------- | -------------------------------------------- |
-| `animate-slap`            | Sticker lands with a bounce and a twist | Logo intro, "page not found" sticker         |
-| `animate-blink`           | Eyes blink every few seconds            | `<MoodSticker blink />`                      |
-| `animate-wiggle`          | Quick left-right wiggle                 | Stickers and the logo on hover               |
-| `animate-pop`             | Grows in from small with a bounce       | Error sticker, palette swatches              |
-| `animate-bob`             | Gentle up and down loop                 | Thinking sticker while the AI works          |
-| `animate-card-in`         | Card rises and fades in                 | Direction cards, staggered                   |
-| `animate-word-in`         | Word drops in with a slight tilt        | Rotating landing headline                    |
-| `animate-draw`            | A doodle path draws itself in           | Create page doodles (needs `pathLength="1"`) |
-| `animate-entrance(-late)` | Content rises and fades in              | Landing hero                                 |
-| `animate-on-scroll`       | Card entrance tied to scrolling         | Landing "How it works" cards                 |
-| `highlight-sweep`         | Highlighter sweeps in behind words      | Landing, brief and 404 headlines             |
+| Class                     | What it does                            | Where it's used                                   |
+| ------------------------- | --------------------------------------- | ------------------------------------------------- |
+| `animate-slap`            | Sticker lands with a bounce and a twist | Logo intro, "page not found" sticker              |
+| `animate-blink`           | Eyes blink every few seconds            | `<MoodSticker blink />`                           |
+| `animate-wiggle`          | Quick left-right wiggle                 | Stickers and the logo on hover                    |
+| `animate-pop`             | Grows in from small with a bounce       | Error sticker, mascot, mood chips, swatches       |
+| `animate-bob`             | Gentle up and down loop                 | Thinking sticker while the AI works               |
+| `animate-card-in`         | Card rises and fades in                 | Direction cards, staggered                        |
+| `animate-word-in`         | Word drops in with a slight tilt        | Rotating landing headline                         |
+| `animate-draw`            | A doodle path draws itself in           | Doodles on several pages (needs `pathLength="1"`) |
+| `animate-entrance(-late)` | Content rises and fades in              | Landing hero                                      |
+| `animate-on-scroll`       | Card entrance tied to scrolling         | Landing "How it works" cards                      |
+| `highlight-sweep`         | Highlighter sweeps in behind words      | Landing, brief and 404 headlines                  |
 
 ## Staggering
 
@@ -62,3 +62,5 @@ The brief page reacts while the visitor types. Everything below is decoration on
 - **Mascot** (`src/features/briefs/brief-mascot.tsx`): the Mood Sticker on the brief box changes mood and speech bubble as the brief grows: hmm when empty, happy while typing, wink (with a sparkle) from 80 characters, thinking while the AI works, hmm again on an error. Each change pops in; thinking bobs instead.
 - **Typewriter placeholder** (`src/lib/use-typewriter.ts`): the empty box types out example ideas one after another. It shows a whole, still sentence on the server, for reduced motion, while the box has focus and in a background tab.
 - **Live mood** (`src/features/briefs/live-mood.tsx`): mood chips pop in and the palette fades between colors as words like "cozy" or "retro" appear. It is word matching only (`mood-reader.ts`), with no AI call.
+
+The landing page's "See it work" demo (`src/features/landing/live-demo.tsx`) uses the same typewriter, mood reader and mascot.

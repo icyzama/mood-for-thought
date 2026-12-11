@@ -57,6 +57,19 @@ Link previews share their frame and colors through `src/lib/og.tsx`. ImageRespon
 
 The brand uses the tokens in `src/app/globals.css`: ink `#171513`, paper `#faf8f0`, cream `#fffdf6`, blue `#3863db`, pink `#f45aa0`, green `#51c59d`, yellow `#f7c945`. Each mood owns one color; ink and cream are for outlines and text.
 
+On a direction's own pages the palette comes from the direction instead. `readableOn(hex)` in `src/features/directions/art-colors.ts` picks ink or cream text to suit it.
+
+## Labels
+
+Small uppercase labels are IBM Plex Mono Bold, with two sizes so they stay readable:
+
+| Class         | Phone | Desktop | Use it for               |
+| ------------- | ----- | ------- | ------------------------ |
+| `text-label`  | 13px  | 12px    | Labels and stickers      |
+| `text-action` | 14px  | 13px    | Buttons and action links |
+
+Don't go smaller, and keep uppercase for labels, buttons and headlines. Sentences use DM Sans in normal case.
+
 ## Figma
 
-The sticker replaces the pink-circle logo in the approved Figma designs. Update the Figma file to match so design and code stay in sync. The concept sheet used to choose it is kept in [logo-picks.html](logo-picks.html): download it, or open it from a local copy of the repo, to see it in a browser.
+The sticker replaces the pink-circle logo in the approved Figma designs. The Figma file still needs this, along with the newer label sizes, the redesigned pages and the moodboard screen. Until then, follow the code. The concept sheet used to choose it is kept in [logo-picks.html](logo-picks.html): download it, or open it from a local copy of the repo, to see it in a browser.
