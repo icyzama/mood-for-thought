@@ -15,6 +15,8 @@ Everything works without an account. Your work is kept in this browser. Accounts
 
 [View the desktop and mobile designs in Figma](https://www.figma.com/design/5CgZXZnxcYGYLq6WKKixxS)
 
+The code has moved ahead of Figma in places: the logo, label sizes, and the landing, create, directions and detail pages were redesigned in code, and the moodboard screen was built there first. For those, follow the app and [docs/brand.md](docs/brand.md).
+
 The clickable prototype covers the brief, brief confirmation, direction choices, direction detail, sign-in-to-save flow, and Projects screen in desktop and mobile layouts. The bakery brief shown in the screens is example content.
 
 ## Tech stack
@@ -54,9 +56,37 @@ npm run dev                  # http://localhost:3000
 
 Every pull request runs lint, typecheck, format check and build in GitHub Actions.
 
-### AI setup
+### API keys
 
-The brief step calls OpenAI from a server route, so the key never reaches the browser. Put `OPENAI_API_KEY` in `.env.local` (and in the Vercel project settings for deployments). Without a key the app still runs: the brief step shows a friendly message and the sample directions stay available. For the reference finder, add `UNSPLASH_ACCESS_KEY` too; without it, photo search shows a message and everything else still works. The models default to `gpt-6-luna` for briefs and `gpt-6.2-sol` for directions, and can be changed with the variables listed in `.env.example`.
+The app runs without any keys: the sample directions still work, and the AI and photo search steps show a friendly message. To turn those on, put the keys in `.env.local` and restart `npm run dev`.
+
+| Variable              | Turns on                        | Where to get it                                            | Cost                                                    |
+| --------------------- | ------------------------------- | ---------------------------------------------------------- | ------------------------------------------------------- |
+| `OPENAI_API_KEY`      | Briefs, directions and refining | [platform.openai.com](https://platform.openai.com)         | Pay as you go. A ChatGPT subscription doesn't cover it. |
+| `UNSPLASH_ACCESS_KEY` | Photo search                    | [unsplash.com/developers](https://unsplash.com/developers) | Free. New apps are limited to 50 requests an hour.      |
+
+For the live site, add the same variables in Vercel under **Settings → Environment Variables**, then redeploy.
+
+Keys stay on the server and never reach the browser. `.env.local` is ignored by git, so never put a key anywhere else.
+
+The models default to `gpt-6-luna` for briefs and `gpt-6.2-sol` for directions. Change them with `OPENAI_BRIEF_MODEL` and `OPENAI_DIRECTIONS_MODEL`.
+
+#### Using another AI provider
+
+A provider works without code changes if it supports OpenAI's Responses API with JSON schema output. [Groq](https://console.groq.com) says it does and has a free tier, so these settings should work, but they **haven't been tested with this app yet**:
+
+```bash
+OPENAI_API_KEY=your-groq-key
+OPENAI_BASE_URL=https://api.groq.com/openai/v1
+OPENAI_BRIEF_MODEL=openai/gpt-oss-120b
+OPENAI_DIRECTIONS_MODEL=openai/gpt-oss-120b
+```
+
+Free tiers have tight limits that change often, so check the provider's site.
+
+### Testing without keys
+
+Fake OpenAI and Unsplash services are included. See [the test guide](.claude/skills/test-app/SKILL.md).
 
 ### Guest data
 
@@ -74,3 +104,4 @@ There is one breakpoint. Classes are mobile first, and `md:` applies from 701px 
 - [Architecture](docs/architecture.md): user flow, system boundaries, data model, and implementation order.
 - [Brand](docs/brand.md): the Mood Sticker logo, its moods, icons and colors.
 - [Motion](docs/motion.md): animation rules and tokens.
+- [AGENTS.md](AGENTS.md): project rules, and the step-by-step guides in `.claude/skills/` for making, testing and designing changes.
