@@ -1,57 +1,57 @@
 # File structure
 
-The responsive Next.js app follows this layout. Empty folders are placeholders for features that are not built yet.
+The responsive Next.js app follows this layout. Folders marked "planned" are empty placeholders.
 
 ```text
 mood-for-thought/
+├── .claude/skills/             Step-by-step guides for working on the project, and test tools
+├── .github/workflows/          Checks that run on every pull request
 ├── docs/                       Product and implementation decisions
 ├── public/                     Static files served as-is (empty for now)
 ├── src/
 │   ├── app/                    Next.js pages, layouts, and server routes
-│   ├── components/brand/       The Mood Sticker logo and wordmark (see brand.md)
-│   ├── components/ui/          Shared controls such as the site header and footer
+│   ├── components/brand/       The Mood Sticker, wordmark and doodles (see brand.md)
+│   ├── components/ui/          Shared header, footer and empty state
 │   ├── features/
-│   │   ├── landing/             Landing page view
-│   │   ├── auth/                Sign-in and save gate
-│   │   ├── briefs/              Idea entry, the shared brief schema and summary
+│   │   ├── landing/             Landing page and its live demo
+│   │   ├── auth/                Planned: sign-in and save gate
+│   │   ├── briefs/              Idea entry, live mood, brief schema and summary
 │   │   ├── guest/               Versioned localStorage store for guests
 │   │   ├── directions/          Direction cards, detail, and refinement
 │   │   ├── references/          Asset search and source/license display
 │   │   ├── moodboard/           Moodboard editing and presentation
-│   │   └── projects/            Saved projects and project navigation
+│   │   └── projects/            Planned: saved projects
 │   ├── lib/
 │   │   ├── ai/                  Server-only OpenAI client, prompts and validation
 │   │   ├── references/          Server-only asset-source clients (Unsplash)
-│   │   └── supabase/            Client/server setup and data access
-│   └── types/                  Types shared across features
-└── supabase/migrations/         Versioned SQL schema and RLS policies
+│   │   └── supabase/            Planned: client/server setup and data access
+│   └── types/                  Planned: types shared across features
+└── supabase/migrations/        Planned: versioned SQL schema and RLS policies
 ```
 
-## Suggested routes
+## Routes
 
-Create these routes when you build the corresponding feature. The exact URLs can evolve as the Figma flow is implemented.
-
-| Route                                        | Purpose                                    |
-| -------------------------------------------- | ------------------------------------------ |
-| `/`                                          | Landing page and start of a new brief      |
-| `/create`                                    | Enter and confirm a branding brief         |
-| `/create/directions`                         | Compare three generated directions         |
-| `/create/directions/[directionId]`           | Inspect and refine one direction           |
-| `/create/directions/[directionId]/moodboard` | Find real photos and arrange a board       |
-| `/projects`                                  | List saved projects; requires sign-in      |
-| `/projects/[projectId]`                      | Resume a saved project; requires ownership |
-| `/auth/callback`                             | Complete the chosen Supabase sign-in flow  |
-| `POST /api/briefs/structure`                 | Turn a rough brief into a structured one   |
-| `POST /api/directions`                       | Three directions for a structured brief    |
-| `POST /api/directions/refine`                | A new version of one direction from notes  |
-| `GET /api/references`                        | Search Unsplash photos for a query         |
-| `POST /api/references/track`                 | Tell Unsplash a photo was added to a board |
+| Route                                        | Purpose                                             |
+| -------------------------------------------- | --------------------------------------------------- |
+| `/`                                          | Landing page and start of a new brief               |
+| `/create`                                    | Enter and confirm a branding brief                  |
+| `/create/directions`                         | Compare three generated directions                  |
+| `/create/directions/[directionId]`           | Inspect and refine one direction                    |
+| `/create/directions/[directionId]/moodboard` | Find real photos and arrange a board                |
+| `/projects`                                  | Planned: list saved projects; requires sign-in      |
+| `/projects/[projectId]`                      | Planned: resume a saved project; requires ownership |
+| `/auth/callback`                             | Planned: complete the chosen Supabase sign-in flow  |
+| `POST /api/briefs/structure`                 | Turn a rough brief into a structured one            |
+| `POST /api/directions`                       | Three directions for a structured brief             |
+| `POST /api/directions/refine`                | A new version of one direction from notes           |
+| `GET /api/references`                        | Search Unsplash photos for a query                  |
+| `POST /api/references/track`                 | Tell Unsplash a photo was added to a board          |
 
 Keep page files in `src/app` thin. Put the feature's forms, state, validation, and view components under its `src/features` folder. Use `src/components/ui` only for genuinely shared controls. Keep secrets, AI calls, and trusted asset-source requests on the server.
 
 ## AI responses
 
-Every AI call goes through `generateStructured` in `src/lib/ai/openai.ts`. It sends a zod schema to OpenAI as the Structured Outputs format, validates the answer against the same schema on the server, retries once if the answer is invalid, and otherwise throws an `AiError` that routes turn into a clear message. OpenAI rejects `minLength`/`maxLength`, so string limits are written as zod refinements (see `text()` in `brief-schema.ts`): the server still checks them, but they are left out of the schema sent to the model.
+Every AI call goes through `generateStructured` in `src/lib/ai/openai.ts`. It sends a zod schema to OpenAI as the Structured Outputs format, validates the answer against the same schema on the server, retries once if the answer is invalid, and otherwise throws an `AiError` that routes turn into a clear message. OpenAI rejects `minLength`/`maxLength`, so string limits are written as zod refinements (see `text()` in `src/lib/schema-text.ts`): the server still checks them, but they are left out of the schema sent to the model.
 
 ### Font pairings
 
@@ -82,7 +82,7 @@ Pages get Open Graph images from `opengraph-image.tsx` files, built at build tim
 ## Styling
 
 - Style components with Tailwind utility classes in their markup. There are no per-component CSS files.
-- `src/app/globals.css` holds the Tailwind `@theme` (colors, fonts, the single `md` breakpoint, animations), the `bg-ruled` and `highlight-sweep` utilities and a few base styles. Nothing else.
+- `src/app/globals.css` holds the Tailwind `@theme` (colors, fonts, the single `md` breakpoint, animations), the `bg-ruled`, `highlight-sweep`, `text-label` and `text-action` utilities and a few base styles. Nothing else.
 - Logo and brand rules are in [brand.md](brand.md); animation rules and tokens are in [motion.md](motion.md).
 - Use token classes such as `bg-ink`, `text-muted` and `font-label` instead of raw hex values. Add a token to the `@theme` block when a new color is needed.
 - Mobile first: unprefixed classes are the mobile design, `md:` adds the desktop design from 701px, and `max-md:` targets mobile only.
