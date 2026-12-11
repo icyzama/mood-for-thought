@@ -2,7 +2,10 @@ import { aiErrorResponse, invalidRequestResponse } from "@/lib/ai/error-response
 import { refineDirection } from "@/lib/ai/refine-direction";
 import { refineRequestSchema } from "@/features/directions/direction-schema";
 
-/** POST /api/directions/refine: returns a new version of a direction that applies the feedback. */
+/**
+ * POST /api/directions/refine: returns a new version of a direction that applies
+ * the feedback, blending in a second direction when `mixWith` is sent.
+ */
 export async function POST(request: Request) {
   const body: unknown = await request.json().catch(() => null);
   const parsed = refineRequestSchema.safeParse(body);
@@ -14,9 +17,9 @@ export async function POST(request: Request) {
     );
   }
 
-  const { brief, direction, feedback } = parsed.data;
+  const { brief, direction, feedback, mixWith } = parsed.data;
   try {
-    return Response.json({ direction: await refineDirection(brief, direction, feedback) });
+    return Response.json({ direction: await refineDirection(brief, direction, feedback, mixWith) });
   } catch (error) {
     return aiErrorResponse(error, "refining a direction", {
       not_configured: "AI isn’t set up on this server yet, so refining is switched off.",

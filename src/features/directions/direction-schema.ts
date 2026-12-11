@@ -108,6 +108,8 @@ export const refineRequestSchema = z.object({
       REFINE_FEEDBACK_MAX_LENGTH,
       `Keep your request under ${REFINE_FEEDBACK_MAX_LENGTH} characters.`,
     ),
+  /** Another direction to blend in: the AI keeps the base and borrows from this one. */
+  mixWith: directionSchema.optional(),
 });
 
 /** One refined version: the new direction and the feedback that produced it. */
